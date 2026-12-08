@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" role="img" aria-labelledby="t1 d1">
+<title id="t1">Bar credenza zoning and rear cable-chase section</title>
+<desc id="d1">Dimensioned front carcase zoning (42 x 30 in) and side section (15 in deep) showing the 12-in drawer box and 3-1/2-in rear outlet and power-brick chase.</desc>
+<style>
+  text { font-family: system-ui, -apple-system, sans-serif; fill: #263a3b; font-size: 14px; }
+  .hdr { font-size: 16px; font-weight: 600; }
+  .sub { font-size: 12.5px; fill: #53696a; }
+  .accent-txt { font-size: 12.5px; fill: #315d6a; font-weight: 600; }
+  .stock { fill: #dfc7a1; stroke: #476368; stroke-width: 1.4; }
+  .inner { fill: #faf8f3; stroke: #476368; stroke-width: 1.2; }
+  .teal { fill: #bfd7dc; stroke: #315d6a; stroke-width: 1.4; }
+  .dim { fill: none; stroke: #53696a; stroke-width: 1.1; }
+  .dash { fill: none; stroke: #315d6a; stroke-width: 1.8; stroke-dasharray: 5 4; }
+  .metal { fill: #476368; }
+</style>
+<rect width="1120" height="520" fill="#faf8f3"/>
+
+<!-- Headers -->
+<text x="56.0" y="40" class="hdr">Front carcase layout (42 × 30 in)</text>
+<text x="654.0" y="40" class="hdr">Side section (15 in deep)</text>
+
+<!-- Floor line -->
+<line x1="30" y1="441.0" x2="585" y2="441.0" stroke="#476368" stroke-width="1.4"/>
+<line x1="635" y1="441.0" x2="1080" y2="441.0" stroke="#476368" stroke-width="1.4"/>
+
+<!-- FRONT ELEVATION -->
+<!-- Splayed legs + steel plates -->
+<rect x="70.7" y="343.2" width="31.6" height="3" class="metal"/>
+<rect x="492.7" y="343.2" width="31.6" height="3" class="metal"/>
+<polygon points="78.0,346.2 95.0,346.2 79.0,441.0 69.8,441.0" class="stock"/>
+<polygon points="500.0,346.2 517.0,346.2 525.2,441.0 516.0,441.0" class="stock"/>
+
+<!-- Outer carcase -->
+<rect x="56.0" y="96.0" width="483.0" height="247.2" class="stock"/>
+<!-- Four interior openings -->
+<rect x="64.6" y="104.6" width="228.6" height="57.5" class="inner"/>
+<rect x="301.8" y="104.6" width="228.6" height="57.5" class="inner"/>
+<rect x="64.6" y="170.8" width="228.6" height="163.9" class="inner"/>
+<rect x="301.8" y="170.8" width="228.6" height="163.9" fill="#f1eadb" stroke="#476368" stroke-width="1.2"/>
+
+<!-- Continuous mid-shelf highlighted lightly + split center divider + slim cookbook divider -->
+<rect x="61.8" y="162.1" width="471.5" height="8.6" class="teal"/>
+<rect x="185.4" y="167.9" width="5.8" height="169.6" class="teal"/>
+
+<!-- Front labels -->
+<text x="178.9" y="129.4" text-anchor="middle" class="accent-txt">Work drawer (19-7/8 × 5 in)</text>
+<text x="178.9" y="146.4" text-anchor="middle" class="sub">15" laptop + KYY monitor + mouse</text>
+<text x="416.1" y="129.4" text-anchor="middle" class="sub">Bar tools drawer</text>
+<text x="416.1" y="146.4" text-anchor="middle" class="sub">18-7/8 × 12 in box</text>
+
+<text x="125.0" y="248.7" text-anchor="middle" class="sub">Upright</text>
+<text x="125.0" y="265.7" text-anchor="middle" class="sub">cookbooks</text>
+<text x="242.2" y="248.7" text-anchor="middle" class="sub">14-1/4 in</text>
+<text x="242.2" y="265.7" text-anchor="middle" class="sub">clear</text>
+
+<text x="416.1" y="246.7" text-anchor="middle" class="sub">Inset door (hinged right)</text>
+<text x="416.1" y="264.7" text-anchor="middle" class="sub">Overflow bottles + glassware</text>
+
+<!-- Front dimension lines -->
+<path d="M56.0,78.0 H539.0 M56.0,72.0 V86.0 M539.0,72.0 V86.0" class="dim"/>
+<text x="297.5" y="70.0" text-anchor="middle">42 in overall width (~4 in off heater)</text>
+
+<path d="M557.0,96.0 V343.2 M551.0,96.0 H563.0 M551.0,343.2 H563.0" class="dim"/>
+<text x="569.0" y="224.6" class="sub">21-1/2 in</text>
+<path d="M557.0,343.2 V441.0 M551.0,441.0 H563.0" class="dim"/>
+<text x="569.0" y="397.1" class="sub">8-1/2 in</text>
+
+<text x="56.0" y="471.0" class="sub">Continuous 3/4-in mid-shelf in 1/4-in dadoes; 1/2-in cookbook divider routed in one pass.</text>
+
+<!-- SIDE CROSS-SECTION (wall on left, front on right) -->
+<!-- Wall strip -->
+<rect x="656.0" y="68" width="14" height="373.0" fill="#ece7dc" stroke="#53696a" stroke-width="1"/>
+<!-- Wall outlet at ~13" off floor -->
+<rect x="666.0" y="274.2" width="6" height="34.5" fill="#315d6a"/>
+<text x="652.0" y="296.1" text-anchor="end" class="accent-txt">Wall</text>
+<text x="652.0" y="312.2" text-anchor="end" class="accent-txt">outlet</text>
+
+<!-- Carcase outer section -->
+<rect x="670.0" y="96.0" width="172.5" height="247.2" class="stock"/>
+<rect x="675.8" y="104.6" width="166.8" height="57.5" class="inner"/>
+<rect x="670.0" y="170.8" width="172.5" height="163.9" class="inner"/>
+
+<!-- Continuous mid-shelf + rear USB-C notch -->
+<rect x="675.8" y="162.1" width="165.3" height="8.6" class="teal"/>
+<rect x="675.8" y="162.1" width="14.4" height="8.6" fill="#faf8f3" stroke="#315d6a" stroke-width="1" stroke-dasharray="3 2"/>
+
+<!-- Upper 1/4" back panel + lower removable 1/2" false back -->
+<rect x="672.9" y="100.3" width="2.9" height="70.4" fill="#9ea8a8"/>
+<rect x="710.2" y="170.8" width="5.8" height="163.9" class="teal"/>
+
+<!-- 3.5" Rear cable chase shaded + power brick + cord path -->
+<rect x="671.0" y="171.8" width="38.2" height="161.9" fill="#bfd7dc" fill-opacity="0.35"/>
+<rect x="680.4" y="280.0" width="17.2" height="43.7" rx="2" fill="#315d6a"/>
+<path d="M672.0,291.5 C684.0,291.5 684.0,154.1 687.7,133.4 L868.5,133.4" class="dash"/>
+
+<!-- 12" Drawer box + inset front -->
+<rect x="693.7" y="114.7" width="138.0" height="43.1" fill="#faf8f3" stroke="#476368" stroke-width="1.3"/>
+<rect x="831.7" y="106.1" width="8.6" height="54.6" class="stock"/>
+
+<!-- Cookbook block in front of false back -->
+<rect x="717.7" y="198.9" width="110.4" height="135.7" fill="#ece3d1" stroke="#53696a" stroke-width="1.1"/>
+<text x="772.9" y="271.4" text-anchor="middle" class="sub">Cookbook</text>
+<text x="772.9" y="288.6" text-anchor="middle" class="sub">(9.5 × 12 in)</text>
+
+<!-- Side legs & steel plates -->
+<rect x="681.2" y="343.2" width="31.6" height="3" class="metal"/>
+<rect x="799.7" y="343.2" width="31.6" height="3" class="metal"/>
+<polygon points="689.0,346.2 705.1,346.2 693.6,441.0 684.4,441.0" class="stock"/>
+<polygon points="807.4,346.2 823.5,346.2 828.1,441.0 818.9,441.0" class="stock"/>
+
+<!-- Side callouts (external, on right) -->
+<path d="M670.0,78.0 H842.5 M670.0,72.0 V86.0 M842.5,72.0 V86.0" class="dim"/>
+<text x="756.2" y="70.0" text-anchor="middle">15 in deep</text>
+
+<text x="874.5" y="137.4" class="accent-txt">Single USB-C cord</text>
+<text x="874.5" y="154.4" class="sub">12-in drawer slides leave</text>
+<text x="874.5" y="170.4" class="sub">1-9/16 in rear cord loop</text>
+
+<line x1="713.2" y1="188.8" x2="870.5" y2="188.8" class="dim"/>
+<text x="874.5" y="192.8" class="accent-txt">Removable 1/2-in false back</text>
+<text x="874.5" y="209.8" class="sub">3-1/2 in void hides brick + strip</text>
+
+<line x1="825.5" y1="345.2" x2="870.5" y2="345.2" class="dim"/>
+<text x="874.5" y="349.2" class="sub">1/8-in angled steel plate</text>
+<text x="874.5" y="366.2" class="sub">inset 2-5/14 in from front</text>
+
+<text x="670.0" y="471.0" class="sub">Wall outlet sits inside open lower-left back bay; cord rises through mid-shelf notch.</text>
+</svg>
