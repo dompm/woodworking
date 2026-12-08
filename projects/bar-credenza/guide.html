@@ -1,0 +1,309 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bar credenza — build guide</title><style>/* Shared guide presentation; embed this file in generated standalone pages. */
+:root {
+  color-scheme:light;
+  --paper:#f7f5f0;
+  --ink:#263635;
+  --muted:#596a65;
+  --rule:#cdd3cd;
+  --accent:#2b655e;
+  --surface:#e9ede6;
+  --wood:#c8a882;
+  --cut:#a87f4c;
+  --highlight-soft:#dce9e3;
+  --warning:#8a4b43;
+  --shadow:rgba(38,54,53,.08);
+  --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --serif:ui-serif,Charter,"Bitstream Charter","Iowan Old Style",Georgia,serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+* {
+  box-sizing:border-box;
+}
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:17px/1.65 system-ui,-apple-system,sans-serif;
+}
+main {
+  max-width:960px;
+  padding:30px 28px 90px;
+  margin:auto;
+}
+nav {
+  display:flex;
+  gap:24px;
+  flex-wrap:wrap;
+  border-bottom:1px solid var(--rule);
+  padding-bottom:16px;
+  margin-bottom:40px;
+  font-size:15px;
+}
+h1 {
+  font-size:38px;
+  line-height:1.2;
+  letter-spacing:-1px;
+  margin:0 0 24px;
+}
+h2 {
+  font-size:28px;
+  line-height:1.25;
+  margin:64px 0 20px;
+}
+h3 {
+  font-size:22px;
+  line-height:1.3;
+  margin:46px 0 20px;
+}
+p {
+  margin:15px 0;
+}
+a {
+  color:var(--accent);
+  text-underline-offset:3px;
+}
+figure {
+  margin:26px 0 30px;
+}
+img {
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:5px;
+}
+figure svg {
+  display:block;
+  width:100%;
+  height:auto;
+}
+.step-body {
+  min-width:0;
+}
+figcaption {
+  font-size:14px;
+  line-height:1.5;
+  color:var(--muted);
+  margin-top:10px;
+}
+li {
+  margin:12px 0;
+}
+table {
+  border-collapse:collapse;
+  width:100%;
+  font-size:15px;
+}
+th,td {
+  padding:12px 14px;
+  text-align:left;
+  vertical-align:top;
+  border-bottom:1px solid var(--rule);
+}
+th {
+  font-weight:600;
+  background:var(--surface);
+}
+.table-wrap {
+  overflow-x:auto;
+  margin:24px 0;
+}
+code {
+  font-size:.88em;
+  background:var(--surface);
+  padding:2px 5px;
+  border-radius:3px;
+}
+pre {
+  overflow-x:auto;
+  background:var(--surface);
+  padding:20px;
+  border-radius:5px;
+}
+pre code {
+  padding:0;
+}
+footer {
+  border-top:1px solid var(--rule);
+  margin-top:60px;
+  padding-top:20px;
+  font-size:14px;
+  color:var(--muted);
+}
+@media(max-width:600px) {
+  main {
+    padding:22px 16px 60px;
+  }
+  h1 {
+    font-size:30px;
+  }
+  h2 {
+    font-size:25px;
+  }
+  h3 {
+    font-size:21px;
+  }
+  body {
+    font-size:16px;
+  }
+}
+@media print {
+  body {
+    background:white;
+    font-size:11pt;
+  }
+  main {
+    max-width:none;
+    padding:0;
+  }
+  nav,footer {
+    display:none;
+  }
+  pre {
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+  }
+  h2,h3 {
+    break-after:avoid;
+  }
+  figure,table {
+    break-inside:avoid;
+  }
+  figure {
+    max-width:650px;
+  }
+  a {
+    color:inherit;
+  }
+  img {
+    max-height:600px;
+    object-fit:contain;
+  }
+}
+
+/* Shared technical drawing language for inline shop diagrams. */
+.dwg { background:var(--surface); border:1px solid var(--rule); padding:.4rem; }
+.dwg .wp { fill:var(--wood); stroke:var(--ink); stroke-width:1.1; stroke-opacity:.55; }
+.dwg .void { fill:var(--paper); stroke:var(--ink); stroke-width:.8; stroke-opacity:.4; }
+.dwg .cut { fill:var(--cut); stroke:var(--ink); stroke-width:.8; stroke-opacity:.5; }
+.dwg .cut.end { fill:var(--accent); fill-opacity:.75; }
+.dwg .leg { stroke:var(--ink); stroke-width:2.6; stroke-opacity:.6; stroke-linecap:round; fill:none; }
+.dwg .dim,.dwg .tick { stroke:var(--accent); stroke-width:1; fill:none; }
+.dwg .arrow { stroke:var(--warning); stroke-width:1.6; fill:none; }
+.dwg text { font-family:var(--mono); font-variant-numeric:tabular-nums; }
+.dwg .num { font-size:11px; fill:var(--ink); }
+.dwg .lbl { font-size:10px; letter-spacing:.11em; fill:var(--accent); }
+.dwg .edge { font-size:9.5px; letter-spacing:.13em; fill:var(--muted); }
+.dwg .edge.front { fill:var(--warning); }
+.dwg .tpl { fill:var(--highlight-soft); stroke:var(--ink); stroke-width:.9; stroke-opacity:.5; }
+.dwg .rtr { fill:#41454b; stroke:none; }
+.dwg .shank { fill:#9aa0a6; stroke:var(--ink); stroke-width:.6; stroke-opacity:.4; }
+.dwg .cutter { fill:#8d949c; stroke:var(--ink); stroke-width:.7; stroke-opacity:.5; }
+.dwg .bearing { fill:var(--warning); stroke:var(--ink); stroke-width:.7; stroke-opacity:.5; }
+.dwg .warn { font-size:10.5px; fill:var(--warning); }
+.dwg .note { font-size:9.5px; fill:var(--muted); }
+</style></head><body><main><nav><a href="README.md">Project</a><a href="BUILD.md">Editable guide</a></nav><h1 id="bar-credenza-build-guide">Bar credenza — build guide</h1>
+<p>A 42-inch mid-century bar credenza with two equal bays: upper drawers for work electronics and bar tools, an open lower-left cookbook shelf with a hidden 3-1/2-inch rear power-brick chase, and a closed lower-right overflow bottle cabinet. Overall size is <strong>42 × 15 × 30 inches</strong> (21-1/2-inch mitred carcase on 8-1/2-inch splayed tapered legs mounted on 1/8-inch angled steel plates).</p>
+<figure><a href="renders/beauty_walnut_staged.png"><img src="renders/beauty_walnut_staged.png" alt="Walnut bar credenza with removable bottle step and upright cookbooks" loading="lazy"></a><figcaption>Walnut bar credenza with removable bottle step and upright cookbooks</figcaption></figure>
+<h2 id="layout-and-zoning">Layout and zoning</h2>
+<p>The carcase splits symmetrically at the centre into two <strong>19-7/8-inch-wide</strong> openings. A continuous 3/4-inch horizontal shelf sits in 1/4-inch-deep side dadoes, dividing the height into a <strong>5-inch</strong> upper drawer band and a <strong>14-1/4-inch</strong> lower bay. The 1/4-inch back panel is omitted behind the lower-left bay so the credenza straddles the wall outlet directly; a removable 1/2-inch false back inside the cookbook bay hides a surge strip and laptop power brick while leaving 11 inches of book depth in front. A rear-left notch in the mid-shelf passes a single USB-C cable up behind the 12-inch left drawer box.</p>
+<figure><a href="renders/layout_section.svg"><img src="renders/layout_section.svg" alt="Front carcase zoning and side section through the rear cable chase" loading="lazy"></a><figcaption>Front carcase zoning and side section through the rear cable chase</figcaption></figure>
+<h2 id="stock-and-cut-list">Stock and cut list</h2>
+<p><strong>Material note:</strong> 3/4-inch walnut or cherry veneered plywood with matching iron-on edge banding is the simplest and most stable choice across a 15-inch carcase depth with inset drawers and a door. Solid 3/4-inch hardwood works with the same dimensions if grain runs horizontally along the top, bottom and mid-shelf and vertically on the sides (use elongated holes when screwing the back panel and leg plates).</p>
+<h3 id="3-4-inch-primary-panels-walnut-or-cherry-ply-solid">3/4-inch primary panels (walnut or cherry ply / solid)</h3>
+<div class="table-wrap"><table><thead><tr><th>Part</th><th>Qty</th><th>Finished size (W × D × T)</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Top</td><td>1</td><td><code>42 × 15 × 3/4 in</code></td><td>Opposing 45° bevel mitres across 15-in ends (40-1/2 in inside short-to-short); 1/4-in centre dado; 3/8 × 1/4-in rear rabbet</td></tr>
+<tr><td>Bottom</td><td>1</td><td><code>42 × 15 × 3/4 in</code></td><td>Opposing 45° bevel mitres across 15-in ends; 1/4-in centre dado; 1/2 × 1/4-in cookbook divider dado; rear rabbet</td></tr>
+<tr><td>Sides (left, right)</td><td>2</td><td><code>21-1/2 × 15 × 3/4 in</code></td><td>Opposing 45° bevel mitres across 15-in ends (20 in inside); 1/4-in mid-shelf dado; rear rabbet</td></tr>
+<tr><td>Mid-shelf (continuous)</td><td>1</td><td><code>41 × 14-3/8 × 3/4 in</code></td><td>Seats 1/4 in into both side dadoes; 1/4-in dadoes top &amp; bottom at centre; 1/2-in dado bottom-left; 2-1/2 × 1-1/4-in rear-left cord notch</td></tr>
+<tr><td>Centre divider, lower</td><td>1</td><td><code>14-3/4 × 14-3/8 × 3/4 in</code></td><td>Seats 1/4 in into bottom and mid-shelf dadoes; front edge recessed 1/8 in</td></tr>
+<tr><td>Centre divider, upper</td><td>1</td><td><code>5-1/2 × 14-3/8 × 3/4 in</code></td><td>Seats 1/4 in into mid-shelf and top dadoes; front edge recessed 1/8 in</td></tr>
+<tr><td>Inset drawer fronts</td><td>2</td><td><code>19-5/8 × 4-3/4 × 3/4 in</code></td><td>Cut sequentially from one continuous board for matched horizontal grain; 1/8-in reveal all around</td></tr>
+<tr><td>Inset door (lower right)</td><td>1</td><td><code>19-5/8 × 14 × 3/4 in</code></td><td>Horizontal grain; 1/8-in reveal all around; hinged on right edge</td></tr>
+<tr><td>Adjustable right shelf *(optional)*</td><td>1</td><td><code>19-3/4 × 13 × 3/4 in</code></td><td>Sits on 5 mm shelf pins inside lower-right bay if splitting for glassware</td></tr>
+<tr><td>Bottle step plinth *(optional)*</td><td>1</td><td><code>37-1/2 × 4-3/4 × 2-1/4 in</code></td><td>Closed-front mitred or rabbeted shell from offcuts, fitted with felt pads</td></tr>
+</tbody></table></div>
+<h3 id="1-2-inch-1-4-inch-secondary-sheet-stock-baltic-birch-matching-ply">1/2-inch &amp; 1/4-inch secondary sheet stock (Baltic birch / matching ply)</h3>
+<div class="table-wrap"><table><thead><tr><th>Part</th><th>Qty</th><th>Finished size</th><th>Material &amp; notes</th></tr></thead><tbody>
+<tr><td>Cookbook vertical divider</td><td>1</td><td><code>14-3/4 × 10-1/4 × 1/2 in</code></td><td>Matching 1/2-in ply or planed solid; 1/2-in thickness routes in a single pass with the 1/2-in straight bit</td></tr>
+<tr><td>Removable false back</td><td>1</td><td><code>19-7/8 × 14-1/4 × 1/2 in</code></td><td>Held by four recessed corner cleats inside lower-left bay at 11 in from front edge</td></tr>
+<tr><td>Drawer sides</td><td>4</td><td><code>12 × 3-3/4 × 1/2 in</code></td><td>1/2-in Baltic birch; 1/4-in groove 1/4 in up from bottom edge</td></tr>
+<tr><td>Drawer sub-fronts &amp; backs</td><td>4</td><td><code>17-7/8 × 3-3/4 × 1/2 in</code></td><td>Butt or rabbeted into sides for an <code>18-7/8 × 12 in</code> exterior drawer box (<code>17-7/8 × 11 in</code> clear inside)</td></tr>
+<tr><td>Drawer bottoms</td><td>2</td><td><code>18-1/8 × 11-1/4 × 1/4 in</code></td><td>1/4-in ply seated in 1/8-in-deep grooves</td></tr>
+<tr><td>Carcase back panel</td><td>1</td><td><code>41-1/4 × 20-3/4 × 1/4 in</code></td><td>1/4-in ply seated in rear rabbet; cut out <code>19-7/8 × 14-1/4 in</code> lower-left rectangle over the wall outlet</td></tr>
+</tbody></table></div>
+<p>A single <strong>4 × 8 ft sheet of 3/4-inch veneered plywood</strong> covers the entire carcase, dividers, fronts, door and optional bottle plinth (rip 15-inch-wide strips on the 55-inch track first, leaving a clean strip for fronts and shelf). A <strong>2 × 4 ft handy panel</strong> each of 1/2-inch Baltic birch and 1/4-inch plywood covers the drawer boxes, false back and rear panel.</p>
+<figure><a href="renders/carcass_front.png"><img src="renders/carcass_front.png" alt="Bare carcase elevation showing continuous mid-shelf, split centre dividers, 1/2-inch book divider and recessed teal false back" loading="lazy"></a><figcaption>Bare carcase elevation showing continuous mid-shelf, split centre dividers, 1/2-inch book divider and recessed teal false back</figcaption></figure>
+<h2 id="tools-and-hardware">Tools and hardware</h2>
+<ul>
+<li>Makita SP6000 track saw + 55-inch rail (use the 2 mm scoring stop on veneered plywood faces before the full pass).</li>
+<li>Mastercraft plunge router with 1/2-inch straight carbide bit, 3/4-inch bronze guide bushing, adjustable bushing dado jig, edge guide and 45° bearing-guided chamfer bit (see <a href="../../TOOLS.md">TOOLS.md</a>).</li>
+<li>Digital caliper (measure actual plywood thickness—nominal 3/4-inch ply often runs 0.71–0.73 in; calibrate the bushing dado jig directly off the shelf stock).</li>
+<li>Drill/driver, 35 mm Forstner bit (for Euro hinge cups), 5 mm shelf-pin bit (optional), assembly tape, 24-inch clamps and ratchet straps with padded corner cauls.</li>
+<li><strong>Drawer slides:</strong> 2 pairs of <strong>12-inch full-extension side-mount ball-bearing slides</strong> (1/2-inch clearance per side).</li>
+<li><strong>Door hinges:</strong> 2 concealed <strong>110° inset European cup hinges</strong> (35 mm cup) + mounting plates.</li>
+<li><strong>Legs &amp; plates:</strong> 4 × <strong>8-1/2-inch tapered wood legs</strong> (with 3/4-inch brass ferrules and 5/16-18 hanger bolts) + 4 × <strong>2-3/4-inch square 10° angled steel leg mounting plates</strong> + 16 × <code>#10 × 5/8-inch</code> pan-head screws (verify screw protrusion stays strictly under stock thickness).</li>
+<li><strong>Pulls:</strong> 3 × <strong>6-1/2-inch slim brushed brass bar pulls</strong>.</li>
+<li><strong>Cable &amp; safety:</strong> Compact low-profile surge strip (mounted inside the 3-1/2-inch chase) and 1 hidden anti-tip wall strap anchored into a wall stud behind the top back edge.</li>
+</ul>
+<h2 id="1-break-down-panels-and-calibrate-thickness">1. Break down panels and calibrate thickness</h2>
+<ol>
+<li>Measure the actual thickness of the 3/4-inch sheet with calipers before cutting any dadoes or interior lengths. Adjust interior bay dimensions if the sheet is noticeably undersized (e.g. 18 mm / 0.71 in).</li>
+<li>Rip 15-inch-wide strips on the track saw using the 2 mm scoring pass to prevent veneer tearout. Rough-cut oversized blanks for the top, bottom and two sides (leave ~1-1/2 inches extra length on each for 45° bevel waste).</li>
+<li>Cut the continuous mid-shelf (<code>41 × 14-3/8 in</code>), split centre dividers (<code>14-3/4</code> and <code>5-1/2 × 14-3/8 in</code>), cookbook divider (<code>14-3/4 × 10-1/4 in</code>) and false back (<code>19-7/8 × 14-1/4 in</code>). Apply matching iron-on edge banding to all exposed front edges and flush-trim cleanly before routing dadoes.</li>
+<li>Keep same-thickness scrap for testing the bevel angle, dado fit and chamfer depth.</li>
+</ol>
+<h2 id="2-route-dadoes-rear-rabbets-and-cable-notch">2. Route dadoes, rear rabbets and cable notch</h2>
+<p>Perform all internal housing cuts while the panels are still flat and easy to clamp.</p>
+<figure><a href="renders/joinery_detail.svg"><img src="renders/joinery_detail.svg" alt="Mitre corner, 1/4-inch mid-shelf dado and 1/8-inch inset front reveal" loading="lazy"></a><figcaption>Mitre corner, 1/4-inch mid-shelf dado and 1/8-inch inset front reveal</figcaption></figure>
+<ol>
+<li><strong>Mid-shelf side dadoes (left &amp; right sides):</strong> Set the adjustable bushing jig directly off the mid-shelf stock (no measuring). Rout a <strong>1/4-inch-deep</strong> dado across each side panel at <code>5 inches</code> clear from the future top inner face (start the dado 1/8 inch back from the front rim—or run stopped 1/2 inch back and notch the shelf front corner if hiding the dado completely).</li>
+<li><strong>Centre divider dadoes (top, bottom &amp; mid-shelf):</strong> Rout <strong>1/4-inch-deep × 3/4-inch-wide</strong> dadoes centred at <code>20-5/8 to 21-3/8 in</code> from the left outside edge: underside of top, both faces of the mid-shelf (leaving a 1/4-inch solid web between them), and top face of the bottom panel.</li>
+<li><strong>Cookbook divider dadoes (bottom &amp; mid-shelf):</strong> Swap to a straight-edge guide with the <strong>1/2-inch straight bit</strong> (no shim needed for 1/2-inch stock) and rout a single-pass <strong>1/4-inch-deep</strong> dado centred <code>10-3/4 inches</code> from the left inner wall (<code>11-1/4 to 11-3/4 in</code> from outside left edge), running from <code>3/4 in</code> behind the front rim to <code>11 in</code>.</li>
+<li><strong>Rear back-panel rabbet:</strong> With the router edge guide, cut a <strong>3/8-inch-wide × 1/2-inch-deep</strong> rabbet along the rear inside edge of the top, bottom, left and right panels (this seats the 1/4-inch back panel 1/4 inch recessed from the rear edge without breaking through the 45° corner mitres).</li>
+<li><strong>USB-C pass-through notch:</strong> Cut a <code>2-1/2 × 1-1/4-inch</code> notch in the rear-left corner of the mid-shelf (<code>2 to 4-1/2 in</code> from the left outside edge) with the jigsaw so a charging cord passes cleanly from the lower outlet chase up behind the left drawer box.</li>
+</ol>
+<figure><a href="renders/joint.png"><img src="renders/joint.png" alt="Separated top-left corner showing 45-degree mitre faces and 1/4-inch mid-shelf dado" loading="lazy"></a><figcaption>Separated top-left corner showing 45-degree mitre faces and 1/4-inch mid-shelf dado</figcaption></figure>
+<h2 id="3-cut-the-eight-45-outer-mitres-and-dry-fit">3. Cut the eight 45° outer mitres and dry-fit</h2>
+<ol>
+<li>Tilt the SP6000 blade to 45°, lock both bevel stops and engage the rail anti-tip lever. Test two scrap bevels against a verified square until the seam closes dead-tight at 90°.</li>
+<li>Cut the first 45° bevel on each outer panel, then measure the exact outside long-point length (<strong>42 inches</strong> for top/bottom; <strong>21-1/2 inches</strong> for both sides) and cut the opposing bevel. Match top to bottom and left to right directly against each other so opposing panels are identical.</li>
+<li>Dry-assemble the outer box around the continuous mid-shelf and split dividers using strong tape on the outside corners and two light ratchet straps with padded cauls. Check both front and back diagonals—the housed mid-shelf and dividers naturally square the carcase. Confirm every mitre closes with moderate pressure before reaching for glue.</li>
+</ol>
+<h2 id="4-glue-the-carcase-and-install-the-back-panel">4. Glue the carcase and install the back panel</h2>
+<figure><a href="renders/exploded.png"><img src="renders/exploded.png" alt="Exploded view of carcase panels, dadoed internal frame, drawer boxes, fronts and leg hardware" loading="lazy"></a><figcaption>Exploded view of carcase panels, dadoed internal frame, drawer boxes, fronts and leg hardware</figcaption></figure>
+<ol>
+<li>Sand all interior faces to final grit before glue-up (keep glue surfaces inside dadoes and mitres bare).</li>
+<li>Tape the four outer panels in left–top–right–bottom sequence on a flat floor or bench, long points touching. Flip carefully so the bevel troughs face up.</li>
+<li>Glue the lower/upper centre dividers and 1/2-inch cookbook divider into the mid-shelf first so the internal frame holds together as one sub-assembly. Apply glue to all side/top/bottom dadoes and the eight 45° mitre faces, drop the internal frame onto the bottom panel, and fold the sides and top closed.</li>
+<li>Tape the final mitre corner, wrap two padded straps around the box, and check both diagonals immediately. Wipe squeeze-out from the open cookbook bay cleanly before it sets.</li>
+<li>Once cured, cut the <strong>1/4-inch back panel</strong> (<code>41-1/4 × 20-3/4 in</code>) and jigsaw out the <code>19-7/8 × 14-1/4-inch</code> lower-left opening over the wall outlet. Fasten the back into the rear rabbet with glue and brads (or short pan-head screws if using solid wood)—this locks the entire 42-inch carcase against racking.</li>
+</ol>
+<h2 id="5-fit-the-removable-false-back-3-1-2-inch-outlet-chase">5. Fit the removable false back (3-1/2-inch outlet chase)</h2>
+<figure><a href="renders/rear_chase.png"><img src="renders/rear_chase.png" alt="Rear view showing open lower-left wall-outlet bay and recessed teal false back" loading="lazy"></a><figcaption>Rear view showing open lower-left wall-outlet bay and recessed teal false back</figcaption></figure>
+<ol>
+<li>Glue four small <code>3/4 × 3/4-inch</code> wooden stop cleats inside the lower-left cookbook bay at <code>11-1/2 inches</code> from the front rim (just behind the 1/2-inch cookbook divider).</li>
+<li>Drop the <code>19-7/8 × 14-1/4 × 1/2-inch</code> false back against the cleats from the front (or secure from behind with four pocket/cleat screws so you can pop it out whenever swapping a power brick).</li>
+<li>Mount a compact low-profile surge strip on the rear face of the false back or inside the chase wall. Plug the strip into the wall outlet, strap the laptop power brick inside the 3-1/2-inch void, and thread only the thin USB-C cord up through the mid-shelf notch into the left drawer bay.</li>
+</ol>
+<h2 id="6-build-the-drawer-boxes-and-mount-12-inch-slides">6. Build the drawer boxes and mount 12-inch slides</h2>
+<ol>
+<li>Cut the 1/2-inch Baltic birch drawer sides (<code>12 × 3-3/4 in</code>) and sub-fronts/backs (<code>17-7/8 × 3-3/4 in</code>). Rout a 1/4-inch-wide × 1/8-inch-deep groove 1/4 inch up from the bottom edge of all pieces for the 1/4-inch ply bottom (<code>18-1/8 × 11-1/4 in</code>).</li>
+<li>Assemble two square <code>18-7/8 × 12 × 3-3/4-inch</code> boxes (glue + brads or pocket screws through the outer faces, which are hidden by the drawer slides). Check diagonals; the <code>17-7/8 × 11-inch</code> interior clears a 15.6-inch laptop (<code>14.5 × 9.6 in</code>), 15.6-inch portable monitor (<code>14.5 × 9.0 in</code>), mouse and headphones while leaving <code>1-9/16 inches</code> behind the box for the USB-C cord loop.</li>
+<li>Install the 12-inch side-mount slides recessed <strong><code>15/16 inch</code></strong> back from the front carcase rim (<code>3/16-inch</code> inset setback + <code>3/4-inch</code> drawer front thickness), mounted <code>3/8 inch</code> clear above the mid-shelf. Test smooth travel in both bays before attaching the fronts.</li>
+</ol>
+<h2 id="7-fit-inset-drawer-fronts-right-hinged-door-and-hardware">7. Fit inset drawer fronts, right-hinged door and hardware</h2>
+<ol>
+<li>Cut the two drawer fronts (<code>19-5/8 × 4-3/4 in</code>) and right door (<code>19-5/8 × 14 in</code>) with horizontal grain running left-to-right across all three faces. Edge-band all four edges if using veneered ply.</li>
+<li><strong>Door (lower right):</strong> Bore two 35 mm cup holes along the <strong>right edge</strong> of the door (so the door swings away from the dining chair) following your inset Euro hinge datasheet. Mount the hinges and dial in a uniform <strong>1/8-inch reveal</strong> all around, recessed <code>3/16 inch</code> behind the carcase rim. Add a magnetic catch or soft-close hinges.</li>
+<li><strong>Drawer fronts:</strong> Place 1/8-inch shims on the mid-shelf and sides, align each front <code>3/16 inch</code> back from the carcase rim, clamp lightly to the drawer sub-front, and drive four washer-head screws from inside the box through slightly oversized pilot holes for fine adjustment.</li>
+<li>Drill for the <strong>6-1/2-inch brass pulls</strong>: centred horizontally on the drawers (slightly above vertical centre), and vertically near the top-left corner of the right door. Remove all hardware before finishing.</li>
+</ol>
+<h2 id="8-chamfer-finish-mount-leg-plates-and-build-the-bottle-step">8. Chamfer, finish, mount leg plates and build the bottle step</h2>
+<ol>
+<li>After flushing any mitre seams, set the 45° chamfer bit on scrap for a subtle <strong>1/16-inch</strong> edge break and ease the front outer carcase perimeter and front edges of the drawers and door. Keep passes light on veneered ply so you don&#x27;t expose core layers (a crisp sanding block works just as cleanly on veneer).</li>
+<li>Sand and apply finish (hardwax oil or satin wipe-on polyurethane—use at least 3 thin coats on the top panel for spirit-drip resistance).</li>
+<li>Flip the cured carcase onto padding. Mark the four <strong>2-3/4-inch square angled steel leg plates</strong> centred at <strong><code>2-5/8 inches</code> from the left/right edges</strong> and <strong><code>2-3/8 inches</code> from the front/back edges</strong>, confirming the angled sockets splay <strong>outward toward the corners</strong>.</li>
+<li>Verify screw protrusion through the steel plate is strictly under 3/4 inch (<code>5/8-inch</code> <code>#10</code> pan-head screws leave ~1/4 inch of margin below the interior floor). Drill stopped pilot holes, screw down all four plates, and thread in the 8-1/2-inch brass-ferruled legs.</li>
+<li><strong>Optional 2-1/4-inch bottle step:</strong> Assemble a <code>37-1/2 × 4-3/4 × 2-1/4-inch</code> closed-front box from matching offcuts, stick four thin felt pads underneath, and set it loose <code>1/2 inch</code> from the back edge of the top.</li>
+<li><strong>Final placement:</strong> Position the credenza ~4 inches clear of the baseboard heater over the wall outlet and attach the hidden rear anti-tip strap to a wall stud before loading 20 bottles on top.</li>
+</ol><footer>Images open at full size when selected. Generated from the editable Markdown guide.</footer></main></body></html>

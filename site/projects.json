@@ -156,6 +156,47 @@
           "caption": "Corner joint"
         }
       ]
+    },
+    {
+      "slug": "bar-credenza",
+      "title": "Bar credenza",
+      "status": "Design",
+      "description": "A compact bar sideboard with upright cookbook storage and a hidden laptop charging bay.",
+      "material": "Walnut or cherry ply, birch drawers, brass and steel",
+      "dimensions": "42 \u00d7 15 \u00d7 30 in",
+      "hero": "renders/beauty_walnut_staged.png",
+      "guides": [
+        {
+          "file": "guide.html",
+          "title": "Build guide"
+        }
+      ],
+      "notes": [
+        "A 21-1/2-inch mitred carcase sits on 8-1/2-inch splayed tapered legs mounted with 1/8-inch angled steel plates. A continuous dadoed mid-shelf separates two 12-inch drawer bays above from an open upright cookbook shelf and a right-hinged overflow bottle cabinet below.",
+        "The back panel opens over the wall outlet behind the cookbook bay, where a removable 1/2-inch false back creates a 3-1/2-inch chase for a surge strip and laptop power brick with a single charging cord rising into the upper-left drawer."
+      ],
+      "views": [
+        {
+          "file": "renders/beauty_walnut_front.png",
+          "caption": "Front view with removable two-tier bottle step"
+        },
+        {
+          "file": "renders/beauty_walnut_empty.png",
+          "caption": "Unstaged studio view"
+        },
+        {
+          "file": "renders/beauty_cherry_staged.png",
+          "caption": "Warm cherry option"
+        },
+        {
+          "file": "renders/exploded.png",
+          "caption": "Parts and assembly"
+        },
+        {
+          "file": "renders/rear_chase.png",
+          "caption": "Rear outlet bay and recessed false back"
+        }
+      ]
     }
   ]
 }

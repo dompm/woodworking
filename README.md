@@ -10,6 +10,7 @@ Browse the [projects and build guides](https://woodworking.dominiquepiche.com/).
 | [Wine rack](https://woodworking.dominiquepiche.com/projects/wine-rack/) | A twelve-bottle rack with housed shelves and splayed legs. | Design | [Build guide](https://woodworking.dominiquepiche.com/guides/wine-rack/guide.html) |
 | [Salt boxes](https://woodworking.dominiquepiche.com/projects/salt-boxes/) | Two small hardwood boxes with pivoting lids, sized for MSG and sugar. | Design | [Build notes](https://woodworking.dominiquepiche.com/guides/salt-boxes/guide.html) |
 | [Bedside table](https://woodworking.dominiquepiche.com/projects/bedside-table/) | An open birch cubby on tapered steel legs. | Design | [Build guide](https://woodworking.dominiquepiche.com/guides/bedside-table/guide.html) |
+| [Bar credenza](https://woodworking.dominiquepiche.com/projects/bar-credenza/) | A compact bar sideboard with upright cookbook storage and a hidden laptop charging bay. | Design | [Build guide](https://woodworking.dominiquepiche.com/guides/bar-credenza/guide.html) |
 
 ## Website
 
