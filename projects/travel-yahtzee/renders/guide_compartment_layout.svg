@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" role="img" aria-label="Divider positions — inches"><rect width="1000" height="720" fill="#faf8f3"/><style>text{font-family:Arial,sans-serif;font-size:19px;fill:#263a3b}.title{font-size:27px;font-weight:bold}.small{font-size:16px}.wood{fill:#dfc7a1;stroke:#69543c;stroke-width:2}.metal{fill:#bfd7dc;stroke:#315d6a;stroke-width:2}.line{fill:none;stroke:#476368;stroke-width:1.6}.dim{fill:none;stroke:#476368;stroke-width:1.6;marker-start:url(#tick);marker-end:url(#tick)}</style><defs><marker id="tick" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M5 0V10" stroke="#476368" stroke-width="1.5"/></marker></defs><text x="36" y="46" class="title">Divider positions — inches</text>
+<rect class="wood" x="100" y="110" width="696.67692" height="381.91335999999995"/>
+<rect x="120.5" y="130.5" width="655.67692" height="340.91335999999995" fill="#faf8f3" stroke="#476368"/>
+<rect x="645.91336" y="130.5" width="38.740080000000034" height="340.91335999999995" fill="#bfd7dc"/>
+<rect class="wood" x="625.41336" y="130.5" width="20.5" height="340.91335999999995"/>
+<rect class="wood" x="684.65344" y="130.5" width="20.5" height="340.91335999999995"/>
+<text x="300.5" y="250">4 × 6-in scorepad</text>
+<text x="265.5" y="288" class="small">Paper bay: 6 5/32 in clear</text>
+<text x="729.15344" y="185" transform="rotate(90 729.15344 185)" class="small">Dice bay: 55/64 in clear</text>
+<path class="line" d="M655.91336 155V80H600.41336"/>
+<text x="600.41336" y="73" text-anchor="end" class="small">Pencil bay: 15/32 in clear</text>
+<path class="dim" d="M120.5 536.91336H625.41336"/>
+<path class="line" d="M120.5 110V591.91336M625.41336 491.91335999999995V541.91336M684.65344 491.91335999999995V596.91336"/>
+<text x="290.5" y="564.91336" class="small">Paper-side divider: 6 5/32 in</text>
+<path class="dim" d="M120.5 591.91336H684.65344"/>
+<text x="290.5" y="618.91336" class="small">Dice-side divider: 6 7/8 in</text>
+<text x="40" y="335" transform="rotate(-90 40 335)" class="small">Front / lid entry</text>
+<text x="95" y="654.91336" class="small">Positions are from the FRONT INSIDE FACE to each divider’s near face.</text>
+<text x="95" y="681.91336" class="small">Top view; lid, contents, scoop and pin omitted. Fractions rounded to 1/64 in.</text>
+</svg>

@@ -6,21 +6,30 @@ A Christmas gift: a slim sliding-lid box for a personalized 4 × 6-inch
 scorepad, five 15 mm dice, and a Zebra TS-3-sized mini mechanical pencil.
 The dice and pencil each have their own transverse compartment above the pad.
 
-**Preferred: finger-jointed corners, grooved ¼-inch walls, ⅛-inch plywood lid.**
-**Simple option: plain butt joints**, with the same outside dimensions and
-contents and less corner machining. Glued-on lid tracks remain a selectable
+**Current simple build: butt-jointed corners, grooved ¼-inch walls and a ⅛-inch plywood lid.**
+**Optional: finger joints**, with the same outside dimensions and
+contents but an additional corner-machining setup. Glued-on lid tracks remain a selectable
 alternative to grooves for either corner style.
 
-![Preferred version, open](renders/finger_open.png)
+![Simple butt-joint version, open](renders/butt_open.png)
 
-| | Grooved walls | Added strips |
+## Dimensions at a glance
+
+Measurements below are in **inches**. Fractions are rounded to the nearest
+1/64 inch; small fitting clearances stay in decimal inches to avoid rounding
+them away. Decimal values retain the model dimensions. Use matching pieces
+or a shared saw setting to establish mating lengths rather than adding rounded
+fractions together. These are the nominal **¼-inch wall/bottom and ⅛-inch lid**
+settings; fit grooves to the actual finished lid.
+
+<!-- measurements:overview -->
+| Measurement | Grooved version | Added-strip alternative |
 |---|---|---|
-| Outside | 118.30 × 215.80 × 35.33 mm | 131.00 × 215.80 × 35.33 mm |
-| Approximate inches | 4.66 × 8.50 × 1.39 | 5.16 × 8.50 × 1.39 |
-| Wall / bottom | ¼-inch nominal Baltic birch | Same |
-| Lid | ⅛-inch plywood | Same |
-| Lid support | ⅛-inch-deep grooves in the long sides | ¼-inch projecting ledges and retaining strips |
-| Paper pocket | 105.60 × 156.40 mm | Same, measured between track tips |
+| Outside width × length × height | 4 21/32 × 8 1/2 × 1 25/64 in | 5 5/32 × 8 1/2 × 1 25/64 in |
+| Paper pocket, clear width × length | 4 5/32 × 6 5/32 in | 4 5/32 × 6 5/32 in |
+| Wall and bottom stock | 1/4 × 1/4 in | Same stock |
+| Lid stock | 1/8 in (0.1250) | Same stock |
+<!-- /measurements:overview -->
 
 The grooves leave approximately ⅛ inch behind them and ¼ inch above them.
 They are feasible in sound Baltic birch; check a sample for voids, veneer
@@ -44,7 +53,7 @@ thickness planer listed.
 The finger pitch is ¼ inch. Side walls retain the lowest finger; end walls
 have its complementary socket. Reference all machining from the bottom edge,
 including the lower front: its height is three pitches, while the back has
-a final partial finger of about 3.6 mm. Do not center the pattern separately
+a final partial finger of about 9/64 inch. Do not center the pattern separately
 on each board. Joint depth follows actual stock thickness, not finger width.
 
 ### Simple option: plain butt joints
@@ -60,7 +69,7 @@ and overall dimensions match the finger-joint version, but the end blanks are sh
 use `exports/butt_cutlist.md`. The applied bottom helps hold the assembly square;
 plain corners have less glue area and no locating shoulder, so use a square
 assembly fixture and test a representative glued scrap corner before choosing
-this construction for travel. No pins or hidden reinforcement are shown.
+this construction for travel. No corner pins or hidden reinforcement are shown.
 
 ## Build sequence
 
@@ -68,12 +77,37 @@ The illustrations use the simple butt-joint walls. The finger-joint version
 follows the same assembly order after its corners are machined. Exploded views
 show where parts belong; they do not show clamps or an operating router setup.
 
-### 1. Measure and prepare the parts
+### 1. Cut the blanks
+
+<!-- measurements:cutlist -->
+#### Butt joints with routed grooves: blank sizes
+
+| Part | Qty | Length × height/width × thickness | Decimal inches, same order |
+|---|---|---|---|
+| Bottom | 1 | 8 1/2 × 4 21/32 × 1/4 in | 8.4961 × 4.6575 × 0.2500 |
+| Long sides | 2 | 8 1/2 × 1 9/64 × 1/4 in | 8.4961 × 1.1407 × 0.2500 |
+| Front | 1 | 4 5/32 × 3/4 × 1/4 in | 4.1575 × 0.7500 × 0.2500 |
+| Back | 1 | 4 5/32 × 1 9/64 × 1/4 in | 4.1575 × 1.1407 × 0.2500 |
+| Internal dividers | 2 | 4 5/32 × 45/64 × 1/4 in | 4.1575 × 0.7100 × 0.2500 |
+| Pencil-riser layers | 2 | 4 5/32 × 15/32 × 1/4 in | 4.1575 × 0.4724 × 0.2500 |
+| Sliding lid | 1 | 8 15/64 × 4 25/64 × 1/8 in | 8.2382 × 4.3917 × 0.1250 |
+
+For finger joints, the front and back are 4 21/32 in (4.6575) wide instead; use the finger-joint cut list for those corners.
+<!-- /measurements:cutlist -->
+
+For the bottom and two long sides, crosscut one wider blank to their shared
+length, then rip off their different widths. In the butt-joint version, cut
+one wide blank to the fitted distance between the side walls, then rip the
+front, back and two dividers to their different heights. Allow saw kerf and
+extra stock for practice grooves; the table gives finished blanks, not a
+sheet-cutting layout.
+
 
 ![The two long grooved sides, lower front, full-height back and applied bottom](renders/butt_stage01.png)
 
-Measure the actual wall, bottom, and lid stock; measure the dice and pencil
-including clip. Print a full-size score sheet and test the writing space.
+Check the actual wall, bottom and lid stock thickness. The contents are
+already sized for the 4 × 6-inch sheets and 99 mm pencil; check only if your
+items differ from that design.
 Update the model and regenerate the cut list. The pictured scorecard is
 a layout placeholder, not the personalized printable score sheet.
 Make a scrap corner and a separate grooved-wall/lid sample first. If using
@@ -84,6 +118,31 @@ stock stable throughout each cut. Crosscut narrow strips using a fine
 handsaw and shooting board; do not rely on the mitre saw whose guard is
 still flagged for service in the shop inventory.
 ### 2. Cut the corners and lid grooves
+
+<!-- measurements:grooves -->
+| Setting | Inches | Reference |
+|---|---|---|
+| Groove lower edge | 3/4 in (0.7500) | Up from each side wall’s bottom edge |
+| Groove depth | 1/8 in (0.1250) | Into the inside face, not through the wall |
+| Model groove width | 9/64 in (0.1407) | Fit to the actual finished lid |
+| Model thickness clearance, total | 0.0157 in | Above and below the lid combined |
+| Upper lip | 1/4 in (0.2500) | From groove’s upper edge to wall’s top |
+| Wood behind groove | 1/8 in (0.1250) | Remaining wall thickness |
+| Rear end of groove | 8 1/4 in (8.2461) | From front end of long wall |
+| Uncut rear length | 1/4 in (0.2500) | Rear joint area |
+<!-- /measurements:grooves -->
+
+Lay each long side flat, inside face up. Reference the **bottom edge of the
+wall itself**, not the underside of the applied box bottom. The top edge of
+the short front piece is a physical gauge for the groove's lower edge. Use
+the same supported fixture, fence setting and rear travel stop for both sides.
+The stop must account for the cutter radius; verify the actual end of the cut
+on scrap. The current model leaves the last wall-thickness at the rear uncut.
+
+A nominal ⅛-inch bit is a starting point, not a required final groove width.
+Test the finished lid in a scrap groove and widen only as needed for smooth
+travel. The model's slot clearance below is a design allowance, not a cutter
+you need to buy.
 
 ![Enlarged cross-section of the wall groove and plywood lid](renders/guide_groove_section.svg)
 
@@ -120,6 +179,26 @@ before fitting the internal pieces.
 
 ### 5. Add the dividers and raised pencil floor
 
+<!-- measurements:layout -->
+| Measurement | Inches | Meaning |
+|---|---|---|
+| Paper bay | 6 5/32 in (6.1575) | Clear space |
+| Paper-side divider, near face | 6 5/32 in (6.1575) | Position from front inside face |
+| Pencil bay | 15/32 in (0.4724) | Clear space between dividers |
+| Dice-side divider, near face | 6 7/8 in (6.8799) | Position from front inside face |
+| Dice bay | 55/64 in (0.8661) | Clear space |
+| Each divider height | 45/64 in (0.7100) | Above the top of the applied bottom |
+| Pencil floor height | 1/2 in (0.5000) | Two layers above the box floor |
+<!-- /measurements:layout -->
+
+![Compartment locations measured from the front inside face, in inches](renders/guide_compartment_layout.svg)
+
+Measure the divider positions from the **inside face of the front wall**.
+The position is to the divider face nearest the front, not its centreline.
+Alternatively, fit the parts using spacer blocks for the clear bays. Dry-fit
+the back bay as well before gluing: avoid accumulating rounding error across
+the box.
+
 ![Exploded internal dividers and laminated pencil riser above their final positions](renders/butt_stage04.png)
 
 Cut the dividers and the semicircular paper finger scoop. Laminate the two
@@ -130,6 +209,24 @@ stays full height. The two narrow riser layers sit between the dividers.
 Ease the lid's back corners to clear the round-ended stopped grooves.
 
 ### 6. Fit the sliding lid, then finish
+
+<!-- measurements:lid -->
+| Lid-fit check | Inches | How to use it |
+|---|---|---|
+| Nominal lid length × width × thickness | 8 15/64 × 4 25/64 × 1/8 in | Starting blank; fit gradually |
+| Model side clearance, each edge | 0.0079 in | Between lid edge and groove bottom |
+| Lid engagement in each groove | 7/64 in (0.1171) | Overlap supporting the lid |
+| Lid underside above box floor | 49/64 in (0.7579) | Check over pencil and dice |
+| Pin centre from either side | 2 21/64 in (2.3287) | Centre of front wall |
+| Pin centre back from front outside face | 1/8 in (0.1250) | Centre of front wall thickness |
+<!-- /measurements:lid -->
+
+The contents already match the design: a 4 × 6-inch scorepad, the 99 mm mini
+pencil and five 15 mm dice; ordinary 16 mm dice also fit the nominal box.
+Check the lid fit rather than remeasuring every item. Apply thin coats of your
+water-based polyurethane, keep all glue faces bare, and test the finished
+sliding surfaces before finishing the actual lid. Let the finish cure with
+the lid removed before putting in the paper.
 
 ![Lid partly inserted through the lower front and into the side grooves](renders/butt_stage05.png)
 
@@ -143,22 +240,6 @@ drop pin. The pin blocks the lid in shear while the magnet holds it seated
 upside-down, and its low head stays recessed below the ¼-inch side rim.
 
 ![Completed box with the mini pencil, five dice and scorepad](renders/butt_top.png)
-
-## Timing decision
-
-Budget estimates below are planning allowances, not measured build times.
-Both routes share paper design, stock sourcing, a lid-fit sample, assembly,
-and the chosen finish's actual drying/curing schedule.
-
-| Route | Additional allowance | Decision checkpoint |
-|---|---|---|
-| Butt joints + grooves | One groove setup/practice session; no corner jig | Scrap corner glues square and groove slides cleanly |
-| Finger joints + grooves | A weekend for table construction and another session for jig tuning, potentially longer | Complete four-sided scrap box assembles square without forcing |
-
-With Christmas on December 25, a useful personal cutoff is **December 1**:
-if the table and practice box are not working then, use butt-jointed walls and
-keep the remaining time for lid fitting, personalization, and finish. This is
-an optional scheduling suggestion; no reminder or deadline has been created.
 
 ## Model and renders
 
@@ -175,6 +256,10 @@ blender -b -P projects/travel-yahtzee/render_guides.py -- --samples 48
 python3 projects/travel-yahtzee/illustrate_guides.py
 python3 projects/travel-yahtzee/build_guides.py
 ```
+
+The inch measurement tables regenerate directly from OpenSCAD when
+`build_guides.py` runs; edit the model rather than the marked measurement
+blocks. `illustrate_guides.py` uses the same live dimensions for its diagrams.
 
 The build exports individual OpenSCAD meshes, blank-size cut lists, and a
 manifest. Blender imports those meshes rather than reconstructing the box.
