@@ -15,23 +15,23 @@ alternative to grooves for either corner style.
 
 ## Dimensions at a glance
 
-Measurements below are in **inches**. Fractions are rounded to the nearest
-1/64 inch; small fitting clearances stay in decimal inches to avoid rounding
-them away. Decimal values retain the model dimensions. Use matching pieces
-or a shared saw setting to establish mating lengths rather than adding rounded
-fractions together. These are the nominal **¼-inch wall/bottom and ⅛-inch lid**
-settings; fit grooves to the actual finished lid.
+Cutting and compartment dimensions are in **fractional inches, in steps of
+1/16 inch or larger**. These are actual revised model dimensions, not rounded
+copies of the old metric layout. The lid blank is slightly oversized for
+fitting. Groove width, running clearance and other fitted dimensions stay in
+decimal inches where needed; set them with an actual finished lid sample.
+The stock settings are nominal **¼-inch walls/bottom and a ⅛-inch lid**.
 
 <!-- measurements:overview -->
 | Measurement | Grooved version | Added-strip alternative |
 |---|---|---|
-| Outside width × length × height | 4 21/32 × 8 1/2 × 1 25/64 in | 5 5/32 × 8 1/2 × 1 25/64 in |
-| Paper pocket, clear width × length | 4 5/32 × 6 5/32 in | 4 5/32 × 6 5/32 in |
+| Outside width × length × height | 4 5/8 × 8 1/2 × 1 7/16 in | 5 1/8 × 8 1/2 × 1 7/16 in |
+| Paper pocket, clear width × length | 4 1/8 × 6 1/8 in | 4 1/8 × 6 1/8 in |
 | Wall and bottom stock | 1/4 × 1/4 in | Same stock |
-| Lid stock | 1/8 in (0.1250) | Same stock |
+| Lid stock | 1/8 in | Same stock |
 <!-- /measurements:overview -->
 
-The grooves leave approximately ⅛ inch behind them and ¼ inch above them.
+The grooves leave ⅛ inch behind them and slightly more than ¼ inch above them.
 They are feasible in sound Baltic birch; check a sample for voids, veneer
 breakout, lid fit, and damage after repeated sliding before machining the walls.
 A wider supported blank or a carrier jig keeps the router stable. The rear
@@ -53,7 +53,7 @@ thickness planer listed.
 The finger pitch is ¼ inch. Side walls retain the lowest finger; end walls
 have its complementary socket. Reference all machining from the bottom edge,
 including the lower front: its height is three pitches, while the back has
-a final partial finger of about 9/64 inch. Do not center the pattern separately
+a final partial finger of 3/16 inch. Do not center the pattern separately
 on each board. Joint depth follows actual stock thickness, not finger width.
 
 ### Simple option: plain butt joints
@@ -82,17 +82,19 @@ show where parts belong; they do not show clamps or an operating router setup.
 <!-- measurements:cutlist -->
 #### Butt joints with routed grooves: blank sizes
 
-| Part | Qty | Length × height/width × thickness | Decimal inches, same order |
-|---|---|---|---|
-| Bottom | 1 | 8 1/2 × 4 21/32 × 1/4 in | 8.4961 × 4.6575 × 0.2500 |
-| Long sides | 2 | 8 1/2 × 1 9/64 × 1/4 in | 8.4961 × 1.1407 × 0.2500 |
-| Front | 1 | 4 5/32 × 3/4 × 1/4 in | 4.1575 × 0.7500 × 0.2500 |
-| Back | 1 | 4 5/32 × 1 9/64 × 1/4 in | 4.1575 × 1.1407 × 0.2500 |
-| Internal dividers | 2 | 4 5/32 × 45/64 × 1/4 in | 4.1575 × 0.7100 × 0.2500 |
-| Pencil-riser layers | 2 | 4 5/32 × 15/32 × 1/4 in | 4.1575 × 0.4724 × 0.2500 |
-| Sliding lid | 1 | 8 15/64 × 4 25/64 × 1/8 in | 8.2382 × 4.3917 × 0.1250 |
+| Part | Qty | Length × height/width × thickness |
+|---|---|---|
+| Bottom | 1 | 8 1/2 × 4 5/8 × 1/4 in |
+| Long sides | 2 | 8 1/2 × 1 3/16 × 1/4 in |
+| Front | 1 | 4 1/8 × 3/4 × 1/4 in |
+| Back | 1 | 4 1/8 × 1 3/16 × 1/4 in |
+| Internal dividers | 2 | 4 1/8 × 11/16 × 1/4 in |
+| Pencil-riser layers | 2 | 4 1/8 × 1/2 × 1/4 in |
+| Lid blank — trim to fit | 1 | 8 1/4 × 4 3/8 × 1/8 in |
 
-For finger joints, the front and back are 4 21/32 in (4.6575) wide instead; use the finger-joint cut list for those corners.
+The crosspiece widths assume actual 1/4 in walls. If your plywood is thinner, use the dry-fitted inside width as the gauge for the front, back and dividers.
+
+For finger joints, the front and back are 4 5/8 in wide instead; use the finger-joint cut list for those corners.
 <!-- /measurements:cutlist -->
 
 For the bottom and two long sides, crosscut one wider blank to their shared
@@ -122,14 +124,14 @@ still flagged for service in the shop inventory.
 <!-- measurements:grooves -->
 | Setting | Inches | Reference |
 |---|---|---|
-| Groove lower edge | 3/4 in (0.7500) | Up from each side wall’s bottom edge |
-| Groove depth | 1/8 in (0.1250) | Into the inside face, not through the wall |
-| Model groove width | 9/64 in (0.1407) | Fit to the actual finished lid |
+| Groove lower edge | 3/4 in | Up from each side wall’s bottom edge |
+| Groove depth | 1/8 in | Into the inside face, not through the wall |
+| Model groove width | 0.1407 in | Fit to the actual finished lid |
 | Model thickness clearance, total | 0.0157 in | Above and below the lid combined |
-| Upper lip | 1/4 in (0.2500) | From groove’s upper edge to wall’s top |
-| Wood behind groove | 1/8 in (0.1250) | Remaining wall thickness |
-| Rear end of groove | 8 1/4 in (8.2461) | From front end of long wall |
-| Uncut rear length | 1/4 in (0.2500) | Rear joint area |
+| Upper lip | 0.2968 in | From groove’s upper edge to wall’s top |
+| Wood behind groove | 1/8 in | Remaining wall thickness |
+| Rear end of groove | 8 1/4 in | From front end of long wall |
+| Uncut rear length | 1/4 in | Rear joint area |
 <!-- /measurements:grooves -->
 
 Lay each long side flat, inside face up. Reference the **bottom edge of the
@@ -141,7 +143,7 @@ on scrap. The current model leaves the last wall-thickness at the rear uncut.
 
 A nominal ⅛-inch bit is a starting point, not a required final groove width.
 Test the finished lid in a scrap groove and widen only as needed for smooth
-travel. The model's slot clearance below is a design allowance, not a cutter
+travel. The model's slot clearance in the table is a design allowance, not a cutter
 you need to buy.
 
 ![Enlarged cross-section of the wall groove and plywood lid](renders/guide_groove_section.svg)
@@ -182,13 +184,13 @@ before fitting the internal pieces.
 <!-- measurements:layout -->
 | Measurement | Inches | Meaning |
 |---|---|---|
-| Paper bay | 6 5/32 in (6.1575) | Clear space |
-| Paper-side divider, near face | 6 5/32 in (6.1575) | Position from front inside face |
-| Pencil bay | 15/32 in (0.4724) | Clear space between dividers |
-| Dice-side divider, near face | 6 7/8 in (6.8799) | Position from front inside face |
-| Dice bay | 55/64 in (0.8661) | Clear space |
-| Each divider height | 45/64 in (0.7100) | Above the top of the applied bottom |
-| Pencil floor height | 1/2 in (0.5000) | Two layers above the box floor |
+| Paper bay | 6 1/8 in | Clear space |
+| Paper-side divider, near face | 6 1/8 in | Position from front inside face |
+| Pencil bay | 1/2 in | Clear space between dividers |
+| Dice-side divider, near face | 6 7/8 in | Position from front inside face |
+| Dice bay | 7/8 in | Clear space |
+| Each divider height | 11/16 in | Above the top of the applied bottom |
+| Pencil floor height | 1/2 in | Two layers above the box floor |
 <!-- /measurements:layout -->
 
 ![Compartment locations measured from the front inside face, in inches](renders/guide_compartment_layout.svg)
@@ -196,8 +198,7 @@ before fitting the internal pieces.
 Measure the divider positions from the **inside face of the front wall**.
 The position is to the divider face nearest the front, not its centreline.
 Alternatively, fit the parts using spacer blocks for the clear bays. Dry-fit
-the back bay as well before gluing: avoid accumulating rounding error across
-the box.
+the back bay as well and check the whole layout before gluing.
 
 ![Exploded internal dividers and laminated pencil riser above their final positions](renders/butt_stage04.png)
 
@@ -213,12 +214,14 @@ Ease the lid's back corners to clear the round-ended stopped grooves.
 <!-- measurements:lid -->
 | Lid-fit check | Inches | How to use it |
 |---|---|---|
-| Nominal lid length × width × thickness | 8 15/64 × 4 25/64 × 1/8 in | Starting blank; fit gradually |
+| Lid blank, length × width × thickness | 8 1/4 × 4 3/8 × 1/8 in | Trim edges until it slides freely; blank is not final fit |
+| Model fitted lid length | 8.2421 in | Reference only; fit to your assembled box |
+| Model fitted lid width | 4.3593 in | Reference only; fit to your grooves |
 | Model side clearance, each edge | 0.0079 in | Between lid edge and groove bottom |
-| Lid engagement in each groove | 7/64 in (0.1171) | Overlap supporting the lid |
-| Lid underside above box floor | 49/64 in (0.7579) | Check over pencil and dice |
-| Pin centre from either side | 2 21/64 in (2.3287) | Centre of front wall |
-| Pin centre back from front outside face | 1/8 in (0.1250) | Centre of front wall thickness |
+| Lid engagement in each groove | 0.1171 in | Overlap supporting the lid |
+| Lid underside above box floor | 0.7579 in | Check over pencil and dice |
+| Pin centre from either side | 2 5/16 in | Centre of front wall |
+| Pin centre back from front outside face | 1/8 in | Centre of front wall thickness |
 <!-- /measurements:lid -->
 
 The contents already match the design: a 4 × 6-inch scorepad, the 99 mm mini

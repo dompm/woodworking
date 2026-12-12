@@ -56,3 +56,33 @@ with tempfile.TemporaryDirectory() as tmp:
         r=subprocess.run(['openscad','-o',str(Path(tmp)/'invalid.csg'),'-D',definition,str(MODEL)],capture_output=True,text=True)
         assert 'ERROR: Assertion' in r.stderr,f'Invalid parameter accepted: {definition}'
 print('Oversize contents and insufficient groove backing rejected',flush=True)
+
+# Stock blanks and placement gauges stay on the shop ruler's 1/16-inch grid.
+# The sliding lid is deliberately smaller than its rough blank by fit clearances.
+from measurements import read_manifest
+for joint,track in [('butt','groove'),('finger','groove'),('finger','strips')]:
+    dimensions,parts=read_manifest(joint,track)
+    for name,part in parts.items():
+        if name in ('base','left','right','front','back','dice_divider',
+                    'pencil_divider','pencil_riser_bottom','pencil_riser_top'):
+            assert all(abs(v*16-round(v*16))<.0001 for v in part['size']),(name,part)
+    assert abs(dimensions[3]-4.125)<.0001 and abs(dimensions[4]-6.125)<.0001
+    assert abs(parts['pencil_riser_bottom']['size'][1]-.5)<.0001
+    clear=(dimensions[7]-parts['lid']['size'][2])/2
+    rough=(parts['lid']['size'][0]+2*clear,parts['lid']['size'][1]+clear)
+    assert all(abs(v*16-round(v*16))<.0001 for v in rough),rough
+    assert .005<clear<.01
+print('Main blanks, compartment sizes and lid starting blanks use 1/16-inch steps',flush=True)
+with tempfile.TemporaryDirectory() as tmp:
+    harness=Path(tmp)/'contents.scad'
+    harness.write_text(f'include <{MODEL}>\nscale(UNIT) intersection() {{lid(); union() {{\n'
+                      'for(i=[len(wood_parts)+len(rail_parts):len(parts)-1])\n'
+                      'if(parts[i][0]!="lock_pin") part(i);}}\n')
+    for die in (15,16):
+        target=Path(tmp)/f'contents-{die}.stl'
+        result=subprocess.run(['openscad','-o',str(target),'-D','mode="none"',
+                               '-D',f'DIE={die}/25.4',str(harness)],capture_output=True,text=True)
+        assert 'ERROR:' not in result.stderr,result.stderr
+        if target.exists():assert volume(target)<.001,f'{die} mm contents touch lid'
+        else:assert 'Current top level object is empty' in result.stderr,result.stderr
+print('Lid clears the pencil, scorepad and both 15 mm / 16 mm dice',flush=True)

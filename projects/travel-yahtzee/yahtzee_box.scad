@@ -12,12 +12,12 @@ LID = 0.125;
 PAPER_W = 4;
 PAPER_L = 6;
 PAPER_H = 4/25.4;
-PAPER_CLEAR = 4/25.4;
+PAPER_CLEAR = 1/8; // total extra width/length around the 4 x 6 scorepad
 DIE = 15/25.4;
 PENCIL_L = 99.1/25.4;
 PENCIL_D = 5.6/25.4;
-DICE_BAY = 22/25.4;
-PENCIL_BAY = 12/25.4;
+DICE_BAY = 7/8;
+PENCIL_BAY = 1/2;
 FINGER = 0.25;
 GROOVE_DEPTH = 0.125;
 SLIDE_CLEAR = 0.2/25.4; // each side, including above/below the lid
@@ -29,17 +29,17 @@ PAD_L = PAPER_L + PAPER_CLEAR;
 MARGIN = T + (track == "strips" ? RAIL : 0);
 W = PAD_W + 2*MARGIN;
 L = PAD_L + 2*T + 2*T + DICE_BAY + PENCIL_BAY;
-// Front height is three complete fingers. Side/back have a substantial lip
-// above the thin lid; the last back finger is partial, never a sliver.
+// Front height is three complete fingers. Keep the side/back blank height
+// on a 1/16-inch grid independently of the fitted lid clearance.
 FRONT_H = 3*FINGER;
 LID_Z = BASE + FRONT_H + SLIDE_CLEAR;
 SLOT_Z = BASE + FRONT_H;
 SLOT_H = LID + 2*SLIDE_CLEAR;
-H = SLOT_Z + SLOT_H + T;
-SIDE_H = H - BASE;
+SIDE_H = FRONT_H + LID + T + 1/16;
+H = BASE + SIDE_H;
 LOWER_Z = SLOT_Z - RAIL;
 UPPER_Z = SLOT_Z + SLOT_H;
-DIV_H = FRONT_H - 0.04;
+DIV_H = FRONT_H - 1/16;
 DICE_Y = L-T-DICE_BAY;
 DIV1_Y = DICE_Y-T;
 PENCIL_Y = DIV1_Y-PENCIL_BAY;
@@ -62,6 +62,7 @@ $fn=32;
 assert(joinery=="finger" || joinery=="butt");
 assert(track=="groove" || track=="strips");
 assert(T-GROOVE_DEPTH >= 0.1, "Insufficient wood behind the lid groove");
+assert(H >= UPPER_Z + T, "Side walls must contain the upper retaining strips");
 assert(DIE+0.03 < FRONT_H, "Dice hit the lid");
 assert(PENCIL_L+4/25.4 < PAD_W, "Pencil needs more end clearance");
 assert(2*T+PENCIL_D+0.02 < FRONT_H, "Raised pencil hits the lid");

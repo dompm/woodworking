@@ -1,5 +1,5 @@
 """Generate explanatory SVGs; box dimensions are read from OpenSCAD exports."""
-from measurements import read_manifest, fraction
+from measurements import read_manifest, fraction, inches
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 OUT=HERE/'renders'
@@ -8,20 +8,21 @@ t=parts['left']['size'][0]*25.4
 depth=dimensions[6]*25.4
 slot=dimensions[7]*25.4
 lid=parts['lid']['size'][2]*25.4
+lip=(parts['left']['size'][2]-dimensions[5]-dimensions[7])*25.4
 style='''<style>text{font-family:Arial,sans-serif;font-size:19px;fill:#263a3b}.title{font-size:27px;font-weight:bold}.small{font-size:16px}.wood{fill:#dfc7a1;stroke:#69543c;stroke-width:2}.metal{fill:#bfd7dc;stroke:#315d6a;stroke-width:2}.line{fill:none;stroke:#476368;stroke-width:1.6}.dim{fill:none;stroke:#476368;stroke-width:1.6;marker-start:url(#tick);marker-end:url(#tick)}</style><defs><marker id="tick" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M5 0V10" stroke="#476368" stroke-width="1.5"/></marker></defs>'''
 def save(name,title,content,height=520):
     (OUT/name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 {height}" role="img" aria-label="{title}"><rect width="1000" height="{height}" fill="#faf8f3"/>{style}<text x="36" y="46" class="title">{title}</text>{content}</svg>')
 
-s=20;x=125;top=95;right=x+t*s;back=x+(t-depth)*s;gy=top+t*s;gb=gy+slot*s
+s=20;x=125;top=95;right=x+t*s;back=x+(t-depth)*s;gy=top+lip*s;gb=gy+slot*s
 save('guide_groove_section.svg','Sliding lid: enlarged cross-section',f'''
 <path class="wood" d="M{x} {top}H{right}V{gy}H{back}V{gb}H{right}V420H{x}Z"/>
 <rect class="metal" x="{back+4}" y="{gy+4}" width="360" height="{lid*s}"/>
-<path class="line" d="M{right} 120H610"/><text x="625" y="126">{fraction(t/25.4)} in upper lip</text>
+<path class="line" d="M{right} 120H610"/><text x="625" y="126">{inches(lip/25.4)} upper lip</text>
 <path class="line" d="M{back+364} {gy+lid*s/2+4}H610"/><text x="625" y="{gy+lid*s/2+10}">{fraction(lid/25.4)} in plywood lid</text>
 <path class="line" d="M{back} {gb+12}L490 365H610"/><text x="625" y="371">{fraction(depth/25.4)} in groove depth</text>
 <path class="dim" d="M{x} 452H{right}"/><text x="{x}" y="484">{fraction(t/25.4)} in wall</text>
 <text x="625" y="420">{fraction((t-depth)/25.4)} in wood behind groove</text>
-<text x="625" y="451" class="small">Slot: {fraction(slot/25.4)} in nominal; fit to finished lid.</text>
+<text x="625" y="451" class="small">Slot: {inches(slot/25.4)}; fit to finished lid.</text>
 <text x="625" y="478" class="small">Thickness play: {slot/25.4-lid/25.4:.4f} in total.</text>
 ''')
 
@@ -83,7 +84,7 @@ body=f'''
 <text x="{front+170}" y="{bottom+127}" class="small">Dice-side divider: {fraction((dice-front)/scale)} in</text>
 <text x="40" y="{oy+225}" transform="rotate(-90 40 {oy+225})" class="small">Front / lid entry</text>
 <text x="95" y="{bottom+163}" class="small">Positions are from the FRONT INSIDE FACE to each divider’s near face.</text>
-<text x="95" y="{bottom+190}" class="small">Top view; lid, contents, scoop and pin omitted. Fractions rounded to 1/64 in.</text>
+<text x="95" y="{bottom+190}" class="small">Top view; lid, contents, scoop and pin omitted. Layout dimensions use 1/16-in steps.</text>
 '''
 save('guide_compartment_layout.svg','Divider positions — inches',body,height=720)
 print('Generated groove, compartment, finger-spacing and table-layout diagrams')

@@ -23,15 +23,15 @@ def read_manifest(joinery='butt', track='groove', definitions=()):
         return rows[0][1:],{row[1]:dict(position=row[2],size=row[3]) for row in rows[1:]}
 
 def fraction(value):
-    f=Fraction(round(value*64),64)
+    f=Fraction(round(value*16),16)
     whole,remainder=divmod(f.numerator,f.denominator)
     return (f'{whole} ' if whole and remainder else str(whole) if whole else '')+(f'{remainder}/{f.denominator}' if remainder else '')
 
 def inches(value):
-    # Rounding a running clearance to 1/64 can double it; retain decimals.
-    return f'{value:.4f} in' if value < 1/32 else f'{fraction(value)} in ({value:.4f})'
+    # Fitted dimensions stay decimal instead of being rounded to a saw setting.
+    on_grid=abs(value*16-round(value*16))<0.0001
+    return f'{fraction(value)} in' if on_grid else f'{value:.4f} in'
 def size(values):return ' × '.join(fraction(v) for v in values)+' in'
-def exact(values):return ' × '.join(f'{v:.4f}' for v in values)
 def table(headers,rows):
     return '\n'.join(['| '+' | '.join(headers)+' |','|'+'---|'*len(headers),
                       *['| '+' | '.join(map(str,row))+' |' for row in rows]])
@@ -56,9 +56,13 @@ def sections(definitions=()):
             ('Internal dividers','dice_divider',2,(0,2,1)),('Pencil-riser layers','pencil_riser_bottom',2,(0,1,2)),
             ('Sliding lid','lid',1,(1,0,2))]:
         values=[p[name]['size'][axis] for axis in axes]
-        rows.append([label,qty,size(values),exact(values)])
+        if name=='lid':
+            values=[values[0]+clear,values[1]+2*clear,values[2]]
+            label='Lid blank — trim to fit'
+        rows.append([label,qty,size(values)])
     result['cutlist']='#### Butt joints with routed grooves: blank sizes\n\n'+table(
-        ['Part','Qty','Length × height/width × thickness','Decimal inches, same order'],rows)
+        ['Part','Qty','Length × height/width × thickness'],rows)
+    result['cutlist']+='\n\nThe crosspiece widths assume actual '+inches(wall)+' walls. If your plywood is thinner, use the dry-fitted inside width as the gauge for the front, back and dividers.'
     result['cutlist']+='\n\nFor finger joints, the front and back are '+inches(finger['front']['size'][0])+' wide instead; use the finger-joint cut list for those corners.'
     groove_stop=p['back']['position'][1]
     result['grooves']=table(['Setting','Inches','Reference'],[
@@ -82,7 +86,9 @@ def sections(definitions=()):
           ['Pencil floor height',inches(riser['size'][2]+p['pencil_riser_top']['size'][2]),'Two layers above the box floor']]
     result['layout']=table(['Measurement','Inches','Meaning'],rows)
     result['lid']=table(['Lid-fit check','Inches','How to use it'],[
-        ['Nominal lid length × width × thickness',size((lid['size'][1],lid['size'][0],lid['size'][2])),'Starting blank; fit gradually'],
+        ['Lid blank, length × width × thickness',size((lid['size'][1]+clear,lid['size'][0]+2*clear,lid['size'][2])),'Trim edges until it slides freely; blank is not final fit'],
+        ['Model fitted lid length',inches(lid['size'][1]),'Reference only; fit to your assembled box'],
+        ['Model fitted lid width',inches(lid['size'][0]),'Reference only; fit to your grooves'],
         ['Model side clearance, each edge',inches(clear),'Between lid edge and groove bottom'],
         ['Lid engagement in each groove',inches(depth-clear),'Overlap supporting the lid'],
         ['Lid underside above box floor',inches(lid['position'][2]-base),'Check over pencil and dice'],
