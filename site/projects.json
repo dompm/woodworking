@@ -48,7 +48,7 @@
       "status": "Built",
       "description": "Hardwood kitchen tongs with hand-planed tips and sanded edges.",
       "material": "Hardwood, believed to be maple",
-      "dimensions": "Adjustable 12 in model; built size unmeasured",
+      "dimensions": "10 in long \u00b7 1 in wide arms \u00b7 2.75 mm thick",
       "hero": "photos/built.jpg",
       "guides": [
         {
@@ -58,12 +58,12 @@
       ],
       "notes": [
         "The photographed tongs are built. A hand plane shaped the gripping ends, followed by sanding to round the edges. The wood species is not confirmed.",
-        "The CAD is an adjustable reconstruction with proposed dimensions, not a measured as-built record. Two thin arms fit around a tapered spacer; the model shows the open position without simulating flex."
+        "The CAD uses the confirmed arm dimensions: 10 inches long, 1 inch wide and 2.75 mm thick, with a rectangular 3/4-inch-thick spacer. The spacer length and tip profile remain adjustable estimates; the model does not simulate flex."
       ],
       "views": [
         {
           "file": "renders/layout.svg",
-          "caption": "Proposed arm profile and spacer dimensions"
+          "caption": "Arm dimensions and adjustable tip profile"
         },
         {
           "file": "renders/assembly.svg",

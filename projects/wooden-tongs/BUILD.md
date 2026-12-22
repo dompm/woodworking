@@ -8,22 +8,23 @@ handle. A hand plane shapes the tapered gripping ends; sanding rounds the edges.
 ## Built example and model
 
 The photograph shows the completed build. The hand-planing and edge-sanding
-steps worked well. The wood is believed to be maple; the species, exact finished
-dimensions and applied finish have not been confirmed.
+steps worked well. The arms are **10 inches long, 1 inch wide and 2.75 mm thick**.
+The wood is believed to be maple; the species and applied finish have not been confirmed.
+The rectangular spacer is **3/4 inch thick** throughout.
 
-The CAD is a reconstruction with adjustable starting dimensions, **not measured
-as-built drawings**. Its open shape is a layout for fitting the parts, not a
+The CAD uses those arm dimensions; the spacer length and tip profile are
+adjustable estimates. Its open shape is a layout for fitting the parts, not a
 prediction of spring force. The sequence below is a suggested repeatable method;
 it does not claim every setup was used in the photographed build.
 
-![Arm profile and spacer, from the model; proposed dimensions](renders/layout.svg)
+![Arm profile and rectangular spacer; confirmed sizes with estimated tip taper and spacer length](renders/layout.svg)
 
 ## Stock, tools and sizing
 
 Use dry, straight-grained hardwood without knots, checks or grain running out
 across the thin arms. A small rough-sawn offcut is enough; it does not need a
 paid surfacing operation if you can prepare sound reference surfaces yourself.
-See the [model-derived cut list](CUTLIST.md) for proposed blank sizes.
+See the [model-derived cut list](CUTLIST.md) for blank sizes.
 
 - Track saw for initial stock preparation, with the rail supported and the work secured.
 - Sharp Stanley No. 4 hand plane, pencil, square and calipers.
@@ -31,7 +32,7 @@ See the [model-derived cut list](CUTLIST.md) for proposed blank sizes.
 - Wood glue whose manufacturer permits the intended food-contact use after curing.
 - Food-contact mineral oil, such as IKEA SKYDD, if an oiled surface is wanted.
 
-Arm thickness and spacer angle both affect the squeeze. Start slightly thick,
+Arm thickness and free length both affect the squeeze. Start slightly thick,
 then thin the arms evenly if needed. A small increase in thickness can make a
 large difference in stiffness. Test gently rather than forcing a stiff arm.
 
@@ -60,11 +61,11 @@ the hand plane, clamp hardware and bench fastening are omitted for clarity.
 
 ## 3. Fit the spacer and test the opening
 
-![Open assembly and proposed tapered spacer, viewed from above](renders/assembly.svg)
+![Open assembly with a rectangular 3/4-inch-thick spacer, viewed from above](renders/assembly.svg)
 
-1. Shape the spacer while it is still attached to a longer piece, then cut it free. Its two glue faces spread the arms slightly toward the tips.
+1. Cut a rectangular spacer with flat, parallel glue faces. Its 3/4-inch thickness sets the resting gap between the arms. Match its height to the arm width; the model's spacer length remains an adjustable estimate.
 2. Dry-fit the three parts. Check that the arms align, the glue faces close fully, and the opening suits the job. Gently test the squeeze without overstressing an unsupported arm.
-3. Adjust thickness or spacer taper as needed. Treat the CAD angle as a starting point; species, grain and actual dimensions determine the spring action.
+3. Adjust arm thickness or spacer length as needed. Species, grain and actual dimensions determine the spring action. Keep the spacer's glue faces parallel.
 4. Apply glue to both spacer faces, align the arms and clamp with padded blocks. Keep the tips aligned and remove squeeze-out from inside the handle. Follow the adhesive manufacturer's clamping and full-cure instructions before flexing or using the tongs.
 
 ## 4. Final sanding and optional oil

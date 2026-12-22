@@ -1,6 +1,6 @@
 # Wooden tongs
 
-Two thin hardwood arms joined around a small tapered spacer. The gripping ends
+Two thin hardwood arms joined around a small rectangular spacer. The gripping ends
 narrow in width; their edges are sanded round.
 
 ![The built wooden tongs, hand-planed and sanded](photos/built.jpg)
@@ -13,11 +13,12 @@ to make the edges smooth and rounded.
 
 ## Model and dimensions
 
-The [OpenSCAD model](wooden_tongs.scad) is an adjustable reconstruction of the
-photograph, not a measured record of the finished object. Its initial arm length
-is 12 inches; the other dimensions are proposed starting values. Measure the
-actual stock and try the spring action before committing to an arm thickness
-or spacer angle. Thin wood varies considerably in stiffness and strength.
+The [OpenSCAD model](wooden_tongs.scad) uses the confirmed arm dimensions:
+10 inches long, 1 inch wide and 2.75 mm thick, with a rectangular 3/4-inch-thick spacer.
+The spacer length and gripping-tip
+profile remain adjustable estimates from the photograph. For another build,
+measure the actual stock and try the spring action before committing to an arm
+thickness. Thin wood varies considerably in stiffness and strength.
 
 The model shows the open, unloaded assembly. It does not simulate flexing or
 the small edge radii made by hand sanding. Grain must run along the arms.

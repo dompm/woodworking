@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 570" role="img" aria-labelledby="title desc">
-<title id="title">Proposed arm profile and spacer</title><desc id="desc">Dimensioned side profile and top view of spacer from OpenSCAD. All dimensions are proposed, not measured as built.</desc>
+<title id="title">Arm profile and spacer</title><desc id="desc">Dimensioned profiles from OpenSCAD. Arm dimensions are confirmed; spacer length and tip profile are estimates.</desc>
 <style>text{font:18px system-ui,sans-serif;fill:#263a3b} .small{font-size:15px;fill:#53696a} .line{stroke:#476368;stroke-width:1.5;fill:none} .dim{stroke:#53696a;stroke-width:1;fill:none} .accent{stroke:#315d6a;stroke-width:2;fill:none}</style>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#315d6a"/></marker></defs>
 <rect width="1200" height="570" fill="#faf8f3"/><text x="70" y="40">Arm profile · make two</text>
-<text x="70" y="68" class="small">Proposed CAD dimensions · inches · grain runs along the arm</text>
-<polygon points="70.000,230.000 1090.000,230.000 1090.000,214.062 898.750,155.625 70.000,155.625" fill="#dfc7a1" stroke="#476368" stroke-width="1.5"/>
+<text x="70" y="68" class="small">Confirmed arm size · estimated tip taper · grain runs along the arm</text>
+<polygon points="70.000,230.000 1090.000,230.000 1090.000,210.875 860.500,128.000 70.000,128.000" fill="#dfc7a1" stroke="#476368" stroke-width="1.5"/>
 <path d="M70 260 H1090 M70 250 V270 M1090 250 V270" class="dim"/>
-<text x="580" y="287" text-anchor="middle">12 in</text>
-<path d="M898.75 105 V85 H1090 V105" class="dim"/>
-<text x="994.375" y="78" text-anchor="middle">2 1/4 in taper</text>
-<path d="M50 230 V155.625" class="dim"/>
-<text x="70" y="325">Arm width 7/8 in · tip width 3/16 in · thickness 1/8 in</text>
+<text x="580" y="287" text-anchor="middle">10 in</text>
+<path d="M860.5 105 V85 H1090 V105" class="dim"/>
+<text x="975.25" y="78" text-anchor="middle">2 1/4 in taper</text>
+<path d="M50 230 V128.0" class="dim"/>
+<text x="70" y="325">Arm width 1 in · tip width 3/16 in (estimate) · thickness 2.75 mm</text>
 <text x="70" y="382">Spacer · top view</text>
-<polygon points="70.000,491.250 280.000,500.000 280.000,430.000 70.000,438.750" fill="#bfd7dc" stroke="#476368" stroke-width="1.5"/>
-<text x="370" y="425">Length 1 1/2 in · height 7/8 in</text>
-<text x="370" y="455">Gap thickness: 3/8 in at heel → 1/2 in at front</text>
-<text x="370" y="485" class="small">Shape on a longer offcut, then cut free.</text>
+<polygon points="70.000,517.500 280.000,517.500 280.000,412.500 70.000,412.500" fill="#bfd7dc" stroke="#476368" stroke-width="1.5"/>
+<text x="370" y="425">Length 1 1/2 in · height 1 in</text>
+<text x="370" y="455">Thickness 3/4 in throughout · parallel glue faces</text>
+<text x="370" y="485" class="small">Spacer length is estimated; thickness is confirmed.</text>
 <text x="70" y="545" class="small">Small edge radii are formed by sanding and are omitted from the CAD.</text></svg>

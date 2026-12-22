@@ -3,7 +3,6 @@ import ast
 from fractions import Fraction
 from html import escape
 import json
-import math
 from pathlib import Path
 import subprocess
 import sys
@@ -45,28 +44,28 @@ def main():
     if len(lines) != 1:
         raise RuntimeError(result.stderr)
     values = ast.literal_eval(lines[0])
-    length, width, thick, taper, tip, spacer, heel, nose, angle, gap, profile, wedge = values
+    length, width, thick, taper, tip, spacer, spacer_thick, profile, wedge = values
     names = ['length', 'arm_width', 'arm_thickness', 'taper_length', 'tip_width',
-             'spacer_length', 'heel_gap', 'spacer_front_gap', 'splay_degrees',
-             'tip_gap', 'arm_profile', 'spacer_profile']
+             'spacer_length', 'spacer_thickness', 'arm_profile', 'spacer_profile']
     (HERE / 'exports' / 'dimensions.json').write_text(json.dumps(
-        {'units': 'inches (angle in degrees)', 'dimensions_status': 'proposed, not measured as built',
+        {'units': 'inches', 'dimensions_status': 'arm dimensions and spacer thickness confirmed; spacer length and tip profile estimated',
          **dict(zip(names, values))}, indent=2) + '\n')
-    cut_list = f'''# Wooden tongs — proposed cut list
+    cut_list = f'''# Wooden tongs — cut list
 
-Generated from `wooden_tongs.scad` by `generate.py`. These are adjustable model
-dimensions, not measurements of the built example. Sizes below are finished
-targets; leave allowance for sawing, planing and sanding.
+Generated from `wooden_tongs.scad` by `generate.py`. Arm dimensions are confirmed
+from the build, as is the rectangular spacer's thickness. Spacer length and tip
+profile remain adjustable estimates.
+Sizes below are finished targets; leave allowance for sawing, planing and sanding.
 
 | Part | Quantity | Length × width × thickness | Notes |
 |---|---|---|---|
-| Arm | 2 | {inches(length)} × {inches(width)} × {inches(thick)} in | Grain along length; matching straight-grained stock |
-| Spacer | 1 | {inches(spacer)} × {inches(width)} × {inches(nose)} in blank | Taper gap thickness from {inches(heel)} in at heel to {inches(nose)} in at front |
+| Arm | 2 | {inches(length)} in × {inches(width)} in × {thick*25.4:.2f} mm | Grain along length; matching straight-grained stock |
+| Spacer | 1 | {inches(spacer)} × {inches(width)} × {inches(spacer_thick)} in | Rectangular; parallel glue faces; length estimated |
 
 The edge taper occupies the final {inches(taper)} in of each arm and leaves
 {inches(tip)} in of width at the tip. Arm thickness stays constant before sanding.
-The spacer sets each arm at approximately {angle:.2f}° to the centreline, with
-an unloaded tip gap of approximately {gap:.2f} in in this rigid model.
+The rectangular spacer sets an unloaded gap of {inches(spacer_thick)} in
+between the parallel arms in this rigid model.
 Test the real wood's flex before glue-up. Small sanded radii are not modeled.
 '''
     (HERE / 'CUTLIST.md').write_text(cut_list)
@@ -78,36 +77,35 @@ Test the real wood's flex before glue-up. Small sanded radii are not modeled.
         coords = ' '.join(f'{x + px * factor:.3f},{y - py * factor:.3f}' for px, py in points)
         return f'<polygon points="{coords}" fill="{fill}" stroke="#476368" stroke-width="1.5"/>'
 
-    svg_file('layout.svg', 570, 'Proposed arm profile and spacer',
-             'Dimensioned side profile and top view of spacer from OpenSCAD. All dimensions are proposed, not measured as built.',
+    svg_file('layout.svg', 570, 'Arm profile and spacer',
+             'Dimensioned profiles from OpenSCAD. Arm dimensions are confirmed; spacer length and tip profile are estimates.',
              f'''<text x="70" y="40">Arm profile · make two</text>
-<text x="70" y="68" class="small">Proposed CAD dimensions · inches · grain runs along the arm</text>
+<text x="70" y="68" class="small">Confirmed arm size · estimated tip taper · grain runs along the arm</text>
 {polygon(profile, 70, 230)}
 <path d="M70 260 H1090 M70 250 V270 M1090 250 V270" class="dim"/>
 <text x="580" y="287" text-anchor="middle">{inches(length)} in</text>
 <path d="M{70+(length-taper)*scale} 105 V85 H1090 V105" class="dim"/>
 <text x="{1090-taper*scale/2}" y="78" text-anchor="middle">{inches(taper)} in taper</text>
 <path d="M50 230 V{230-width*scale}" class="dim"/>
-<text x="70" y="325">Arm width {inches(width)} in · tip width {inches(tip)} in · thickness {inches(thick)} in</text>
+<text x="70" y="325">Arm width {inches(width)} in · tip width {inches(tip)} in (estimate) · thickness {thick*25.4:.2f} mm</text>
 <text x="70" y="382">Spacer · top view</text>
 {polygon(wedge, 70, 465, 140, '#bfd7dc')}
 <text x="370" y="425">Length {inches(spacer)} in · height {inches(width)} in</text>
-<text x="370" y="455">Gap thickness: {inches(heel)} in at heel → {inches(nose)} in at front</text>
-<text x="370" y="485" class="small">Shape on a longer offcut, then cut free.</text>
+<text x="370" y="455">Thickness {inches(spacer_thick)} in throughout · parallel glue faces</text>
+<text x="370" y="485" class="small">Spacer length is estimated; thickness is confirmed.</text>
 <text x="70" y="545" class="small">Small edge radii are formed by sanding and are omitted from the CAD.</text>''')
 
-    a = math.radians(angle)
-    upper = [(x*math.cos(a)-y*math.sin(a), heel/2+x*math.sin(a)+y*math.cos(a))
+    upper = [(x, spacer_thick/2+y)
              for x,y in [(0,0),(length,0),(length,thick),(0,thick)]]
     lower = [(x,-y) for x,y in upper]
     svg_file('assembly.svg', 390, 'Open tongs viewed from above',
-             'The spacer splays two constant-thickness arms. This rigid layout does not model flex.',
+             'A rectangular spacer separates two parallel constant-thickness arms. This rigid layout does not model flex.',
              f'''<text x="70" y="42">Open assembly · top view</text>
-<text x="70" y="72" class="small">Proposed layout · spacer highlighted · no flex simulation</text>
+<text x="70" y="72" class="small">Rectangular spacer highlighted · no flex simulation</text>
 {polygon(lower,70,210)}{polygon(upper,70,210)}{polygon(wedge,70,210,fill='#bfd7dc')}
 <path d="M70 210 H1100" stroke="#53696a" stroke-dasharray="6 6" fill="none"/>
-<text x="70" y="330">Each arm splays {angle:.2f}° · unloaded tip gap ≈ {gap:.2f} in</text>
-<text x="70" y="362" class="small">Fit and test the actual wood before choosing final thickness and spacer taper.</text>''')
+<text x="70" y="330">Parallel arms at rest · gap {inches(spacer_thick)} in</text>
+<text x="70" y="362" class="small">Test the actual wood's spring action before glue-up.</text>''')
 
     # End view is a schematic fixture, using the CAD arm cross-section.
     f = min(250 / width, 150 / thick)

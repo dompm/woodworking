@@ -1,54 +1,51 @@
 {
-  "units": "inches (angle in degrees)",
-  "dimensions_status": "proposed, not measured as built",
-  "length": 12,
-  "arm_width": 0.875,
-  "arm_thickness": 0.125,
+  "units": "inches",
+  "dimensions_status": "arm dimensions and spacer thickness confirmed; spacer length and tip profile estimated",
+  "length": 10,
+  "arm_width": 1,
+  "arm_thickness": 0.108268,
   "taper_length": 2.25,
   "tip_width": 0.1875,
   "spacer_length": 1.5,
-  "heel_gap": 0.375,
-  "spacer_front_gap": 0.5,
-  "splay_degrees": 2.38594,
-  "tip_gap": 1.37413,
+  "spacer_thickness": 0.75,
   "arm_profile": [
     [
       0,
       0
     ],
     [
-      12,
+      10,
       0
     ],
     [
-      12,
+      10,
       0.1875
     ],
     [
-      9.75,
-      0.875
+      7.75,
+      1
     ],
     [
       0,
-      0.875
+      1
     ]
   ],
   "spacer_profile": [
     [
       0,
-      -0.1875
+      -0.375
     ],
     [
       1.5,
-      -0.25
+      -0.375
     ],
     [
       1.5,
-      0.25
+      0.375
     ],
     [
       0,
-      0.1875
+      0.375
     ]
   ]
 }
