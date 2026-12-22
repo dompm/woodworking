@@ -47,7 +47,7 @@
       "title": "Wooden tongs",
       "status": "Built",
       "description": "Hardwood kitchen tongs with hand-planed tips and sanded edges.",
-      "material": "Hardwood, believed to be maple",
+      "material": "Hardwood \u00b7 Ligna Bio-Supra Oil",
       "dimensions": "10 in long \u00b7 1 in wide arms \u00b7 2.75 mm thick",
       "hero": "photos/built.jpg",
       "guides": [
@@ -57,13 +57,23 @@
         }
       ],
       "notes": [
-        "The photographed tongs are built. A hand plane shaped the gripping ends, followed by sanding to round the edges. The wood species is not confirmed.",
-        "The CAD uses the confirmed arm dimensions: 10 inches long, 1 inch wide and 2.75 mm thick, with a rectangular 3/4-inch-thick spacer. The spacer length and tip profile remain adjustable estimates; the model does not simulate flex."
+        "Two thin hardwood arms meet a rectangular 3/4-inch spacer at the handle. A hand plane shapes the gripping ends; sanding rounds the exposed edges.",
+        "The arms are 10 inches long, 1 inch wide and 2.75 mm thick. The finished pair uses Ligna Bio-Supra Oil."
       ],
       "views": [
         {
+          "file": "photos/built-angle.jpg",
+          "caption": "Finished pair \u00b7 Ligna Bio-Supra Oil",
+          "kind": "Photo"
+        },
+        {
+          "file": "photos/built.jpg",
+          "caption": "Finished pair from the side",
+          "kind": "Photo"
+        },
+        {
           "file": "renders/layout.svg",
-          "caption": "Arm dimensions and adjustable tip profile"
+          "caption": "Arm profile and spacer dimensions"
         },
         {
           "file": "renders/assembly.svg",

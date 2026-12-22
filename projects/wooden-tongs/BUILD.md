@@ -3,34 +3,27 @@
 Wooden kitchen tongs made from two thin hardwood arms and a small spacer at the
 handle. A hand plane shapes the tapered gripping ends; sanding rounds the edges.
 
-![The finished tongs, with hand-planed tips and sanded edges](photos/built.jpg)
+![The finished tongs, with hand-planed tips and sanded edges](photos/built-angle.jpg)
 
-## Built example and model
+## Dimensions
 
-The photograph shows the completed build. The hand-planing and edge-sanding
-steps worked well. The arms are **10 inches long, 1 inch wide and 2.75 mm thick**.
-The wood is believed to be maple; the species and applied finish have not been confirmed.
-The rectangular spacer is **3/4 inch thick** throughout.
+The arms are **10 inches long, 1 inch wide and 2.75 mm thick**. A rectangular
+**3/4-inch-thick spacer** separates them at the handle. The model uses a
+1-1/2-inch spacer length and a 2-1/4-inch tip taper; adjust those to suit your grip.
 
-The CAD uses those arm dimensions; the spacer length and tip profile are
-adjustable estimates. Its open shape is a layout for fitting the parts, not a
-prediction of spring force. The sequence below is a suggested repeatable method;
-it does not claim every setup was used in the photographed build.
-
-![Arm profile and rectangular spacer; confirmed sizes with estimated tip taper and spacer length](renders/layout.svg)
+![Arm profile and rectangular spacer](renders/layout.svg)
 
 ## Stock, tools and sizing
 
 Use dry, straight-grained hardwood without knots, checks or grain running out
-across the thin arms. A small rough-sawn offcut is enough; it does not need a
-paid surfacing operation if you can prepare sound reference surfaces yourself.
+across the thin arms. A small rough-sawn offcut is enough.
 See the [model-derived cut list](CUTLIST.md) for blank sizes.
 
 - Track saw for initial stock preparation, with the rail supported and the work secured.
 - Sharp Stanley No. 4 hand plane, pencil, square and calipers.
 - Scrap clamping blocks, F-clamps, a stable bench and sandpaper through 180–220 grit.
 - Wood glue whose manufacturer permits the intended food-contact use after curing.
-- Food-contact mineral oil, such as IKEA SKYDD, if an oiled surface is wanted.
+- Ligna Bio-Supra Oil, used on the finished pair.
 
 Arm thickness and free length both affect the squeeze. Start slightly thick,
 then thin the arms evenly if needed. A small increase in thickness can make a
@@ -63,22 +56,18 @@ the hand plane, clamp hardware and bench fastening are omitted for clarity.
 
 ![Open assembly with a rectangular 3/4-inch-thick spacer, viewed from above](renders/assembly.svg)
 
-1. Cut a rectangular spacer with flat, parallel glue faces. Its 3/4-inch thickness sets the resting gap between the arms. Match its height to the arm width; the model's spacer length remains an adjustable estimate.
+1. Cut a rectangular spacer with flat, parallel glue faces. Its 3/4-inch thickness sets the resting gap between the arms. Match its height to the arm width.
 2. Dry-fit the three parts. Check that the arms align, the glue faces close fully, and the opening suits the job. Gently test the squeeze without overstressing an unsupported arm.
 3. Adjust arm thickness or spacer length as needed. Species, grain and actual dimensions determine the spring action. Keep the spacer's glue faces parallel.
 4. Apply glue to both spacer faces, align the arms and clamp with padded blocks. Keep the tips aligned and remove squeeze-out from inside the handle. Follow the adhesive manufacturer's clamping and full-cure instructions before flexing or using the tongs.
 
-## 4. Final sanding and optional oil
+## 4. Sand and finish
 
 After curing, flush the handle surfaces and round the remaining exposed edges.
 Sand to 180–220 grit. Wipe with a damp cloth, let dry and lightly remove raised
 fibres. Check the inside edges as well as the surfaces your fingers touch.
 
-IKEA SKYDD is white mineral oil intended for wooden food-preparation and serving
-items. Rub it into the wood, wipe off surplus and repeat after 24 hours, following
-the [IKEA care instructions](https://www.ikea.com/ca/en/manuals/skydd-wood-treatment-oil-indoor-use__AA-2097564-2_pub.pdf).
-Oil is optional and does not waterproof the wood. Keep it off glue surfaces until
-assembly is complete.
+The finished pair uses **Ligna Bio-Supra Oil**. Apply after glue-up and sanding,
+following the product's directions for coats, wiping and curing before use.
 
-Hand-wash, dry promptly and avoid soaking or the dishwasher. Refresh oil when the
-wood looks dry. Inspect thin arms for cracks or splinters before use.
+Hand-wash and dry promptly. Avoid soaking or the dishwasher.

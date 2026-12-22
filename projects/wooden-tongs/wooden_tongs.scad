@@ -2,7 +2,7 @@
 // Confirmed arm dimensions; spacer length and tip profile remain adjustable estimates.
 // Arm grain runs along X. Sanded edge rounding is intentionally not modeled.
 UNIT = 25.4;
-mode = "assembled"; // assembled | exploded | parts | profile | metadata
+mode = "assembled"; // assembled | exploded | parts | arm | spacer | profile | metadata
 
 LENGTH = 10;
 ARM_WIDTH = 1;
@@ -44,6 +44,8 @@ if (mode == "metadata") {
           SPACER_LENGTH,SPACER_THICKNESS,PROFILE,SPACER]);
 } else scale(UNIT) {
     if (mode == "profile") polygon(PROFILE);
+    else if (mode == "arm") arm();
+    else if (mode == "spacer") spacer();
     else if (mode == "assembled") assembly();
     else if (mode == "exploded") assembly(0.6);
     else if (mode == "parts") {

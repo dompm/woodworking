@@ -52,21 +52,19 @@ def main():
          **dict(zip(names, values))}, indent=2) + '\n')
     cut_list = f'''# Wooden tongs — cut list
 
-Generated from `wooden_tongs.scad` by `generate.py`. Arm dimensions are confirmed
-from the build, as is the rectangular spacer's thickness. Spacer length and tip
-profile remain adjustable estimates.
-Sizes below are finished targets; leave allowance for sawing, planing and sanding.
+Generated from `wooden_tongs.scad` by `generate.py`. Finished sizes below;
+leave allowance for sawing, planing and sanding. Adjust spacer length and tip
+taper to suit your grip.
 
 | Part | Quantity | Length × width × thickness | Notes |
 |---|---|---|---|
 | Arm | 2 | {inches(length)} in × {inches(width)} in × {thick*25.4:.2f} mm | Grain along length; matching straight-grained stock |
-| Spacer | 1 | {inches(spacer)} × {inches(width)} × {inches(spacer_thick)} in | Rectangular; parallel glue faces; length estimated |
+| Spacer | 1 | {inches(spacer)} × {inches(width)} × {inches(spacer_thick)} in | Rectangular; parallel glue faces |
 
 The edge taper occupies the final {inches(taper)} in of each arm and leaves
 {inches(tip)} in of width at the tip. Arm thickness stays constant before sanding.
 The rectangular spacer sets an unloaded gap of {inches(spacer_thick)} in
-between the parallel arms in this rigid model.
-Test the real wood's flex before glue-up. Small sanded radii are not modeled.
+between the arms. Test the squeeze before glue-up.
 '''
     (HERE / 'CUTLIST.md').write_text(cut_list)
 
@@ -78,30 +76,30 @@ Test the real wood's flex before glue-up. Small sanded radii are not modeled.
         return f'<polygon points="{coords}" fill="{fill}" stroke="#476368" stroke-width="1.5"/>'
 
     svg_file('layout.svg', 570, 'Arm profile and spacer',
-             'Dimensioned profiles from OpenSCAD. Arm dimensions are confirmed; spacer length and tip profile are estimates.',
+             'Arm and rectangular spacer dimensions from OpenSCAD.',
              f'''<text x="70" y="40">Arm profile · make two</text>
-<text x="70" y="68" class="small">Confirmed arm size · estimated tip taper · grain runs along the arm</text>
+<text x="70" y="68" class="small">Grain runs along the arm</text>
 {polygon(profile, 70, 230)}
 <path d="M70 260 H1090 M70 250 V270 M1090 250 V270" class="dim"/>
 <text x="580" y="287" text-anchor="middle">{inches(length)} in</text>
 <path d="M{70+(length-taper)*scale} 105 V85 H1090 V105" class="dim"/>
 <text x="{1090-taper*scale/2}" y="78" text-anchor="middle">{inches(taper)} in taper</text>
 <path d="M50 230 V{230-width*scale}" class="dim"/>
-<text x="70" y="325">Arm width {inches(width)} in · tip width {inches(tip)} in (estimate) · thickness {thick*25.4:.2f} mm</text>
+<text x="70" y="325">Arm width {inches(width)} in · tip width {inches(tip)} in · thickness {thick*25.4:.2f} mm</text>
 <text x="70" y="382">Spacer · top view</text>
 {polygon(wedge, 70, 465, 140, '#bfd7dc')}
 <text x="370" y="425">Length {inches(spacer)} in · height {inches(width)} in</text>
 <text x="370" y="455">Thickness {inches(spacer_thick)} in throughout · parallel glue faces</text>
-<text x="370" y="485" class="small">Spacer length is estimated; thickness is confirmed.</text>
-<text x="70" y="545" class="small">Small edge radii are formed by sanding and are omitted from the CAD.</text>''')
+<text x="370" y="485" class="small">Adjust spacer length to suit your grip.</text>
+<text x="70" y="545" class="small">Sand the exposed edges round after shaping.</text>''')
 
     upper = [(x, spacer_thick/2+y)
              for x,y in [(0,0),(length,0),(length,thick),(0,thick)]]
     lower = [(x,-y) for x,y in upper]
     svg_file('assembly.svg', 390, 'Open tongs viewed from above',
-             'A rectangular spacer separates two parallel constant-thickness arms. This rigid layout does not model flex.',
+             'A rectangular spacer separates two parallel arms.',
              f'''<text x="70" y="42">Open assembly · top view</text>
-<text x="70" y="72" class="small">Rectangular spacer highlighted · no flex simulation</text>
+<text x="70" y="72" class="small">Rectangular spacer highlighted</text>
 {polygon(lower,70,210)}{polygon(upper,70,210)}{polygon(wedge,70,210,fill='#bfd7dc')}
 <path d="M70 210 H1100" stroke="#53696a" stroke-dasharray="6 6" fill="none"/>
 <text x="70" y="330">Parallel arms at rest · gap {inches(spacer_thick)} in</text>
