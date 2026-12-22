@@ -69,26 +69,26 @@ mx bottles bottles 0
 
 for wood in walnut cherry; do
   echo "rendering $wood"
-  "$BLENDER" -b -P lib/scene.py -- \
+  "$BLENDER" -b --python-exit-code 1 -P lib/scene.py -- \
     --wood "$wood" --parts "$EXP/parts" --view hero \
     --samples "$SAMPLES" --res "$RES" \
     --out "$OUT/beauty_${wood}.png"
 done
 
 echo "rendering pine (recessed frame + splayed square legs)"
-"$BLENDER" -b -P lib/scene.py -- \
+"$BLENDER" -b --python-exit-code 1 -P lib/scene.py -- \
   --wood pine --parts "$EXP/parts_scandi" --view hero \
   --samples "$SAMPLES" --res "$RES" \
   --out "$OUT/beauty_pine.png"
 
 echo "rendering ash with metal legs"
-"$BLENDER" -b -P lib/scene.py -- \
+"$BLENDER" -b --python-exit-code 1 -P lib/scene.py -- \
   --wood ash --legs metal --parts "$EXP/parts_metal" --view hero \
   --samples "$SAMPLES" --res "$RES" \
   --out "$OUT/beauty_ash_metal.png"
 
 echo "rendering detail"
-"$BLENDER" -b -P lib/scene.py -- \
+"$BLENDER" -b --python-exit-code 1 -P lib/scene.py -- \
   --wood walnut --parts "$EXP/parts" --view detail \
   --samples "$SAMPLES" --res "$RES" \
   --out "$OUT/beauty_detail.png"

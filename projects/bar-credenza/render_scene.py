@@ -10,6 +10,7 @@ from mathutils import Vector
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "lib"))
 import render_style
+from wood_materials import wood_material as make_wood
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 ap = argparse.ArgumentParser()
@@ -25,19 +26,6 @@ args = ap.parse_args(argv)
 
 PARTS = os.path.join(ROOT, args.parts)
 RES_X, RES_Y = (int(v) for v in args.res.split("x"))
-
-WOODS = {
-    "walnut": dict(light=(0.352, 0.258, 0.190), dark=(0.255, 0.174, 0.120),
-                   knot=(0.13, 0.085, 0.06), profile="SIN", stops=(0.22, 0.84),
-                   rings=85.0, knots=0.0, rough=(0.46, 0.55)),
-    "cherry": dict(light=(0.585, 0.340, 0.205), dark=(0.415, 0.220, 0.132),
-                   knot=(0.25, 0.12, 0.08), profile="SIN", stops=(0.16, 0.88),
-                   rings=290.0, knots=0.0, rough=(0.40, 0.56)),
-    "yellow_birch": dict(light=(0.835, 0.725, 0.535), dark=(0.620, 0.495, 0.325),
-                         knot=(0.32, 0.22, 0.14), profile="SIN", stops=(0.20, 0.85),
-                         rings=340.0, knots=0.0, rough=(0.40, 0.56)),
-}
-SPEC = WOODS[args.wood]
 
 
 def srgb_to_linear(c):
@@ -99,7 +87,8 @@ def align_axis_to_z(obj):
 
 
 GROUPS = {
-    "wood_xq": ["top", "bottom", "mid_shelf", "drawer_left", "drawer_right", "door_right", "back", "false_back"],
+    "wood_xq": ["top", "bottom", "mid_shelf"],
+    "wood_xfront": ["drawer_left", "drawer_right", "door_right", "back", "false_back"],
     "wood_z":  ["left", "right", "divider", "book_divider"],
     "wood_zq": ["leg0", "leg1", "leg2", "leg3"],
     "steel":   ["plates"],
@@ -148,7 +137,7 @@ bpy.context.view_layer.update()
 
 # Use core furniture bounds (excluding staged bottles) so empty and staged shots share identical framing & scale
 core_objs = [o for g, objs in imported.items()
-             if g in ("wood_xq", "wood_y", "wood_z", "wood_zq", "brass")
+             if g.startswith("wood_") or g == "brass"
              for o in objs if not o.name.startswith("riser")]
 xs = [(o.matrix_world @ Vector(c)).x for o in core_objs for c in o.bound_box]
 ys = [(o.matrix_world @ Vector(c)).y for o in core_objs for c in o.bound_box]
@@ -169,121 +158,8 @@ def new_mat(name):
     return mat, nt, bsdf
 
 
-def wood_material(name, axis, pith_d=0.110, warp=1.0, quarter=False, rift=False):
-    mat, nt, bsdf = new_mat(name)
-    coord = nt.nodes.new("ShaderNodeTexCoord")
-    objinfo = nt.nodes.new("ShaderNodeObjectInfo")
-
-    along = nt.nodes.new("ShaderNodeMath")
-    along.operation = "MULTIPLY"
-    along.inputs[1].default_value = 4.0
-    nt.links.new(objinfo.outputs["Random"], along.inputs[0])
-
-    cross = nt.nodes.new("ShaderNodeMath")
-    cross.operation = "MULTIPLY_ADD"
-    cross.inputs[1].default_value = 0.030
-    cross.inputs[2].default_value = -0.015
-    nt.links.new(objinfo.outputs["Random"], cross.inputs[0])
-
-    comb = nt.nodes.new("ShaderNodeCombineXYZ")
-    for ax in ("X", "Y", "Z"):
-        nt.links.new((along if ax == axis else cross).outputs["Value"], comb.inputs[ax])
-
-    r45 = pith_d * 0.7071
-    pith = ({"X": (0.0, r45, r45), "Y": (r45, 0.0, r45), "Z": (r45, r45, 0.0)}[axis] if rift else
-            {"X": (0.0, pith_d, 0.008), "Y": (pith_d, 0.0, 0.008), "Z": (pith_d, 0.008, 0.0)}[axis] if quarter else
-            {"X": (0.0, 0.010, pith_d), "Y": (0.010, 0.0, pith_d), "Z": (pith_d, 0.010, 0.0)}[axis])
-    off = nt.nodes.new("ShaderNodeVectorMath")
-    off.operation = "ADD"
-    off.inputs[1].default_value = pith
-    nt.links.new(comb.outputs["Vector"], off.inputs[0])
-
-    base = nt.nodes.new("ShaderNodeVectorMath")
-    base.operation = "ADD"
-    nt.links.new(coord.outputs["Object"], base.inputs[0])
-    nt.links.new(off.outputs["Vector"], base.inputs[1])
-
-    stretch = nt.nodes.new("ShaderNodeMapping")
-    stretch.inputs["Scale"].default_value = {"X": (0.10, 1.0, 1.0), "Y": (1.0, 0.10, 1.0), "Z": (1.0, 1.0, 0.10)}[axis]
-    nt.links.new(base.outputs["Vector"], stretch.inputs["Vector"])
-
-    warpn = nt.nodes.new("ShaderNodeTexNoise")
-    warpn.inputs["Scale"].default_value = 9.0
-    warpn.inputs["Detail"].default_value = 4.0
-    warpn.inputs["Roughness"].default_value = 0.55
-    nt.links.new(stretch.outputs["Vector"], warpn.inputs["Vector"])
-
-    ctr = nt.nodes.new("ShaderNodeVectorMath")
-    ctr.operation = "SUBTRACT"
-    ctr.inputs[1].default_value = (0.5, 0.5, 0.5)
-    nt.links.new(warpn.outputs["Color"], ctr.inputs[0])
-
-    amt = nt.nodes.new("ShaderNodeVectorMath")
-    amt.operation = "SCALE"
-    amt.inputs["Scale"].default_value = (0.004 if args.wood == "walnut" else 0.018) * warp
-    nt.links.new(ctr.outputs["Vector"], amt.inputs[0])
-
-    warped = nt.nodes.new("ShaderNodeVectorMath")
-    warped.operation = "ADD"
-    nt.links.new(base.outputs["Vector"], warped.inputs[0])
-    nt.links.new(amt.outputs["Vector"], warped.inputs[1])
-
-    rings = nt.nodes.new("ShaderNodeTexWave")
-    rings.wave_type = "RINGS"
-    rings.rings_direction = axis
-    rings.wave_profile = SPEC["profile"]
-    rings.inputs["Scale"].default_value = SPEC["rings"]
-    rings.inputs["Distortion"].default_value = 1.0
-    rings.inputs["Detail"].default_value = 2.0
-    rings.inputs["Detail Scale"].default_value = 0.8
-    nt.links.new(warped.outputs["Vector"], rings.inputs["Vector"])
-
-    figure = rings.outputs["Fac"]
-    if args.wood == "walnut":
-        fibrespace = nt.nodes.new("ShaderNodeMapping")
-        fibrespace.inputs["Scale"].default_value = tuple(1.8 if ax == axis else 140.0 for ax in ("X", "Y", "Z"))
-        nt.links.new(base.outputs["Vector"], fibrespace.inputs["Vector"])
-        fibres = nt.nodes.new("ShaderNodeTexNoise")
-        fibres.inputs["Scale"].default_value = 1.0
-        fibres.inputs["Detail"].default_value = 3.0
-        fibres.inputs["Roughness"].default_value = 0.65
-        nt.links.new(fibrespace.outputs["Vector"], fibres.inputs["Vector"])
-        rw = nt.nodes.new("ShaderNodeMath")
-        rw.operation = "MULTIPLY"
-        rw.inputs[1].default_value = 0.18
-        nt.links.new(figure, rw.inputs[0])
-        bl = nt.nodes.new("ShaderNodeMath")
-        bl.operation = "MULTIPLY_ADD"
-        bl.inputs[1].default_value = 0.82
-        nt.links.new(fibres.outputs["Fac"], bl.inputs[0])
-        nt.links.new(rw.outputs[0], bl.inputs[2])
-        figure = bl.outputs[0]
-
-    ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.interpolation = "B_SPLINE"
-    ramp.color_ramp.elements[0].position = SPEC["stops"][0]
-    ramp.color_ramp.elements[0].color = srgb_to_linear(SPEC["light"])
-    ramp.color_ramp.elements[1].position = SPEC["stops"][1]
-    ramp.color_ramp.elements[1].color = srgb_to_linear(SPEC["dark"])
-    nt.links.new(figure, ramp.inputs["Fac"])
-    nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
-
-    rough = nt.nodes.new("ShaderNodeMapRange")
-    rough.inputs["To Min"].default_value = SPEC["rough"][0]
-    rough.inputs["To Max"].default_value = SPEC["rough"][1]
-    nt.links.new(figure, rough.inputs["Value"])
-    nt.links.new(rough.outputs["Result"], bsdf.inputs["Roughness"])
-    bsdf.inputs["Specular IOR Level"].default_value = 0.26
-
-    pores = nt.nodes.new("ShaderNodeTexNoise")
-    pores.inputs["Scale"].default_value = 900.0
-    pores.inputs["Detail"].default_value = 2.0
-    nt.links.new(stretch.outputs["Vector"], pores.inputs["Vector"])
-    bump = nt.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.035
-    nt.links.new(pores.outputs["Fac"], bump.inputs["Height"])
-    nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
-    return mat
+def wood_material(name, axis, cut='flat', face_axis=None):
+    return make_wood(name, args.wood, axis, cut=cut, face_axis=face_axis)
 
 
 def brass_mat():
@@ -325,9 +201,10 @@ def steel_mat():
 
 
 MATS = {
-    "wood_xq":     wood_material("wood_xq", "X", pith_d=0.42),
-    "wood_z":      wood_material("wood_z", "Z"),
-    "wood_zq":     wood_material("wood_zq", "Z", pith_d=0.90, warp=0.22, rift=True),
+    "wood_xq":     wood_material("wood_xq", "X"),
+    "wood_xfront": wood_material("wood_xfront", "X", face_axis="Y"),
+    "wood_z":      wood_material("wood_z", "Z", face_axis="X"),
+    "wood_zq":     wood_material("wood_zq", "Z", cut="rift"),
     "steel":       steel_mat(),
     "brass":       brass_mat(),
     "glass_green": glass_mat("glass_green", (0.28, 0.54, 0.34), (0.14, 0.48, 0.20), 22.0),

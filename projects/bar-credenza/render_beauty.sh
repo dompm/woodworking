@@ -30,7 +30,7 @@ echo "STLs exported."
 
 render() {
   local wood=$1 view=$2 staged=$3 riser=$4 out=$5
-  "$BLENDER" -b -P projects/bar-credenza/render_scene.py -- \
+  "$BLENDER" -b --python-exit-code 1 -P projects/bar-credenza/render_scene.py -- \
     --wood "$wood" --view "$view" --staged "$staged" --riser "$riser" \
     --samples "$SAMPLES" --res "$RES" --parts "$PARTS" --out "$OUT/$out"
 }

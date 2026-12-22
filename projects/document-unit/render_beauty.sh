@@ -31,7 +31,7 @@ ex divider divider 0
 # crops a case that is wider than it is high.  --bottles 0 because there are
 # none, and pine because that is what this one gets built from.
 echo "rendering pine"
-"$BLENDER" -b -P lib/scene.py -- \
+"$BLENDER" -b --python-exit-code 1 -P lib/scene.py -- \
   --wood pine --parts "$PARTS" --view wide --bottles 0 \
   --samples "$SAMPLES" --res "$RES" --out "$OUT/beauty_documents.png"
 

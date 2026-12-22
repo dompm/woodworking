@@ -12,6 +12,7 @@ from bpy_extras.object_utils import world_to_camera_view
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'lib'))
 import render_style
+from wood_materials import wood_material
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--samples', type=int, default=192)
@@ -28,42 +29,9 @@ scene = bpy.context.scene
 render_style.configure(scene, samples=args.samples, width=width, height=height)
 
 
-def linear(rgb):
-    return tuple(v/12.92 if v <= .04045 else ((v+.055)/1.055)**2.4 for v in rgb)+(1,)
+# The arms' broad faces stand upright; their grain still runs along X.
+material = wood_material('Tongs maple', 'maple', axis='X', face_axis='Y', cut='quarter')
 
-
-def maple():
-    material = bpy.data.materials.new('Pale maple, lengthwise grain')
-    material.use_nodes = True
-    nodes, links = material.node_tree.nodes, material.node_tree.links
-    shader = nodes.get('Principled BSDF')
-    shader.inputs['Roughness'].default_value = .48
-    coords = nodes.new('ShaderNodeTexCoord')
-    stretch = nodes.new('ShaderNodeVectorMath')
-    stretch.operation = 'MULTIPLY'
-    stretch.inputs[1].default_value = (8, 1400, 1100)
-    links.new(coords.outputs['Object'], stretch.inputs[0])
-    grain = nodes.new('ShaderNodeTexNoise')
-    grain.inputs['Scale'].default_value = 2
-    grain.inputs['Detail'].default_value = 2
-    grain.inputs['Roughness'].default_value = .6
-    links.new(stretch.outputs['Vector'], grain.inputs['Vector'])
-    ramp = nodes.new('ShaderNodeValToRGB')
-    ramp.color_ramp.elements[0].position = .15
-    ramp.color_ramp.elements[0].color = linear((.74,.63,.46))
-    ramp.color_ramp.elements[1].position = .85
-    ramp.color_ramp.elements[1].color = linear((.89,.81,.66))
-    links.new(grain.outputs['Fac'], ramp.inputs[0])
-    links.new(ramp.outputs['Color'], shader.inputs['Base Color'])
-    bump = nodes.new('ShaderNodeBump')
-    bump.inputs['Strength'].default_value = .06
-    bump.inputs['Distance'].default_value = .000025
-    links.new(grain.outputs['Fac'], bump.inputs['Height'])
-    links.new(bump.outputs['Normal'], shader.inputs['Normal'])
-    return material
-
-
-material = maple()
 parts = []
 for name, mesh in [('Left arm','arm'), ('Right arm','arm'), ('Spacer','spacer')]:
     before = set(bpy.data.objects)

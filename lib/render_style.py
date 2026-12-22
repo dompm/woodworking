@@ -1,5 +1,6 @@
 """Shared studio presentation. Geometry, wood materials and cameras belong to projects."""
 import math
+import os
 import bpy
 from mathutils import Vector
 
@@ -19,17 +20,22 @@ def configure(scene, *, samples=64, width=1600, height=1280):
     scene.cycles.samples = samples
     scene.cycles.use_denoising = True
     scene.cycles.device = 'CPU'
-    try:
-        prefs = bpy.context.preferences.addons['cycles'].preferences
-        prefs.compute_device_type = 'METAL'
-        prefs.get_devices()
-        devices = [device for device in prefs.devices if device.type == 'METAL']
-        for device in prefs.devices:
-            device.use = device in devices
-        if devices:
-            scene.cycles.device = 'GPU'
-    except (KeyError, TypeError, RuntimeError):
-        pass
+    # A CPU override allows the same scene to render when Metal lacks memory.
+    device = os.environ.get('RENDER_DEVICE', 'AUTO').upper()
+    if device not in ('AUTO', 'CPU'):
+        raise ValueError('RENDER_DEVICE must be AUTO or CPU')
+    if device == 'AUTO':
+        try:
+            prefs = bpy.context.preferences.addons['cycles'].preferences
+            prefs.compute_device_type = 'METAL'
+            prefs.get_devices()
+            devices = [device for device in prefs.devices if device.type == 'METAL']
+            for device in prefs.devices:
+                device.use = device in devices
+            if devices:
+                scene.cycles.device = 'GPU'
+        except (KeyError, TypeError, RuntimeError):
+            pass
     scene.render.resolution_x = width
     scene.render.resolution_y = height
     scene.render.resolution_percentage = 100
