@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+<title id="title">Paired arms held upright for edge planing</title><desc id="desc">End view before tapering. Two broad faces touch. Scrap jaws squeeze across the pair below the exposed upper edges. Clamp hardware, hand plane and bench fastening are omitted.</desc>
+<style>text{font:18px system-ui,sans-serif;fill:#263a3b} .small{font-size:15px;fill:#53696a} .line{stroke:#476368;stroke-width:1.5;fill:none} .dim{stroke:#53696a;stroke-width:1;fill:none} .accent{stroke:#315d6a;stroke-width:2;fill:none}</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#315d6a"/></marker></defs>
+<rect width="1200" height="680" fill="#faf8f3"/><text x="70" y="42">Edge-planing setup · end view before tapering</text>
+<text x="70" y="73" class="small">Length runs into the page. The broad faces touch; the narrow upper edges are cut.</text>
+<rect x="374.28571428571433" y="365.17857142857144" width="190" height="119.82142857142856" fill="#e7dfd0" stroke="#476368"/>
+<rect x="635.7142857142857" y="365.17857142857144" width="190" height="119.82142857142856" fill="#e7dfd0" stroke="#476368"/>
+<rect x="564.2857142857143" y="400" width="71.42857142857143" height="85" fill="#e7dfd0" stroke="#476368"/>
+<rect x="564.2857142857143" y="150.0" width="35.714285714285715" height="250.0" fill="#dfc7a1" stroke="#476368"/>
+<rect x="600" y="150.0" width="35.714285714285715" height="250.0" fill="#dfc7a1" stroke="#476368"/>
+<path d="M564.2857142857143 150.0 H635.7142857142857" class="accent"/>
+<path d="M643.7142857142857 150.0 L800 125 H1000" class="dim"/>
+<text x="810" y="115">Plane these exposed edges</text>
+<path d="M264.28571428571433 383.92857142857144 H359.28571428571433" class="accent" marker-end="url(#arrow)"/>
+<path d="M935.7142857142857 383.92857142857144 H840.7142857142857" class="accent" marker-end="url(#arrow)"/>
+<path d="M635.7142857142857 460 L800 530 H1060" class="dim"/>
+<text x="810" y="555" class="small">Packing strip supports lower edges</text>
+<path d="M300 488 H900" class="line"/>
+<text x="70" y="590" class="small">Clamp force acts across the sandwich. Keep jaws below the finished taper.</text>
+<text x="70" y="620" class="small">Schematic: plane, clamp hardware and bench fastening omitted.</text>
+<text x="70" y="650" class="small">Secure the jaw assembly to the bench separately before planing.</text></svg>
