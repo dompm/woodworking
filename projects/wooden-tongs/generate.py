@@ -44,9 +44,9 @@ def main():
     if len(lines) != 1:
         raise RuntimeError(result.stderr)
     values = ast.literal_eval(lines[0])
-    length, width, thick, taper, tip, spacer, spacer_thick, profile, wedge = values
+    length, width, thick, taper, tip, spacer, spacer_thick, heel_radius, profile, wedge = values
     names = ['length', 'arm_width', 'arm_thickness', 'taper_length', 'tip_width',
-             'spacer_length', 'spacer_thickness', 'arm_profile', 'spacer_profile']
+             'spacer_length', 'spacer_thickness', 'handle_roundover', 'arm_profile', 'spacer_profile']
     (HERE / 'exports' / 'dimensions.json').write_text(json.dumps(
         {'units': 'inches', 'dimensions_status': 'arm dimensions and spacer thickness confirmed; spacer length and tip profile estimated',
          **dict(zip(names, values))}, indent=2) + '\n')
@@ -65,6 +65,8 @@ The edge taper occupies the final {inches(taper)} in of each arm and leaves
 {inches(tip)} in of width at the tip. Arm thickness stays constant before sanding.
 The rectangular spacer sets an unloaded gap of {inches(spacer_thick)} in
 between the arms. Test the squeeze before glue-up.
+After glue-up, round the four edges around the handle's end face; the model uses
+a {inches(heel_radius)} in radius. Round across the glue lines as one joined piece.
 '''
     (HERE / 'CUTLIST.md').write_text(cut_list)
 
@@ -91,16 +93,20 @@ between the arms. Test the squeeze before glue-up.
 <text x="370" y="425">Length {inches(spacer)} in · height {inches(width)} in</text>
 <text x="370" y="455">Thickness {inches(spacer_thick)} in throughout · parallel glue faces</text>
 <text x="370" y="485" class="small">Adjust spacer length to suit your grip.</text>
-<text x="70" y="545" class="small">Sand the exposed edges round after shaping.</text>''')
+<text x="70" y="545" class="small">After glue-up: round the four handle-end edges, {inches(heel_radius)} in radius in the model.</text>''')
 
     upper = [(x, spacer_thick/2+y)
              for x,y in [(0,0),(length,0),(length,thick),(0,thick)]]
     lower = [(x,-y) for x,y in upper]
+    r = heel_radius*scale
+    low, high = 210-(spacer_thick/2+thick)*scale, 210+(spacer_thick/2+thick)*scale
+    heel_clip = (f'<defs><clipPath id="heel"><path d="M{70+r} {low} H1090 V{high} H{70+r} '
+                 f'A{r} {r} 0 0 1 70 {high-r} V{low+r} A{r} {r} 0 0 1 {70+r} {low} Z"/></clipPath></defs>')
     svg_file('assembly.svg', 390, 'Open tongs viewed from above',
              'A rectangular spacer separates two parallel arms.',
              f'''<text x="70" y="42">Open assembly · top view</text>
 <text x="70" y="72" class="small">Rectangular spacer highlighted</text>
-{polygon(lower,70,210)}{polygon(upper,70,210)}{polygon(wedge,70,210,fill='#bfd7dc')}
+{heel_clip}<g clip-path="url(#heel)">{polygon(lower,70,210)}{polygon(upper,70,210)}{polygon(wedge,70,210,fill='#bfd7dc')}</g>
 <path d="M70 210 H1100" stroke="#53696a" stroke-dasharray="6 6" fill="none"/>
 <text x="70" y="330">Parallel arms at rest · gap {inches(spacer_thick)} in</text>
 <text x="70" y="362" class="small">Test the actual wood's spring action before glue-up.</text>''')

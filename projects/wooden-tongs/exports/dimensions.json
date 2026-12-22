@@ -8,6 +8,7 @@
   "tip_width": 0.1875,
   "spacer_length": 1.5,
   "spacer_thickness": 0.75,
+  "handle_roundover": 0.125,
   "arm_profile": [
     [
       0,

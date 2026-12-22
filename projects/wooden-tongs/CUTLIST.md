@@ -13,3 +13,5 @@ The edge taper occupies the final 2 1/4 in of each arm and leaves
 3/16 in of width at the tip. Arm thickness stays constant before sanding.
 The rectangular spacer sets an unloaded gap of 3/4 in
 between the arms. Test the squeeze before glue-up.
+After glue-up, round the four edges around the handle's end face; the model uses
+a 1/8 in radius. Round across the glue lines as one joined piece.

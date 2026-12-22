@@ -17,7 +17,9 @@ The [OpenSCAD model](wooden_tongs.scad) uses these arm dimensions:
 Adjust the spacer length and gripping-tip profile to suit your grip. Grain runs
 along the arms; test the spring action before glue-up.
 
-The model shows the open assembly with straight arms.
+The model shows the open assembly with straight arms and a rounded handle end.
+Round the four edges around the joined end after glue-up; `HANDLE_ROUNDOVER`
+sets that radius in the CAD.
 
 ## Regenerate
 

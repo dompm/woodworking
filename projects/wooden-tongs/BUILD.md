@@ -63,7 +63,10 @@ the hand plane, clamp hardware and bench fastening are omitted for clarity.
 
 ## 4. Sand and finish
 
-After curing, flush the handle surfaces and round the remaining exposed edges.
+After curing, flush the handle surfaces. Round **all four edges around the
+joined handle's end face**, working across the glue lines as one piece. The
+model uses a 1/8-inch radius here; sand until the end feels comfortable in hand.
+Ease the remaining exposed edges as well.
 Sand to 180–220 grit. Wipe with a damp cloth, let dry and lightly remove raised
 fibres. Check the inside edges as well as the surfaces your fingers touch.
 

@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 
 import bpy
+import bmesh
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 
@@ -64,18 +65,24 @@ def maple():
 
 material = maple()
 parts = []
-for name, mesh, offset_y in [('Left arm','arm',-gap/2-thickness),
-                              ('Right arm','arm',gap/2), ('Spacer','spacer',0)]:
+for name, mesh in [('Left arm','arm'), ('Right arm','arm'), ('Spacer','spacer')]:
     before = set(bpy.data.objects)
     bpy.ops.wm.stl_import(filepath=str(ROOT/f'projects/wooden-tongs/exports/parts/{mesh}.stl'),
                           global_scale=.001)
     obj, = set(bpy.data.objects)-before
     obj.name = name
+    if name == 'Left arm':
+        obj.scale.y *= -1
     bpy.context.view_layer.objects.active = obj
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
-    obj.location.y = offset_y
+    if name == 'Left arm':
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+        bm.to_mesh(obj.data)
+        bm.free()
     obj.data.materials.append(material)
-    # Small finish edge only: no changes to the CAD profile or spring geometry.
+    # The larger joined-end roundover comes from CAD; this just softens highlights.
     bevel = obj.modifiers.new('Sanded edge highlight', 'BEVEL')
     bevel.width = min(.0005, thickness*.18)
     bevel.segments = 3
