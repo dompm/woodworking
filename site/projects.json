@@ -67,11 +67,6 @@
           "kind": "Photo"
         },
         {
-          "file": "photos/built.jpg",
-          "caption": "Finished pair from the side",
-          "kind": "Photo"
-        },
-        {
           "file": "renders/layout.svg",
           "caption": "Arm profile and spacer dimensions"
         },
