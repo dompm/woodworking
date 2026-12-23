@@ -9,28 +9,38 @@ a species-identification or wood-mechanics model.
 import bpy
 
 
+# Reference identities and appearance targets: wood_materials.md.
+# Numeric settings are visual estimates, not measured reflectance or anatomy.
 # Appearance estimates for clear, sanded stock. Pitch is growth-ring spacing in
 # the log, not the spacing seen where a curved ring meets a board's face.
 SPECIES = {
-    'maple': dict(light=(.87, .77, .62), dark=(.76, .64, .47),
-                  pitch_mm=1.8, ring_weight=.10, fibre_mm=.8,
-                  pore_mm=.20, relief_um=12, roughness=.46),
-    'pine': dict(light=(.87, .77, .59), dark=(.58, .39, .21),
-                 pitch_mm=5.5, ring_weight=.34, fibre_mm=1.1,
+    'maple': dict(light=(.89, .83, .72), dark=(.74, .64, .49),
+                  pitch_mm=1.8, ring_weight=.12, fibre_mm=.8,
+                  pore_mm=.075, relief_um=12, roughness=.46),
+    'pine': dict(light=(.88, .81, .66), dark=(.66, .52, .33),
+                 pitch_mm=4.0, ring_weight=.22, fibre_mm=1.1,
                  pore_mm=.12, relief_um=18, roughness=.51),
     'walnut': dict(light=(.39, .29, .22), dark=(.24, .16, .105),
-                   pitch_mm=2.6, ring_weight=.07, fibre_mm=.9,
+                   pitch_mm=2.6, ring_weight=.18, fibre_mm=.9,
                    pore_mm=.18, relief_um=28, roughness=.47),
-    'cherry': dict(light=(.64, .40, .26), dark=(.45, .25, .145),
-                   pitch_mm=2.1, ring_weight=.08, fibre_mm=.65,
+    'cherry': dict(light=(.69, .49, .37), dark=(.49, .31, .22),
+                   pitch_mm=2.1, ring_weight=.12, fibre_mm=.65,
                    pore_mm=.09, relief_um=13, roughness=.46),
-    'yellow_birch': dict(light=(.83, .73, .56), dark=(.65, .50, .32),
-                         pitch_mm=1.7, ring_weight=.06, fibre_mm=.6,
-                         pore_mm=.085, relief_um=12, roughness=.48),
+    'yellow_birch': dict(light=(.87, .80, .68), dark=(.74, .64, .50),
+                         pitch_mm=1.7, ring_weight=.035, fibre_mm=.6,
+                         pore_mm=.12, relief_um=12, roughness=.48),
     'ash': dict(light=(.85, .78, .65), dark=(.60, .47, .32),
-                pitch_mm=3.1, ring_weight=.25, fibre_mm=1.0,
+                pitch_mm=3.1, ring_weight=.38, fibre_mm=1.0,
                 pore_mm=.24, relief_um=36, roughness=.50),
 }
+# Surface anatomy controls are independent of growth-ring colour. Pine has no
+# vessels; ash concentrates open pores in earlywood, walnut grades between rings.
+for name, porosity, rays, broad_mm in [
+    ('maple', 'diffuse', .32, 9.), ('pine', 'none', .03, 16.),
+    ('walnut', 'semi-ring', .06, 16.), ('cherry', 'diffuse', .10, 12.),
+    ('yellow_birch', 'diffuse', .06, 10.), ('ash', 'ring', .04, 18.)]:
+    SPECIES[name].update(porosity=porosity, ray_weight=rays, broad_mm=broad_mm)
+
 SPECIES['birch'] = SPECIES['yellow_birch']
 
 
@@ -173,7 +183,8 @@ def wood_material(name, species, axis='X', *, face_axis=None, cut='flat'):
 
     fibres = noise(base, (22., 1000/spec['fibre_mm'], 1000/spec['fibre_mm']),
                    'Uneven longitudinal fibres', detail=2.5)
-    broad = noise(base, (4., 85., 85.), 'Broad grain variation')
+    broad = noise(base, (4., 1000/spec['broad_mm'], 1000/spec['broad_mm']),
+                  'Broad grain variation')
     fibres = blend(fibres, broad, .4, 'Fine and broad fibres')
     figure = blend(fibres, rings.outputs['Color'], spec['ring_weight'],
                    'Fibres with secondary growth rings')
@@ -188,7 +199,18 @@ def wood_material(name, species, axis='X', *, face_axis=None, cut='flat'):
     pores = noise(base, (650., 1000/spec['pore_mm'], 1000/spec['pore_mm']),
                   'Fine vessels', detail=1.)
     flecks = noise(base, (1400., 380., 1900.), 'Fine cross-grain flecks', detail=1.)
-    surface = blend(pores, flecks, .3, 'Sanded surface')
+    if spec['porosity'] == 'none':
+        pores = fibres
+    elif spec['porosity'] in ('ring', 'semi-ring'):
+        # Open vessels show as broken dark marks; their density follows rings.
+        openings = math_node('GREATER_THAN', pores, .57)
+        concentration = rings.outputs['Color']
+        if spec['porosity'] == 'semi-ring':
+            concentration = math_node('ADD', .35, math_node('MULTIPLY', concentration, .65))
+        pores = math_node('MULTIPLY', openings, concentration)
+        figure = blend(figure, pores, .18, 'Visible vessel distribution')
+    surface = blend(pores, flecks, spec['ray_weight'] if cut == 'quarter' else
+                    spec['ray_weight']*.25, 'Sanded surface')
     links.new(blend(figure, surface, .25, 'Grain and fine surface colour'),
               colour.inputs[0])
     shader = node('ShaderNodeBsdfPrincipled', 'Satin wood')
