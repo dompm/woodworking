@@ -76,8 +76,7 @@ print('Main blanks, compartment sizes and lid starting blanks use 1/16-inch step
 with tempfile.TemporaryDirectory() as tmp:
     harness=Path(tmp)/'contents.scad'
     harness.write_text(f'include <{MODEL}>\nscale(UNIT) intersection() {{lid(); union() {{\n'
-                      'for(i=[len(wood_parts)+len(rail_parts):len(parts)-1])\n'
-                      'if(parts[i][0]!="lock_pin") part(i);}}\n')
+                      'for(i=[len(wood_parts)+len(rail_parts):len(parts)-1]) part(i);}}\n')
     for die in (15,16):
         target=Path(tmp)/f'contents-{die}.stl'
         result=subprocess.run(['openscad','-o',str(target),'-D','mode="none"',

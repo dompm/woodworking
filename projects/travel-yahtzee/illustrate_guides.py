@@ -84,7 +84,7 @@ body=f'''
 <text x="{front+170}" y="{bottom+127}" class="small">Dice-side divider: {fraction((dice-front)/scale)} in</text>
 <text x="40" y="{oy+225}" transform="rotate(-90 40 {oy+225})" class="small">Front / lid entry</text>
 <text x="95" y="{bottom+163}" class="small">Positions are from the FRONT INSIDE FACE to each divider’s near face.</text>
-<text x="95" y="{bottom+190}" class="small">Top view; lid, contents, scoop and pin omitted. Layout dimensions use 1/16-in steps.</text>
+<text x="95" y="{bottom+190}" class="small">Top view; lid, contents and scoop omitted. Layout dimensions use 1/16-in steps.</text>
 '''
 save('guide_compartment_layout.svg','Divider positions — inches',body,height=720)
 print('Generated groove, compartment, finger-spacing and table-layout diagrams')

@@ -7,6 +7,7 @@ scorepad, five 15 mm dice, and a Zebra TS-3-sized mini mechanical pencil.
 The dice and pencil each have their own transverse compartment above the pad.
 
 **Current simple build: butt-jointed corners, grooved ¼-inch walls and a ⅛-inch plywood lid.**
+The sliding fit retains the lid without a separate catch.
 **Optional: finger joints**, with the same outside dimensions and
 contents but an additional corner-machining setup. Glued-on lid tracks remain a selectable
 alternative to grooves for either corner style.
@@ -69,7 +70,7 @@ and overall dimensions match the finger-joint version, but the end blanks are sh
 use `exports/butt_cutlist.md`. The applied bottom helps hold the assembly square;
 plain corners have less glue area and no locating shoulder, so use a square
 assembly fixture and test a representative glued scrap corner before choosing
-this construction for travel. No corner pins or hidden reinforcement are shown.
+this construction for travel. No hidden reinforcement is shown.
 
 ## Build sequence
 
@@ -220,8 +221,6 @@ Ease the lid's back corners to clear the round-ended stopped grooves.
 | Model side clearance, each edge | 0.0079 in | Between lid edge and groove bottom |
 | Lid engagement in each groove | 0.1171 in | Overlap supporting the lid |
 | Lid underside above box floor | 0.7579 in | Check over pencil and dice |
-| Pin centre from either side | 2 5/16 in | Centre of front wall |
-| Pin centre back from front outside face | 1/8 in | Centre of front wall thickness |
 <!-- /measurements:lid -->
 
 The contents already match the design: a 4 × 6-inch scorepad, the 99 mm mini
@@ -236,11 +235,10 @@ the lid removed before putting in the paper.
 Fit the lid gradually, soften exposed edges lightly, and finish. Do not
 round away finger-joint faces or the thin groove backing. Keep heavy finish
 buildup out of the tracks; use a finished scrap to establish running fit.
-For travel retention, drill a 3 mm vertical pin hole through the closed lid
-and 12 mm into the center of the ¼-inch front wall, glue a 3 mm × 2 mm
-neodymium magnet at the bottom of the blind hole, and fit a headed 3 mm steel
-drop pin. The pin blocks the lid in shear while the magnet holds it seated
-upside-down, and its low head stays recessed below the ¼-inch side rim.
+Aim for light sliding resistance without forcing the lid. After the finish
+has hardened, check that the loaded box stays closed when tipped toward the
+opening and gently jostled over a cushion. If the fit loosens with use, an
+elastic loop around the box lengthwise provides additional travel retention.
 
 ![Completed box with the mini pencil, five dice and scorepad](renders/butt_top.png)
 

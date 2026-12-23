@@ -92,8 +92,6 @@ def sections(definitions=()):
         ['Model side clearance, each edge',inches(clear),'Between lid edge and groove bottom'],
         ['Lid engagement in each groove',inches(depth-clear),'Overlap supporting the lid'],
         ['Lid underside above box floor',inches(lid['position'][2]-base),'Check over pencil and dice'],
-        ['Pin centre from either side',inches(w/2),'Centre of front wall'],
-        ['Pin centre back from front outside face',inches(wall/2),'Centre of front wall thickness'],
     ])
     return result
 
