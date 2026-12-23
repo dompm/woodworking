@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 430" role="img" aria-labelledby="t2 d2">
+<title id="t2">Outer mitre, shelf dado, and inset front reveal details</title>
+<desc id="d2">Enlarged cross-sections of the 45-degree outer mitre with 1/16-in front chamfer and the 1/4-in mid-shelf housing with 1/8-in inset drawer reveal.</desc>
+<style>
+  text { font-family: system-ui, -apple-system, sans-serif; fill: #263a3b; font-size: 14px; }
+  .hdr { font-size: 16px; font-weight: 600; }
+  .sub { font-size: 12.5px; fill: #53696a; }
+  .accent-txt { font-size: 12.5px; fill: #315d6a; font-weight: 600; }
+  .stock { fill: #dfc7a1; stroke: #476368; stroke-width: 1.5; }
+  .teal { fill: #bfd7dc; stroke: #315d6a; stroke-width: 1.5; }
+  .dim { fill: none; stroke: #53696a; stroke-width: 1.1; }
+  .hl { fill: none; stroke: #315d6a; stroke-width: 2.6; }
+</style>
+<rect width="1120" height="430" fill="#faf8f3"/>
+
+<text x="80.0" y="42" class="hdr">Top-left 45° mitre &amp; front chamfer</text>
+<text x="600.0" y="42" class="hdr">Mid-shelf dado &amp; inset front reveal</text>
+
+<!-- LEFT DETAIL: Top & Left mitred corner -->
+<polygon points="87.5,100.0 440.0,100.0 440.0,190.0 170.0,190.0 83.8,103.8" class="stock"/>
+<polygon points="80.0,107.5 83.8,103.8 170.0,190.0 170.0,364.0 80.0,364.0" class="teal"/>
+<line x1="87.5" y1="100.0" x2="80.0" y2="107.5" class="hl"/>
+
+<text x="296.0" y="150.4" text-anchor="middle">Top (3/4 in)</text>
+<text x="125.6" y="286.0" text-anchor="middle">Side</text>
+<path d="M83.8,103.8 L62.0,78.0 H170.0" class="dim"/>
+<text x="175.0" y="82.0" class="accent-txt">1/16-in chamfer after glue-up</text>
+<path d="M129.5,149.5 L248.0,268.0 H404.0" class="dim"/>
+<text x="254.0" y="259.6" class="sub">45° bevel cut on track saw</text>
+<text x="80.0" y="395" class="sub">Keep edges square through tape-fold glue-up; route chamfer last.</text>
+
+<!-- RIGHT DETAIL: Left side wall with 1/4" dado holding continuous mid-shelf + inset drawer front above -->
+<!-- Side wall with dado cut -->
+<polygon points="600.0,95.0 690.0,95.0 690.0,233.0 660.0,233.0 660.0,323.0 690.0,323.0 690.0,377.0 600.0,377.0" class="stock"/>
+<!-- Mid-shelf seated 1/4" into side dado -->
+<rect x="660.0" y="233.0" width="264.0" height="90.0" class="teal"/>
+<!-- Inset drawer front sitting 1/8" above shelf and 1/8" right of side -->
+<rect x="705.0" y="101.0" width="222.0" height="117.0" class="stock"/>
+
+<!-- Highlight reveal gap -->
+<rect x="690.0" y="101.0" width="15.0" height="132.0" fill="#315d6a" fill-opacity="0.22"/>
+<rect x="690.0" y="218.0" width="237.6" height="15.0" fill="#315d6a" fill-opacity="0.22"/>
+
+<text x="645.6" y="164.6" text-anchor="middle">Side</text>
+<text x="810.0" y="164.6" text-anchor="middle">Inset drawer front</text>
+<text x="810.0" y="283.4" text-anchor="middle">Continuous mid-shelf</text>
+
+<!-- Dado depth callout -->
+<path d="M660.0,339.0 H690.0 M660.0,333.0 V345.0 M690.0,333.0 V345.0" class="dim"/>
+<text x="702.0" y="344.0" class="accent-txt">1/4-in dado (bushing jig)</text>
+
+<!-- Reveal callout -->
+<path d="M697.5,109.4 L697.5,75.0 H834.0" class="dim"/>
+<text x="840.0" y="79.0" class="accent-txt">1/8-in uniform shadow reveal</text>
+
+<text x="600.0" y="395" class="sub">Faces sit 3/16 in back from the front rim; continuous shelf locks side panels square.</text>
+</svg>

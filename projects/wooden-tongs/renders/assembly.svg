@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" role="img" aria-labelledby="title desc">
+<title id="title">Open tongs viewed from above</title><desc id="desc">A rectangular spacer separates two parallel arms.</desc>
+<style>text{font:18px system-ui,sans-serif;fill:#263a3b} .small{font-size:15px;fill:#53696a} .line{stroke:#476368;stroke-width:1.5;fill:none} .dim{stroke:#53696a;stroke-width:1;fill:none} .accent{stroke:#315d6a;stroke-width:2;fill:none}</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#315d6a"/></marker></defs>
+<rect width="1200" height="390" fill="#faf8f3"/><text x="70" y="42">Open assembly · top view</text>
+<text x="70" y="72" class="small">Rectangular spacer highlighted</text>
+<defs><clipPath id="heel"><path d="M82.75 160.706664 H1090 V259.293336 H82.75 A12.75 12.75 0 0 1 70 246.543336 V173.456664 A12.75 12.75 0 0 1 82.75 160.706664 Z"/></clipPath></defs><g clip-path="url(#heel)"><polygon points="70.000,248.250 1090.000,248.250 1090.000,259.293 70.000,259.293" fill="#dfc7a1" stroke="#476368" stroke-width="1.5"/><polygon points="70.000,171.750 1090.000,171.750 1090.000,160.707 70.000,160.707" fill="#dfc7a1" stroke="#476368" stroke-width="1.5"/><polygon points="70.000,248.250 223.000,248.250 223.000,171.750 70.000,171.750" fill="#bfd7dc" stroke="#476368" stroke-width="1.5"/></g>
+<path d="M70 210 H1100" stroke="#53696a" stroke-dasharray="6 6" fill="none"/>
+<text x="70" y="330">Parallel arms at rest · gap 3/4 in</text>
+<text x="70" y="362" class="small">Test the actual wood's spring action before glue-up.</text></svg>
