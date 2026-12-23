@@ -10,6 +10,7 @@ from mathutils import Vector
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parents[1]/'lib'))
 import render_style
+from wood_materials import wood_material
 ap=argparse.ArgumentParser()
 ap.add_argument('--samples',type=int,default=64)
 ap.add_argument('--resolution',type=int,default=1400)
@@ -22,32 +23,42 @@ def simple(name, color, metal=0):
     p.inputs['Roughness'].default_value=.42;p.inputs['Metallic'].default_value=metal
     return m
 
-def timber(axis, plywood=True):
-    m=simple(('ply_' if plywood else 'maple_')+axis,(.57,.40,.23));n=m.node_tree.nodes;l=m.node_tree.links;p=n.get('Principled BSDF')
-    geom=n.new('ShaderNodeNewGeometry')
-    scale=n.new('ShaderNodeVectorMath');scale.operation='MULTIPLY';scale.inputs[1].default_value=(550,16,250)
-    l.new(geom.outputs['Position'],scale.inputs[0])
-    noise=n.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=1;noise.inputs['Detail'].default_value=2
-    l.new(scale.outputs['Vector'],noise.inputs['Vector'])
-    grain=n.new('ShaderNodeValToRGB');grain.color_ramp.elements[0].position=.15;grain.color_ramp.elements[0].color=(.48,.32,.16,1)
-    grain.color_ramp.elements[1].position=.85;grain.color_ramp.elements[1].color=(.76,.59,.36,1)
-    l.new(noise.outputs['Fac'],grain.inputs[0])
-    color=grain.outputs['Color']
-    if plywood:
-        sep=n.new('ShaderNodeSeparateXYZ');l.new(geom.outputs['Position'],sep.inputs[0])
-        mult=n.new('ShaderNodeMath');mult.operation='MULTIPLY';mult.inputs[1].default_value=math.tau/.00254
-        l.new(sep.outputs[axis],mult.inputs[0])
-        wave=n.new('ShaderNodeMath');wave.operation='SINE';l.new(mult.outputs[0],wave.inputs[0])
-        bands=n.new('ShaderNodeValToRGB');bands.color_ramp.elements[0].color=(.28,.16,.075,1);bands.color_ramp.elements[1].color=(.67,.48,.26,1)
-        l.new(wave.outputs[0],bands.inputs[0])
-        norm=n.new('ShaderNodeSeparateXYZ');l.new(geom.outputs['Normal'],norm.inputs[0])
-        absolute=n.new('ShaderNodeMath');absolute.operation='ABSOLUTE';l.new(norm.outputs[axis],absolute.inputs[0])
-        face=n.new('ShaderNodeMath');face.operation='GREATER_THAN';face.inputs[1].default_value=.8;l.new(absolute.outputs[0],face.inputs[0])
-        mix=n.new('ShaderNodeMixRGB');l.new(face.outputs[0],mix.inputs[0]);l.new(bands.outputs[0],mix.inputs[1]);l.new(grain.outputs[0],mix.inputs[2]);color=mix.outputs[0]
-    l.new(color,p.inputs['Base Color'])
-    bump=n.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.12;bump.inputs['Distance'].default_value=.000035
-    l.new(noise.outputs['Fac'],bump.inputs['Height']);l.new(bump.outputs[0],p.inputs['Normal'])
-    return m
+def timber(face_axis, plywood=True, *, grain_axis=None):
+    # Manifest axes describe panel thickness, not grain. End walls and dividers
+    # span X; side walls, lid and base run along Y. The birch preset approximates
+    # the pale veneer appearance; it does not identify Baltic birch botanically.
+    grain_axis=grain_axis or ('X' if face_axis=='Y' else 'Y')
+    material=wood_material(('ply_' if plywood else 'maple_')+face_axis,
+                           'yellow_birch' if plywood else 'maple',
+                           axis=grain_axis,face_axis=face_axis)
+    if not plywood:return material
+    nodes=material.node_tree.nodes;links=material.node_tree.links
+    shader=nodes.get('Satin wood')
+    grain=shader.inputs['Base Color'].links[0].from_socket
+    split=nodes.new('ShaderNodeSeparateXYZ')
+    links.new(nodes.get('Board-local metres').outputs['Object'],split.inputs[0])
+    pitch=nodes.new('ShaderNodeMath');pitch.operation='MULTIPLY'
+    pitch.inputs[1].default_value=math.tau/.00254
+    links.new(split.outputs[face_axis],pitch.inputs[0])
+    wave=nodes.new('ShaderNodeMath');wave.operation='SINE'
+    links.new(pitch.outputs[0],wave.inputs[0])
+    bands=nodes.new('ShaderNodeValToRGB');bands.label='Exposed veneer layers'
+    bands.color_ramp.elements[0].color=(.28,.16,.075,1)
+    bands.color_ramp.elements[1].color=(.67,.48,.26,1)
+    links.new(wave.outputs[0],bands.inputs[0])
+    geometry=nodes.new('ShaderNodeNewGeometry')
+    normal=nodes.new('ShaderNodeVectorTransform');normal.vector_type='NORMAL'
+    normal.convert_from='WORLD';normal.convert_to='OBJECT'
+    links.new(geometry.outputs['Normal'],normal.inputs[0])
+    axes=nodes.new('ShaderNodeSeparateXYZ');links.new(normal.outputs[0],axes.inputs[0])
+    absolute=nodes.new('ShaderNodeMath');absolute.operation='ABSOLUTE'
+    links.new(axes.outputs[face_axis],absolute.inputs[0])
+    face=nodes.new('ShaderNodeMath');face.operation='GREATER_THAN';face.inputs[1].default_value=.8
+    links.new(absolute.outputs[0],face.inputs[0])
+    mix=nodes.new('ShaderNodeMixRGB');mix.label='Veneer faces and plywood edges'
+    links.new(face.outputs[0],mix.inputs[0]);links.new(bands.outputs[0],mix.inputs[1])
+    links.new(grain,mix.inputs[2]);links.new(mix.outputs[0],shader.inputs['Base Color'])
+    return material
 
 def text_obj(text,loc,size,material,rotation=(0,0,0)):
     c=bpy.data.curves.new('printed score text','FONT');c.body=text;c.size=size;c.align_x='LEFT';c.extrude=0

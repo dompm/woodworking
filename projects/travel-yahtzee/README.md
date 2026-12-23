@@ -266,6 +266,8 @@ The build exports individual OpenSCAD meshes, blank-size cut lists, and a
 manifest. Blender imports those meshes rather than reconstructing the box.
 The saved `yahtzee_box.blend` opens on the preferred open-box scene. Render-only
 paper printing and material grain are illustrative, with no invented inside jokes.
+Birch veneer faces and the maple-wall alternative use the shared species
+materials in `lib/wood_materials.py`; exposed plywood layers are added separately.
 
 `exports/finger_cutlist.md`, `exports/butt_cutlist.md`, and
 `exports/finger_strips_cutlist.md` are generated; change the model and regenerate

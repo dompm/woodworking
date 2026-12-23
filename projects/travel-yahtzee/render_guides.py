@@ -26,7 +26,7 @@ for name in names:
     bpy.ops.wm.stl_import(filepath=str(folder/f'{name}.stl'),global_scale=.001)
     obj=bpy.context.object;obj.name=name;obj.data.materials.append(materials[name]);bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
     if name=='structure':
-        obj.data.materials.append(product.timber('X'));obj.data.materials.append(product.timber('Y'))
+        obj.data.materials.append(product.timber('X',grain_axis='Z'));obj.data.materials.append(product.timber('Y',grain_axis='Z'))
         # Panel face/edge orientation differs across the combined stand mesh.
         for face in obj.data.polygons:
             x,y,z=[v/.0254 for v in face.center]

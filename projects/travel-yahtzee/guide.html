@@ -300,7 +300,7 @@ blender -b -P projects/travel-yahtzee/render_guides.py -- --samples 48
 python3 projects/travel-yahtzee/illustrate_guides.py
 python3 projects/travel-yahtzee/build_guides.py</code></pre>
 <p>The inch measurement tables regenerate directly from OpenSCAD when <code>build_guides.py</code> runs; edit the model rather than the marked measurement blocks. <code>illustrate_guides.py</code> uses the same live dimensions for its diagrams.</p>
-<p>The build exports individual OpenSCAD meshes, blank-size cut lists, and a manifest. Blender imports those meshes rather than reconstructing the box. The saved <code>yahtzee_box.blend</code> opens on the preferred open-box scene. Render-only paper printing and material grain are illustrative, with no invented inside jokes.</p>
+<p>The build exports individual OpenSCAD meshes, blank-size cut lists, and a manifest. Blender imports those meshes rather than reconstructing the box. The saved <code>yahtzee_box.blend</code> opens on the preferred open-box scene. Render-only paper printing and material grain are illustrative, with no invented inside jokes. Birch veneer faces and the maple-wall alternative use the shared species materials in <code>lib/wood_materials.py</code>; exposed plywood layers are added separately.</p>
 <p><code>exports/finger_cutlist.md</code>, <code>exports/butt_cutlist.md</code>, and <code>exports/finger_strips_cutlist.md</code> are generated; change the model and regenerate rather than editing them. They give blank sizes before machining and do not include saw kerf or cutting allowances.</p>
 <h2 id="references">References</h2>
 <ul>
