@@ -43,6 +43,44 @@
       ]
     },
     {
+      "slug": "wooden-tongs",
+      "title": "Wooden tongs",
+      "status": "Built",
+      "description": "Hardwood kitchen tongs with hand-planed tips and sanded edges.",
+      "material": "Hardwood \u00b7 Ligna Bio-Supra Oil",
+      "dimensions": "10 in long \u00b7 1 in wide arms \u00b7 2.75 mm thick",
+      "hero": "renders/beauty_maple.png",
+      "guides": [
+        {
+          "file": "guide.html",
+          "title": "Build guide"
+        }
+      ],
+      "notes": [
+        "Two thin hardwood arms meet a rectangular 3/4-inch spacer at the handle. A hand plane shapes the gripping ends; sanding rounds the exposed edges.",
+        "The arms are 10 inches long, 1 inch wide and 2.75 mm thick. The finished pair uses Ligna Bio-Supra Oil."
+      ],
+      "views": [
+        {
+          "file": "photos/built-angle.jpg",
+          "caption": "Finished pair \u00b7 Ligna Bio-Supra Oil",
+          "kind": "Photo"
+        },
+        {
+          "file": "renders/layout.svg",
+          "caption": "Arm profile and spacer dimensions"
+        },
+        {
+          "file": "renders/assembly.svg",
+          "caption": "CAD layout in the open position"
+        },
+        {
+          "file": "renders/planing.svg",
+          "caption": "Paired arms held upright for edge planing; schematic end view"
+        }
+      ]
+    },
+    {
       "slug": "wine-rack",
       "title": "Wine rack",
       "status": "Design",

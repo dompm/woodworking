@@ -29,6 +29,7 @@ from mathutils import Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import render_style
+from wood_materials import SPECIES, wood_material as make_wood
 
 # --------------------------------------------------------------------------
 # args
@@ -53,49 +54,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PARTS = os.path.join(ROOT, args.parts)
 RES_X, RES_Y = (int(v) for v in args.res.split("x"))
 
-# Per species.  The ring PROFILE and the knot density are what actually
-# identify a wood -- more than its colour.
-#
-#   profile SAW : earlywood widens gradually, then the ring boundary is abrupt.
-#                 That asymmetry is the signature of a softwood.
-#   profile SIN : soft, low-contrast gradation, typical of a diffuse-porous
-#                 hardwood like walnut or cherry.
-#   stops       : where the ramp turns over.  Pushed late for pine, so most of
-#                 the field is pale earlywood and the dark latewood is a narrow
-#                 hard-edged line rather than half the surface.
-WOODS = {
-    "walnut": dict(light=(0.352, 0.258, 0.190), dark=(0.255, 0.174, 0.120),
-                   knot=(0.13, 0.085, 0.06), profile="SIN", stops=(0.22, 0.84),
-                   rings=85.0, knots=0.0, rough=(0.48, 0.56)),
-    "cherry": dict(light=(0.630, 0.372, 0.232), dark=(0.450, 0.242, 0.150),
-                   knot=(0.28, 0.14, 0.09), profile="SIN", stops=(0.14, 0.90),
-                   rings=320.0, knots=0.0, rough=(0.42, 0.62)),
-    # Ash: ring-porous, so the earlywood pores make an abrupt band the way a
-    # softwood's latewood does -- SAW, not SIN, despite being a hardwood.  Pale
-    # field, narrow grey-brown bands, almost no knots in furniture grade.
-    "ash":    dict(light=(0.842, 0.762, 0.632), dark=(0.518, 0.412, 0.302),
-                   knot=(0.30, 0.22, 0.15), profile="SAW", stops=(0.70, 0.88),
-                   rings=300.0, knots=0.0, rough=(0.46, 0.66)),
-    # Pine: pale field, narrow dark latewood, and knots -- a clear pine board
-    # reads as anonymous blonde hardwood, which is exactly what went wrong the
-    # first time round.
-    "pine":   dict(light=(0.885, 0.780, 0.590), dark=(0.430, 0.278, 0.148),
-                   knot=(0.34, 0.215, 0.115), profile="SAW", stops=(0.78, 0.86),
-                   rings=380.0, knots=1.0, rough=(0.40, 0.60)),
-    # Yellow birch: diffuse-porous hardwood (SIN), pale amber/golden field with
-    # warm light reddish-brown growth bands, dense, very fine uniform grain.
-    "yellow_birch": dict(light=(0.835, 0.725, 0.535), dark=(0.620, 0.495, 0.325),
-                         knot=(0.32, 0.22, 0.14), profile="SIN", stops=(0.20, 0.85),
-                         rings=340.0, knots=0.0, rough=(0.40, 0.58)),
-    "birch":        dict(light=(0.835, 0.725, 0.535), dark=(0.620, 0.495, 0.325),
-                         knot=(0.32, 0.22, 0.14), profile="SIN", stops=(0.20, 0.85),
-                         rings=340.0, knots=0.0, rough=(0.40, 0.58)),
-}
-if args.wood not in WOODS:
+if args.wood not in SPECIES:
     raise SystemExit("scene: unknown wood %r -- have %s"
-                     % (args.wood, ", ".join(sorted(WOODS))))
-SPEC = WOODS[args.wood]
-LIGHT, DARK = SPEC["light"], SPEC["dark"]
+                     % (args.wood, ", ".join(sorted(SPECIES))))
 
 
 def srgb_to_linear(c):
@@ -284,227 +245,8 @@ def new_mat(name):
     return mat, nt, bsdf
 
 
-def wood_material(name, length_axis, pith_d=0.110, warp=1.0, quarter=False, rift=False):
-    """Growth rings as concentric cylinders around a pith axis, which is what
-    they physically are.  A board is then an off-centre slice through those
-    cylinders, and the cathedral figure falls out of the geometry instead of
-    being faked with wobbly parallel bands."""
-    mat, nt, bsdf = new_mat(name)
-    axis = length_axis                      # 'X', 'Y' or 'Z': the grain direction
-
-    coord = nt.nodes.new("ShaderNodeTexCoord")
-    objinfo = nt.nodes.new("ShaderNodeObjectInfo")
-
-    # Per-object variation.  This has to be anisotropic: a big random offset
-    # ALONG the grain just means the board was cut from further up the log,
-    # which is what we want.  The same offset across the grain would move the
-    # pith itself and destroy the ring geometry entirely.
-    along = nt.nodes.new("ShaderNodeMath")
-    along.operation = "MULTIPLY"
-    along.inputs[1].default_value = 4.0
-    nt.links.new(objinfo.outputs["Random"], along.inputs[0])
-
-    cross = nt.nodes.new("ShaderNodeMath")          # +/- 15 mm on the pith
-    cross.operation = "MULTIPLY_ADD"
-    cross.inputs[1].default_value = 0.030
-    cross.inputs[2].default_value = -0.015
-    nt.links.new(objinfo.outputs["Random"], cross.inputs[0])
-
-    comb = nt.nodes.new("ShaderNodeCombineXYZ")
-    for ax in ("X", "Y", "Z"):
-        src = along if ax == axis else cross
-        nt.links.new(src.outputs["Value"], comb.inputs[ax])
-    rnd = comb
-
-    # Push the pith well outside the board, in the two axes that are NOT the
-    # grain.  The board then sits on an arc of large radius: nearly straight
-    # across its width, curving over its length.  Move the pith closer and the
-    # board reads as quartersawn; further and it flattens out.
-    # Flatsawn: the pith sits well below the WIDE face, so the board is a
-    # shallow off-centre slice and the rings surface as nested arcs about the
-    # centreline -- cathedral figure, derived rather than drawn.
-    # For a Y board the wide face is still up, so the pith goes deep in Z and
-    # only a little in X -- the same relationship an X board has, turned 90
-    # degrees in plan.
-    # Flatsawn: the pith sits below the WIDE face, so the board is a shallow
-    # off-centre slice and the rings surface as nested arcs -- cathedral figure.
-    # QUARTERSAWN: the pith sits off to the SIDE instead, so the rings stand on
-    # edge in the board and reach the face as straight parallel lines.  That is
-    # what the top of this table is specified as, and it is also the only way a
-    # 21"-wide panel stops reading as corduroy: the lines are meant to be
-    # straight, they just have to be at a believable pitch and not aliasing.
-    # Riftsawn: pith sits on the 45-degree diagonal, so all four faces of a
-    # square tapered leg cross the rings cleanly lengthwise instead of one pair
-    # of faces sitting tangent to the rings and showing horizontal chevrons.
-    r45 = pith_d * 0.7071
-    pith = ({"X": (0.0, r45, r45),
-             "Y": (r45, 0.0, r45),
-             "Z": (r45, r45, 0.0)}[axis] if rift else
-            {"X": (0.0, pith_d, 0.008),
-             "Y": (pith_d, 0.0, 0.008),
-             "Z": (pith_d, 0.008, 0.0)}[axis] if quarter else
-            {"X": (0.0, 0.010, pith_d),
-             "Y": (0.010, 0.0, pith_d),
-             "Z": (pith_d, 0.010, 0.0)}[axis])
-    off = nt.nodes.new("ShaderNodeVectorMath")
-    off.operation = "ADD"
-    off.inputs[1].default_value = pith
-    nt.links.new(rnd.outputs["Vector"], off.inputs[0])
-
-    base = nt.nodes.new("ShaderNodeVectorMath")
-    base.operation = "ADD"
-    nt.links.new(coord.outputs["Object"], base.inputs[0])
-    nt.links.new(off.outputs["Vector"], base.inputs[1])
-
-    # Warp the ring field.  Stretched hard ALONG the grain, so the wander is
-    # long and slow -- that is what turns concentric rings into cathedrals
-    # rather than into noise.
-    stretch = nt.nodes.new("ShaderNodeMapping")
-    stretch.inputs["Scale"].default_value = {
-        "X": (0.10, 1.0, 1.0), "Y": (1.0, 0.10, 1.0), "Z": (1.0, 1.0, 0.10)}[axis]
-    nt.links.new(base.outputs["Vector"], stretch.inputs["Vector"])
-
-    warpn = nt.nodes.new("ShaderNodeTexNoise")
-    warpn.inputs["Scale"].default_value = 9.0
-    warpn.inputs["Detail"].default_value = 4.0
-    warpn.inputs["Roughness"].default_value = 0.55
-    nt.links.new(stretch.outputs["Vector"], warpn.inputs["Vector"])
-
-    ctr = nt.nodes.new("ShaderNodeVectorMath")
-    ctr.operation = "SUBTRACT"
-    ctr.inputs[1].default_value = (0.5, 0.5, 0.5)
-    nt.links.new(warpn.outputs["Color"], ctr.inputs[0])
-
-    amt = nt.nodes.new("ShaderNodeVectorMath")
-    amt.operation = "SCALE"
-    # 20 mm of wander across a ring pitch under a millimetre is what turns
-    # concentric circles into cathedral figure.  Parts that are meant to read as
-    # riftsawn get a fraction of it (see wood_zq).
-    amt.inputs["Scale"].default_value = (0.004 if args.wood == "walnut" else 0.020) * warp
-    nt.links.new(ctr.outputs["Vector"], amt.inputs[0])
-
-    warped = nt.nodes.new("ShaderNodeVectorMath")
-    warped.operation = "ADD"
-    nt.links.new(base.outputs["Vector"], warped.inputs[0])
-    nt.links.new(amt.outputs["Vector"], warped.inputs[1])
-
-    # Knots: Voronoi feature points scattered through the board.  Near one, the
-    # rings deflect (phase offset) and the colour darkens -- which is what a
-    # branch actually does to the wood around it.
-    flat = nt.nodes.new("ShaderNodeMapping")
-    flat.inputs["Scale"].default_value = {
-        "X": (1.0, 1.0, 0.0), "Y": (1.0, 1.0, 0.0), "Z": (0.0, 1.0, 1.0)}[axis]
-    nt.links.new(base.outputs["Vector"], flat.inputs["Vector"])
-
-    vor = nt.nodes.new("ShaderNodeTexVoronoi")
-    vor.feature = "F1"
-    vor.inputs["Scale"].default_value = 7.0
-    vor.inputs["Randomness"].default_value = 1.0
-    nt.links.new(flat.outputs["Vector"], vor.inputs["Vector"])
-
-    # Voronoi reports Distance in SCALED units, where a cell is about 1 across
-    # -- so the radius here is in cell fractions, not metres.
-    knot = nt.nodes.new("ShaderNodeMapRange")          # 1 at the centre, 0 away
-    knot.inputs["From Min"].default_value = 0.0
-    knot.inputs["From Max"].default_value = 0.17
-    knot.inputs["To Min"].default_value = 1.0
-    knot.inputs["To Max"].default_value = 0.0
-    knot.clamp = True
-    nt.links.new(vor.outputs["Distance"], knot.inputs["Value"])
-
-    # not every cell gets a knot -- a board with a knot every 5 inches reads
-    # as a pallet, not as furniture stock
-    gate = nt.nodes.new("ShaderNodeMath")
-    gate.operation = "GREATER_THAN"
-    gate.inputs[1].default_value = 0.62
-    nt.links.new(vor.outputs["Color"], gate.inputs[0])
-
-    gated = nt.nodes.new("ShaderNodeMath")
-    gated.operation = "MULTIPLY"
-    nt.links.new(knot.outputs["Result"], gated.inputs[0])
-    nt.links.new(gate.outputs["Value"], gated.inputs[1])
-
-    knot_amt = nt.nodes.new("ShaderNodeMath")
-    knot_amt.operation = "MULTIPLY"
-    knot_amt.inputs[1].default_value = SPEC["knots"]
-    nt.links.new(gated.outputs["Value"], knot_amt.inputs[0])
-
-    deflect = nt.nodes.new("ShaderNodeMath")
-    deflect.operation = "MULTIPLY"
-    deflect.inputs[1].default_value = 2.6
-    nt.links.new(knot_amt.outputs["Value"], deflect.inputs[0])
-
-    # the rings themselves, concentric about the grain axis
-    rings = nt.nodes.new("ShaderNodeTexWave")
-    rings.wave_type = "RINGS"
-    rings.rings_direction = axis
-    rings.wave_profile = SPEC["profile"]
-    rings.inputs["Scale"].default_value = SPEC["rings"]
-    rings.inputs["Distortion"].default_value = 1.0
-    rings.inputs["Detail"].default_value = 2.0
-    rings.inputs["Detail Scale"].default_value = 0.8
-    nt.links.new(warped.outputs["Vector"], rings.inputs["Vector"])
-    nt.links.new(deflect.outputs["Value"], rings.inputs["Phase Offset"])
-
-    figure = rings.outputs["Fac"]
-    if args.wood == "walnut":
-        # A periodic ring field alone reads as printed stripes. Irregular,
-        # longitudinal fibres carry the colour; growth rings remain secondary.
-        fibrespace = nt.nodes.new("ShaderNodeMapping")
-        fibrespace.inputs["Scale"].default_value = tuple(
-            1.8 if ax == axis else 140.0 for ax in ("X", "Y", "Z"))
-        nt.links.new(base.outputs["Vector"], fibrespace.inputs["Vector"])
-        fibres = nt.nodes.new("ShaderNodeTexNoise")
-        fibres.inputs["Scale"].default_value = 1.0
-        fibres.inputs["Detail"].default_value = 3.0
-        fibres.inputs["Roughness"].default_value = 0.65
-        nt.links.new(fibrespace.outputs["Vector"], fibres.inputs["Vector"])
-        ring_weight = nt.nodes.new("ShaderNodeMath")
-        ring_weight.operation = "MULTIPLY"
-        ring_weight.inputs[1].default_value = 0.18
-        nt.links.new(figure, ring_weight.inputs[0])
-        blend = nt.nodes.new("ShaderNodeMath")
-        blend.operation = "MULTIPLY_ADD"
-        blend.inputs[1].default_value = 0.82
-        nt.links.new(fibres.outputs["Fac"], blend.inputs[0])
-        nt.links.new(ring_weight.outputs[0], blend.inputs[2])
-        figure = blend.outputs[0]
-
-    ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.interpolation = "EASE" if SPEC["profile"] == "SAW" else "B_SPLINE"
-    ramp.color_ramp.elements[0].position = SPEC["stops"][0]
-    ramp.color_ramp.elements[0].color = srgb_to_linear(LIGHT)
-    ramp.color_ramp.elements[1].position = SPEC["stops"][1]
-    ramp.color_ramp.elements[1].color = srgb_to_linear(DARK)
-    nt.links.new(figure, ramp.inputs["Fac"])
-
-    # darken into the knot itself
-    kmix = nt.nodes.new("ShaderNodeMix")
-    kmix.data_type = "RGBA"
-    kmix.inputs[6].default_value = (0, 0, 0, 1)
-    kmix.inputs[7].default_value = srgb_to_linear(SPEC["knot"])
-    nt.links.new(ramp.outputs["Color"], kmix.inputs[6])
-    nt.links.new(knot_amt.outputs["Value"], kmix.inputs[0])
-    nt.links.new(kmix.outputs[2], bsdf.inputs["Base Color"])
-
-    # satin oil finish, roughness tracking the rings a little
-    rough = nt.nodes.new("ShaderNodeMapRange")
-    rough.inputs["To Min"].default_value = SPEC["rough"][0]
-    rough.inputs["To Max"].default_value = SPEC["rough"][1]
-    nt.links.new(figure, rough.inputs["Value"])
-    nt.links.new(rough.outputs["Result"], bsdf.inputs["Roughness"])
-    bsdf.inputs["Specular IOR Level"].default_value = 0.25
-
-    # open pores / fibre, very subtle
-    pores = nt.nodes.new("ShaderNodeTexNoise")
-    pores.inputs["Scale"].default_value = 900.0
-    pores.inputs["Detail"].default_value = 2.0
-    nt.links.new(stretch.outputs["Vector"], pores.inputs["Vector"])
-    bump = nt.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.04
-    nt.links.new(pores.outputs["Fac"], bump.inputs["Height"])
-    nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
-    return mat
+def wood_material(name, axis, cut='flat', face_axis=None):
+    return make_wood(name, args.wood, axis, cut=cut, face_axis=face_axis)
 
 
 def brass_material():
@@ -555,20 +297,9 @@ def glass_material():
 MATS = {
     "wood_x": wood_material("wood_x", "X"),
     "wood_y": wood_material("wood_y", "Y"),
-    "wood_z": wood_material("wood_z", "Z"),
-    # A LEG is riftsawn stock -- straight grain, no cathedral.  Modelled with
-    # the pith eight times further out, so the board sits on an almost flat arc
-    # and the rings run straight up the post.  Leave it at the flatsawn 110 mm
-    # and the leg gets the cathedral figure of a wide board squeezed into
-    # 1-3/4", which renders as a herringbone and looks like a printed veneer.
-    #
-    # The warp has to come down with it.  Two of the leg's four faces are
-    # TANGENT to the ring cylinders, so the radius barely changes across them
-    # and there is no ring gradient for the warp to perturb -- the warp becomes
-    # the whole pattern, and 10 mm of it on a 1-3/4" face renders as a violent
-    # chevron on one face while the face beside it stays perfectly straight.
-    "wood_zq": wood_material("wood_zq", "Z", pith_d=0.90, warp=0.22, rift=True),
-    "wood_xq": wood_material("wood_xq", "X", pith_d=0.42),
+    "wood_z": wood_material("wood_z", "Z", face_axis="X"),
+    "wood_zq": wood_material("wood_zq", "Z", cut='rift'),
+    "wood_xq": wood_material("wood_xq", "X"),
     "brass": brass_material(),
     "steel": steel_material(),
     "powder": powder_material(),

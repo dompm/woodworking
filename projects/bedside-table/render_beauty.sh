@@ -33,7 +33,7 @@ ex glides
 b() { # b <view> <res> <out>
   local view=$1 res=$2 out=$3
   echo "rendering Cycles beauty ($view)"
-  "$BLENDER" -b -P lib/scene.py -- \
+  "$BLENDER" -b --python-exit-code 1 -P lib/scene.py -- \
     --model bedside --parts "$PARTS" --wood yellow_birch \
     --view "$view" --res "$res" --samples "$SAMPLES" --out "$out"
 }
