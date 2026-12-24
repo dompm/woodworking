@@ -1,0 +1,311 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Travel Yahtzee box</title><style>/* Shared guide presentation; embed this file in generated standalone pages. */
+:root {
+  color-scheme:light;
+  --paper:#f7f5f0;
+  --ink:#263635;
+  --muted:#596a65;
+  --rule:#cdd3cd;
+  --accent:#2b655e;
+  --surface:#e9ede6;
+  --wood:#c8a882;
+  --cut:#a87f4c;
+  --highlight-soft:#dce9e3;
+  --warning:#8a4b43;
+  --shadow:rgba(38,54,53,.08);
+  --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --serif:ui-serif,Charter,"Bitstream Charter","Iowan Old Style",Georgia,serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+* {
+  box-sizing:border-box;
+}
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:17px/1.65 system-ui,-apple-system,sans-serif;
+}
+main {
+  max-width:960px;
+  padding:30px 28px 90px;
+  margin:auto;
+}
+nav {
+  display:flex;
+  gap:24px;
+  flex-wrap:wrap;
+  border-bottom:1px solid var(--rule);
+  padding-bottom:16px;
+  margin-bottom:40px;
+  font-size:15px;
+}
+h1 {
+  font-size:38px;
+  line-height:1.2;
+  letter-spacing:-1px;
+  margin:0 0 24px;
+}
+h2 {
+  font-size:28px;
+  line-height:1.25;
+  margin:64px 0 20px;
+}
+h3 {
+  font-size:22px;
+  line-height:1.3;
+  margin:46px 0 20px;
+}
+p {
+  margin:15px 0;
+}
+a {
+  color:var(--accent);
+  text-underline-offset:3px;
+}
+figure {
+  margin:26px 0 30px;
+}
+img {
+  width:100%;
+  height:auto;
+  display:block;
+  border-radius:5px;
+}
+figure svg {
+  display:block;
+  width:100%;
+  height:auto;
+}
+.step-body {
+  min-width:0;
+}
+figcaption {
+  font-size:14px;
+  line-height:1.5;
+  color:var(--muted);
+  margin-top:10px;
+}
+li {
+  margin:12px 0;
+}
+table {
+  border-collapse:collapse;
+  width:100%;
+  font-size:15px;
+}
+th,td {
+  padding:12px 14px;
+  text-align:left;
+  vertical-align:top;
+  border-bottom:1px solid var(--rule);
+}
+th {
+  font-weight:600;
+  background:var(--surface);
+}
+.table-wrap {
+  overflow-x:auto;
+  margin:24px 0;
+}
+code {
+  font-size:.88em;
+  background:var(--surface);
+  padding:2px 5px;
+  border-radius:3px;
+}
+pre {
+  overflow-x:auto;
+  background:var(--surface);
+  padding:20px;
+  border-radius:5px;
+}
+pre code {
+  padding:0;
+}
+footer {
+  border-top:1px solid var(--rule);
+  margin-top:60px;
+  padding-top:20px;
+  font-size:14px;
+  color:var(--muted);
+}
+@media(max-width:600px) {
+  main {
+    padding:22px 16px 60px;
+  }
+  h1 {
+    font-size:30px;
+  }
+  h2 {
+    font-size:25px;
+  }
+  h3 {
+    font-size:21px;
+  }
+  body {
+    font-size:16px;
+  }
+}
+@media print {
+  body {
+    background:white;
+    font-size:11pt;
+  }
+  main {
+    max-width:none;
+    padding:0;
+  }
+  nav,footer {
+    display:none;
+  }
+  pre {
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+  }
+  h2,h3 {
+    break-after:avoid;
+  }
+  figure,table {
+    break-inside:avoid;
+  }
+  figure {
+    max-width:650px;
+  }
+  a {
+    color:inherit;
+  }
+  img {
+    max-height:600px;
+    object-fit:contain;
+  }
+}
+
+/* Shared technical drawing language for inline shop diagrams. */
+.dwg { background:var(--surface); border:1px solid var(--rule); padding:.4rem; }
+.dwg .wp { fill:var(--wood); stroke:var(--ink); stroke-width:1.1; stroke-opacity:.55; }
+.dwg .void { fill:var(--paper); stroke:var(--ink); stroke-width:.8; stroke-opacity:.4; }
+.dwg .cut { fill:var(--cut); stroke:var(--ink); stroke-width:.8; stroke-opacity:.5; }
+.dwg .cut.end { fill:var(--accent); fill-opacity:.75; }
+.dwg .leg { stroke:var(--ink); stroke-width:2.6; stroke-opacity:.6; stroke-linecap:round; fill:none; }
+.dwg .dim,.dwg .tick { stroke:var(--accent); stroke-width:1; fill:none; }
+.dwg .arrow { stroke:var(--warning); stroke-width:1.6; fill:none; }
+.dwg text { font-family:var(--mono); font-variant-numeric:tabular-nums; }
+.dwg .num { font-size:11px; fill:var(--ink); }
+.dwg .lbl { font-size:10px; letter-spacing:.11em; fill:var(--accent); }
+.dwg .edge { font-size:9.5px; letter-spacing:.13em; fill:var(--muted); }
+.dwg .edge.front { fill:var(--warning); }
+.dwg .tpl { fill:var(--highlight-soft); stroke:var(--ink); stroke-width:.9; stroke-opacity:.5; }
+.dwg .rtr { fill:#41454b; stroke:none; }
+.dwg .shank { fill:#9aa0a6; stroke:var(--ink); stroke-width:.6; stroke-opacity:.4; }
+.dwg .cutter { fill:#8d949c; stroke:var(--ink); stroke-width:.7; stroke-opacity:.5; }
+.dwg .bearing { fill:var(--warning); stroke:var(--ink); stroke-width:.7; stroke-opacity:.5; }
+.dwg .warn { font-size:10.5px; fill:var(--warning); }
+.dwg .note { font-size:9.5px; fill:var(--muted); }
+</style></head><body><main><nav><a href="guide.html">Box build guide</a><a href="router-table-guide.html">Optional router table</a><a href="README.md">Editable source</a></nav><h1 id="travel-yahtzee-box">Travel Yahtzee box</h1>
+<p><a href="guide.html">Open the illustrated build guide</a> · <a href="router-table-guide.html">Illustrated router-table guide</a></p>
+<p>A Christmas gift: a slim sliding-lid box for a personalized 4 × 6-inch scorepad, five 15 mm dice, and a Zebra TS-3-sized mini mechanical pencil. The dice and pencil each have their own transverse compartment above the pad.</p>
+<p><strong>Current simple build: butt-jointed corners, grooved ¼-inch walls and a ⅛-inch plywood lid.</strong> The sliding fit retains the lid without a separate catch. <strong>Optional: finger joints</strong>, with the same outside dimensions and contents but an additional corner-machining setup. Glued-on lid tracks remain a selectable alternative to grooves for either corner style.</p>
+<figure><a href="renders/butt_open.png"><img src="renders/butt_open.png" alt="Simple butt-joint version, open" loading="lazy"></a><figcaption>Simple butt-joint version, open</figcaption></figure>
+<h2 id="dimensions-at-a-glance">Dimensions at a glance</h2>
+<p>Cutting and compartment dimensions are in <strong>fractional inches, in steps of 1/16 inch or larger</strong>. These are actual revised model dimensions, not rounded copies of the old metric layout. The lid blank is slightly oversized for fitting. Groove width, running clearance and other fitted dimensions stay in decimal inches where needed; set them with an actual finished lid sample. The stock settings are nominal <strong>¼-inch walls/bottom and a ⅛-inch lid</strong>.</p>
+<div class="table-wrap"><table><thead><tr><th>Measurement</th><th>Grooved version</th><th>Added-strip alternative</th></tr></thead><tbody>
+<tr><td>Outside width × length × height</td><td>4 5/8 × 8 1/2 × 1 7/16 in</td><td>5 1/8 × 8 1/2 × 1 7/16 in</td></tr>
+<tr><td>Paper pocket, clear width × length</td><td>4 1/8 × 6 1/8 in</td><td>4 1/8 × 6 1/8 in</td></tr>
+<tr><td>Wall and bottom stock</td><td>1/4 × 1/4 in</td><td>Same stock</td></tr>
+<tr><td>Lid stock</td><td>1/8 in</td><td>Same stock</td></tr>
+</tbody></table></div>
+<p>The grooves leave ⅛ inch behind them and slightly more than ¼ inch above them. They are feasible in sound Baltic birch; check a sample for voids, veneer breakout, lid fit, and damage after repeated sliding before machining the walls. A wider supported blank or a carrier jig keeps the router stable. The rear ends of the grooves stop before the corner joinery; do not rout through all four corners. The front end is deliberately lower to let the lid enter.</p>
+<p>The hardwood render changes the wall material only. A plywood lid remains the default to limit seasonal changes across its width. Hardwood does not justify reducing the remaining wall thickness or the upper lip. Thin finished hardwood stock is an additional sourcing/thicknessing task; the shop has no thickness planer listed.</p>
+<figure><a href="renders/finger_open_hardwood.png"><img src="renders/finger_open_hardwood.png" alt="Hardwood-wall alternative" loading="lazy"></a><figcaption>Hardwood-wall alternative</figcaption></figure>
+<h2 id="corners">Corners</h2>
+<figure><a href="renders/finger_detail.png"><img src="renders/finger_detail.png" alt="Finger-joint detail" loading="lazy"></a><figcaption>Finger-joint detail</figcaption></figure>
+<p>The finger pitch is ¼ inch. Side walls retain the lowest finger; end walls have its complementary socket. Reference all machining from the bottom edge, including the lower front: its height is three pitches, while the back has a final partial finger of 3/16 inch. Do not center the pattern separately on each board. Joint depth follows actual stock thickness, not finger width.</p>
+<h3 id="simple-option-plain-butt-joints">Simple option: plain butt joints</h3>
+<figure><a href="renders/butt_open.png"><img src="renders/butt_open.png" alt="Butt-joint version" loading="lazy"></a><figcaption>Butt-joint version</figcaption></figure>
+<figure><a href="renders/butt_detail.png"><img src="renders/butt_detail.png" alt="Butt-joint corner" loading="lazy"></a><figcaption>Butt-joint corner</figcaption></figure>
+<p>The long sides run full length; the ends fit between them. This exposes one full wall thickness of plywood edge at each end of the front and back. No corner recesses or indexing jig are required. The groove, lid, compartments, and overall dimensions match the finger-joint version, but the end blanks are shorter: use <code>exports/butt_cutlist.md</code>. The applied bottom helps hold the assembly square; plain corners have less glue area and no locating shoulder, so use a square assembly fixture and test a representative glued scrap corner before choosing this construction for travel. No hidden reinforcement is shown.</p>
+<h2 id="build-sequence">Build sequence</h2>
+<p>The illustrations use the simple butt-joint walls. The finger-joint version follows the same assembly order after its corners are machined. Exploded views show where parts belong; they do not show clamps or an operating router setup.</p>
+<h3 id="1-cut-the-blanks">1. Cut the blanks</h3>
+<h4 id="butt-joints-with-routed-grooves-blank-sizes">Butt joints with routed grooves: blank sizes</h4>
+<div class="table-wrap"><table><thead><tr><th>Part</th><th>Qty</th><th>Length × height/width × thickness</th></tr></thead><tbody>
+<tr><td>Bottom</td><td>1</td><td>8 1/2 × 4 5/8 × 1/4 in</td></tr>
+<tr><td>Long sides</td><td>2</td><td>8 1/2 × 1 3/16 × 1/4 in</td></tr>
+<tr><td>Front</td><td>1</td><td>4 1/8 × 3/4 × 1/4 in</td></tr>
+<tr><td>Back</td><td>1</td><td>4 1/8 × 1 3/16 × 1/4 in</td></tr>
+<tr><td>Internal dividers</td><td>2</td><td>4 1/8 × 11/16 × 1/4 in</td></tr>
+<tr><td>Pencil-riser layers</td><td>2</td><td>4 1/8 × 1/2 × 1/4 in</td></tr>
+<tr><td>Lid blank — trim to fit</td><td>1</td><td>8 1/4 × 4 3/8 × 1/8 in</td></tr>
+</tbody></table></div>
+<p>The crosspiece widths assume actual 1/4 in walls. If your plywood is thinner, use the dry-fitted inside width as the gauge for the front, back and dividers.</p>
+<p>For finger joints, the front and back are 4 5/8 in wide instead; use the finger-joint cut list for those corners.</p>
+<p>For the bottom and two long sides, crosscut one wider blank to their shared length, then rip off their different widths. In the butt-joint version, cut one wide blank to the fitted distance between the side walls, then rip the front, back and two dividers to their different heights. Allow saw kerf and extra stock for practice grooves; the table gives finished blanks, not a sheet-cutting layout.</p>
+<figure><a href="renders/butt_stage01.png"><img src="renders/butt_stage01.png" alt="The two long grooved sides, lower front, full-height back and applied bottom" loading="lazy"></a><figcaption>The two long grooved sides, lower front, full-height back and applied bottom</figcaption></figure>
+<p>Check the actual wall, bottom and lid stock thickness. The contents are already sized for the 4 × 6-inch sheets and 99 mm pencil; check only if your items differ from that design. Update the model and regenerate the cut list. The pictured scorecard is a layout placeholder, not the personalized printable score sheet. Make a scrap corner and a separate grooved-wall/lid sample first. If using finger joints, follow <a href="router-table-guide.html">the optional table and jig guide</a>. Cut lid/bottom panels and long wall strips from a larger supported blank with the track saw. Workholding must keep both the rail and the retained stock stable throughout each cut. Crosscut narrow strips using a fine handsaw and shooting board; do not rely on the mitre saw whose guard is still flagged for service in the shop inventory.</p>
+<h3 id="2-cut-the-corners-and-lid-grooves">2. Cut the corners and lid grooves</h3>
+<div class="table-wrap"><table><thead><tr><th>Setting</th><th>Inches</th><th>Reference</th></tr></thead><tbody>
+<tr><td>Groove lower edge</td><td>3/4 in</td><td>Up from each side wall’s bottom edge</td></tr>
+<tr><td>Groove depth</td><td>1/8 in</td><td>Into the inside face, not through the wall</td></tr>
+<tr><td>Model groove width</td><td>0.1407 in</td><td>Fit to the actual finished lid</td></tr>
+<tr><td>Model thickness clearance, total</td><td>0.0157 in</td><td>Above and below the lid combined</td></tr>
+<tr><td>Upper lip</td><td>0.2968 in</td><td>From groove’s upper edge to wall’s top</td></tr>
+<tr><td>Wood behind groove</td><td>1/8 in</td><td>Remaining wall thickness</td></tr>
+<tr><td>Rear end of groove</td><td>8 1/4 in</td><td>From front end of long wall</td></tr>
+<tr><td>Uncut rear length</td><td>1/4 in</td><td>Rear joint area</td></tr>
+</tbody></table></div>
+<p>Lay each long side flat, inside face up. Reference the <strong>bottom edge of the wall itself</strong>, not the underside of the applied box bottom. The top edge of the short front piece is a physical gauge for the groove&#x27;s lower edge. Use the same supported fixture, fence setting and rear travel stop for both sides. The stop must account for the cutter radius; verify the actual end of the cut on scrap. The current model leaves the last wall-thickness at the rear uncut.</p>
+<p>A nominal ⅛-inch bit is a starting point, not a required final groove width. Test the finished lid in a scrap groove and widen only as needed for smooth travel. The model&#x27;s slot clearance in the table is a design allowance, not a cutter you need to buy.</p>
+<figure><a href="renders/guide_groove_section.svg"><img src="renders/guide_groove_section.svg" alt="Enlarged cross-section of the wall groove and plywood lid" loading="lazy"></a><figcaption>Enlarged cross-section of the wall groove and plywood lid</figcaption></figure>
+<p>Machine corner joints before the delicate grooves, retaining bottom/inside reference marks. Dry-assemble all four walls and check both diagonals. Cut lid grooves in a supported fixture, stopping before the rear joinery. For a handheld router, use a clamped carrier with equal-thickness packing supporting the base, positive guide and travel stops; keep the small wall mechanically secured. The groove is shallow; take controlled passes using the bit maker&#x27;s limits. Fit the slot to a finished lid sample, not its nominal label. A ⅛-inch cutter needs an offset second pass if extra slot width is required. The ¼-inch finger-joint bit is too wide for this slot. In strip mode, omit the grooves. Glue the lower ledges and upper retaining strips against a removable lid-thickness spacer plus clearance shims. Protect the spacer against glue. Notch the divider shoulders to clear the lower ledges, as shown in the model.</p>
+<h3 id="3-dry-fit-and-glue-the-wall-frame-square">3. Dry-fit and glue the wall frame square</h3>
+<figure><a href="renders/butt_stage02.png"><img src="renders/butt_stage02.png" alt="Four walls assembled without the bottom or internal dividers" loading="lazy"></a><figcaption>Four walls assembled without the bottom or internal dividers</figcaption></figure>
+<p>The short front is at the lid-entry end. Keep the two grooves facing inward and aligned. Dry-fit on a flat surface and compare both diagonals. Use square assembly blocks and appropriate clamping for glue-up; these are omitted from the illustration. Keep glue out of the tracks.</p>
+<h3 id="4-attach-the-applied-bottom">4. Attach the applied bottom</h3>
+<figure><a href="renders/butt_stage03.png"><img src="renders/butt_stage03.png" alt="The wall frame attached to the full-size plywood bottom" loading="lazy"></a><figcaption>The wall frame attached to the full-size plywood bottom</figcaption></figure>
+<p>Glue the bottom to all four walls with even contact around the perimeter. The applied plywood bottom is intentional: a second groove near the bottom would remove more wood from these thin walls. Let the assembly stabilize before fitting the internal pieces.</p>
+<h3 id="5-add-the-dividers-and-raised-pencil-floor">5. Add the dividers and raised pencil floor</h3>
+<div class="table-wrap"><table><thead><tr><th>Measurement</th><th>Inches</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Paper bay</td><td>6 1/8 in</td><td>Clear space</td></tr>
+<tr><td>Paper-side divider, near face</td><td>6 1/8 in</td><td>Position from front inside face</td></tr>
+<tr><td>Pencil bay</td><td>1/2 in</td><td>Clear space between dividers</td></tr>
+<tr><td>Dice-side divider, near face</td><td>6 7/8 in</td><td>Position from front inside face</td></tr>
+<tr><td>Dice bay</td><td>7/8 in</td><td>Clear space</td></tr>
+<tr><td>Each divider height</td><td>11/16 in</td><td>Above the top of the applied bottom</td></tr>
+<tr><td>Pencil floor height</td><td>1/2 in</td><td>Two layers above the box floor</td></tr>
+</tbody></table></div>
+<figure><a href="renders/guide_compartment_layout.svg"><img src="renders/guide_compartment_layout.svg" alt="Compartment locations measured from the front inside face, in inches" loading="lazy"></a><figcaption>Compartment locations measured from the front inside face, in inches</figcaption></figure>
+<p>Measure the divider positions from the <strong>inside face of the front wall</strong>. The position is to the divider face nearest the front, not its centreline. Alternatively, fit the parts using spacer blocks for the clear bays. Dry-fit the back bay as well and check the whole layout before gluing.</p>
+<figure><a href="renders/butt_stage04.png"><img src="renders/butt_stage04.png" alt="Exploded internal dividers and laminated pencil riser above their final positions" loading="lazy"></a><figcaption>Exploded internal dividers and laminated pencil riser above their final positions</figcaption></figure>
+<p>Cut the dividers and the semicircular paper finger scoop. Laminate the two ¼-inch pencil-riser pieces in the pencil compartment: the tiny pencil needs to sit high enough to grasp through the scoop, rather than disappear below the divider. The divider nearest the paper has the scoop; the dice divider stays full height. The two narrow riser layers sit between the dividers. Ease the lid&#x27;s back corners to clear the round-ended stopped grooves.</p>
+<h3 id="6-fit-the-sliding-lid-then-finish">6. Fit the sliding lid, then finish</h3>
+<div class="table-wrap"><table><thead><tr><th>Lid-fit check</th><th>Inches</th><th>How to use it</th></tr></thead><tbody>
+<tr><td>Lid blank, length × width × thickness</td><td>8 1/4 × 4 3/8 × 1/8 in</td><td>Trim edges until it slides freely; blank is not final fit</td></tr>
+<tr><td>Model fitted lid length</td><td>8.2421 in</td><td>Reference only; fit to your assembled box</td></tr>
+<tr><td>Model fitted lid width</td><td>4.3593 in</td><td>Reference only; fit to your grooves</td></tr>
+<tr><td>Model side clearance, each edge</td><td>0.0079 in</td><td>Between lid edge and groove bottom</td></tr>
+<tr><td>Lid engagement in each groove</td><td>0.1171 in</td><td>Overlap supporting the lid</td></tr>
+<tr><td>Lid underside above box floor</td><td>0.7579 in</td><td>Check over pencil and dice</td></tr>
+</tbody></table></div>
+<p>The contents already match the design: a 4 × 6-inch scorepad, the 99 mm mini pencil and five 15 mm dice; ordinary 16 mm dice also fit the nominal box. Check the lid fit rather than remeasuring every item. Apply thin coats of your water-based polyurethane, keep all glue faces bare, and test the finished sliding surfaces before finishing the actual lid. Let the finish cure with the lid removed before putting in the paper.</p>
+<figure><a href="renders/butt_stage05.png"><img src="renders/butt_stage05.png" alt="Lid partly inserted through the lower front and into the side grooves" loading="lazy"></a><figcaption>Lid partly inserted through the lower front and into the side grooves</figcaption></figure>
+<p>Fit the lid gradually, soften exposed edges lightly, and finish. Do not round away finger-joint faces or the thin groove backing. Keep heavy finish buildup out of the tracks; use a finished scrap to establish running fit. Aim for light sliding resistance without forcing the lid. After the finish has hardened, check that the loaded box stays closed when tipped toward the opening and gently jostled over a cushion. If the fit loosens with use, an elastic loop around the box lengthwise provides additional travel retention.</p>
+<figure><a href="renders/butt_top.png"><img src="renders/butt_top.png" alt="Completed box with the mini pencil, five dice and scorepad" loading="lazy"></a><figcaption>Completed box with the mini pencil, five dice and scorepad</figcaption></figure>
+<h2 id="model-and-renders">Model and renders</h2>
+<p>Open <code>yahtzee_box.scad</code> in OpenSCAD. The controls are <code>joinery</code>, <code>track</code>, <code>mode</code>, and <code>SHOW_CONTENTS</code>; dimensions are near the top. Source dimensions are inches and output meshes are millimetres, matching the rest of this repo.</p>
+<pre><code>python3 projects/travel-yahtzee/build.py
+python3 projects/travel-yahtzee/build.py --render
+python3 projects/travel-yahtzee/build.py --only butt --render
+python3 projects/travel-yahtzee/verify.py
+blender -b -P projects/travel-yahtzee/render_guides.py -- --samples 48
+python3 projects/travel-yahtzee/illustrate_guides.py
+python3 projects/travel-yahtzee/build_guides.py</code></pre>
+<p>The inch measurement tables regenerate directly from OpenSCAD when <code>build_guides.py</code> runs; edit the model rather than the marked measurement blocks. <code>illustrate_guides.py</code> uses the same live dimensions for its diagrams.</p>
+<p>The build exports individual OpenSCAD meshes, blank-size cut lists, and a manifest. Blender imports those meshes rather than reconstructing the box. The saved <code>yahtzee_box.blend</code> opens on the preferred open-box scene. Render-only paper printing and material grain are illustrative, with no invented inside jokes. Birch veneer faces and the maple-wall alternative use the shared species materials in <code>lib/wood_materials.py</code>; exposed plywood layers are added separately.</p>
+<p><code>exports/finger_cutlist.md</code>, <code>exports/butt_cutlist.md</code>, and <code>exports/finger_strips_cutlist.md</code> are generated; change the model and regenerate rather than editing them. They give blank sizes before machining and do not include saw kerf or cutting allowances.</p>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://apps.mecanair.net/mecanair/st/gesfic4b.asp?cuser=&amp;id1=&amp;kscannerdoc=554806">Mastercraft 054-6821-2 manual</a></li>
+<li><a href="https://www.woodcraft.com/blogs/shop-knowledge-guides/routing-small-parts">Small-part routing and support fixtures</a></li>
+<li><a href="https://www.finewoodworking.com/project-guides/boxes/sleek-box-with-a-sliding-lid">Fine Woodworking: thin-part sliding-lid box</a></li>
+<li><a href="https://www.bundoki.com/?pid=59534519">Zebra TS-3 dimensions</a>: reference envelope, not a claim of exact product geometry.</li>
+</ul><footer>Images open at full size when selected. Generated from the editable Markdown guide.</footer></main></body></html>
