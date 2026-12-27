@@ -1,7 +1,6 @@
 # Build guide
 
-Written for someone whose last project was a picture frame.
-Tools assumed: **table saw, router, mitre saw, hand tools.**
+Tools assumed: **Makita SP6000 track saw (55" rail), plunge router (1/2" straight bit + 3/4" guide bushing), smoothing plane, hand tools.** A tuned sliding mitre saw with a stop block is an optional alternative for crosscuts.
 
 There is an [illustrated version of this guide](guide.html) with the jig drawings
 and part layouts inline — easier to follow at the bench.
@@ -9,187 +8,202 @@ and part layouts inline — easier to follow at the bench.
 Read [CUTLIST.md](CUTLIST.md) alongside this — it has every dimension. This
 document is the order to do things in and the technique for each step.
 
-Numbers below assume `DEPTH = 9"`. If your boards come narrower, set `DEPTH` in
-`lib/casework.scad` to what you actually got and re-read the cut list; only the
-depth-related numbers change.
+Numbers below assume `DEPTH = 9"` (ripped from ~9-1/2" surfaced walnut boards)
+and **2 × 7 ft (84") boards**. If your boards finish narrower, set `DEPTH` in
+`lib/casework.scad` to match; the lap midpoint is `DEPTH / 2` and the router
+stop depth with a `1/2"` bit is `DEPTH / 2 + 1/4"`.
 
 ---
 
-## Step 0 — Decisions to lock before you buy anything
+## Step 0 — Decisions to lock before you cut anything
 
-Two things drive everything else, and both are outside your control, so settle
-them first.
+Two things drive everything else, so confirm both first.
 
-**The legs.** Buy them before you cut wood. You want 10" tapered legs with
-brass ferrules and **8° angled mounting plates** plus hangar bolts. Check that
-the plates are angled — many sellers ship flat 0° plates by default. A 10" leg
-gives 39-1/2" overall. If you end up with 12" legs, the piece is 41-1/2" and
-that's fine; just set `LEG_LENGTH` in the model so the drawings match what you
-built.
+**The legs.** Buy them before you cut wood. You want 10" tapered legs with brass
+ferrules and **8° angled mounting plates** plus hanger bolts. Check that the
+plates are angled — many sellers ship flat 0° plates by default. A 10" leg gives
+39-1/2" overall. If you end up with 12" legs, the piece is 41-1/2" and that's
+fine; just set `LEG_LENGTH` in the model so the drawings match what you built.
 
-**The board width.** Ask your hardwood dealer what they have surfaced, widest
-first. Whatever number you get becomes `DEPTH`. Do not design around 9" and
-then discover the yard only stocks 7-1/2".
+**Usable board length and width.** Net part lengths total **151-3/8"** (`12' 7-3/8"`),
+which fits onto **2 × 7 ft (168") boards** with ~16-5/8" combined margin — not
+enough to replace a single `9-1/4"` shelf. Check defect-free length inside any
+end checks on both boards before making the first cut.
 
-**Shopping list**
+**Materials and hardware**
 
 | | |
 |---|---|
-| 4/4 walnut or cherry, ~18 linear feet at your chosen width, surfaced | the carcass, plus 2 ft for test joints |
+| 4/4 walnut (or cherry), surfaced to ~3/4", ~9-1/2" wide | **2 × 7 ft boards** minimum (tight — zero spare for a miscut part); 16–18 linear ft if buying fresh with extra margin |
 | 10" tapered legs + 8° angled plates + hangar bolts | 4 sets |
 | Brass ferrules | 4, if not included with the legs |
-| #8 × 5/8" screws | 16 |
+| #8 × 3/4" wood screws | 16 (verify actual protrusion through your plates so tips stop ~1/8" shy of the bottom cell floor) |
 | Wood glue with long open time | Titebond Extend or liquid hide glue |
-| Clamps | **6 × 18"** (12" is the true minimum: 10-1/4 case + 1-1/2 of cauls). Plus a few small ones for holding jigs |
-| Sandpaper | 120, 180, 220 |
-| Finish | hardwax oil or wiping varnish |
-| Plywood scrap | for jigs |
+| Clamps | 6–8 spanning ≥13" (e.g., 2 × 24" F-clamps, 2 × 12" F-clamps, 4 × 24" quick-release clamps) + cauls |
+| Sacrificial backer + pine 4/4 rail supports | Rigid foam or MDF sheet + pine offcuts caliper-matched to walnut thickness |
+| Sandpaper & finish | 120, 180, 220 grit; hardwax oil or wiping varnish |
 
-**Safety, briefly and seriously.** Riving knife stays on the table saw; never
-rip freehand without the fence; never stand directly behind the workpiece.
-Route left-to-right when the bit is between you and the fence. And wear a
-respirator — walnut dust is a genuine sensitiser, and you can develop a
-reaction to it after months of being fine.
+**Safety.** Wear a respirator when cutting and sanding — walnut dust is a
+genuine sensitiser, and you can develop a reaction after months of being fine.
+Run the plunge router at full RPM (~25,000) with a steady feed; route
+left-to-right when the bit is between you and a fence.
 
 ---
 
-## Step 1 — Bring every board to one width
+## Step 1 — Bring every board to one width (9")
 
-This is the single most important step and it's easy to underrate.
+This is the single most important step and it is easy to underrate.
 
-Every part in this design uses the **full width of the board**, and those edges
-become the exposed front and back edges of the case. So all your stock must end
-up at exactly the same width, with square edges.
+Every part in this design uses the **full width of the board**, and those two
+edges become the exposed front and back edges of the case — as well as the datum
+the lap slots measure from. All parts must finish at the exact same width, with
+square edges.
 
-1. Straight-line one edge of each board. With no jointer, screw or double-stick
-   tape the board to a straight strip of plywood, run the plywood against the
-   table saw fence, and the blade cuts a dead-straight edge.
-2. Flip that new edge against the fence and rip every board to your chosen
-   `DEPTH`, all at one fence setting. Do not move the fence between boards.
-3. Check three boards with calipers. They must match.
-
-If one board comes out 1/64" narrow, that shelf sits proud or shy of the front
-of the case and you'll see it forever.
+1. **Rough-crosscut into blanks under ~36" first.** That keeps every rip well
+   inside the 55" track with full lead-in and lead-out. Trim only the minimum off
+   one end first and keep rough allowances tight (`+1/4"` to `+1/2"`) so all
+   leftover stays in one contiguous test offcut at the far end of each board:
+   - **Board 1 (84"):** two ~29-3/4" stile blanks + one ~19-1/2" two-horizontal
+     blank (~4–5" spare at the far end).
+   - **Board 2 (84"):** one ~28-5/8" divider blank + one ~19-1/2" two-horizontal
+     blank + one ~29" three-horizontal blank (~6–7" spare at the far end).
+   *(If Board 1 has heavy end checks, swap one stile with the divider for balanced
+   ~7-1/2" margins on both boards.)*
+2. **Match your rail supports to the walnut.** Caliper your pine 4/4 support
+   offcuts against the walnut. Even a `0.02"`–`0.03"` height difference either
+   lifts the splinter strip off the walnut (tearout and a slight bevel) or lets
+   the rail rock. Shim the thinner piece with tape/paper or hit the pine with a
+   couple passes of your No. 4 smoothing plane so they sit dead flush over your
+   flat sacrificial backer.
+3. **Straight-line one edge of each blank** with the track saw, taking the
+   smallest clean skim. Put the **good face UP** (the splinter strip protects
+   the top face) and use the SP6000's **2 mm scoring pass** first before
+   plunging full depth.
+4. **Rip every blank to 9" off that straightened edge.** With no table saw
+   fence, cut **two identical spacer sticks to `(9" − rail width)`** and butt
+   them between the straightened reference edge and the back edge of the track
+   at both ends of every blank. Same two sticks on every blank — never a tape
+   measure.
+5. **Save the long edge rip offcuts.** They have the exact same milled thickness
+   as your boards and let you dial in the dado jig without burning your short
+   end offcuts.
+6. Check the finished blanks against each other with calipers. They must match.
+   If one blank comes out 1/64" narrow, that shelf sits proud or shy at the
+   front of the case permanently.
 
 ---
 
 ## Step 2 — Cut the parts to length
 
-Use the mitre saw with a **stop block**, or a table saw crosscut sled. Never
-measure each piece individually — set a stop and cut them all.
+Crosscut on the **track saw** over a flat sacrificial cutting station with a
+fixed perpendicular fence and a **clamped stop block** (or a tuned sliding mitre
+saw with a stop block). Never measure the seven horizontals individually.
+
+- **Support the 55" rail level** with caliper-matched pine 4/4 offcuts on both
+  sides of the 9"-wide walnut board so the rail cannot tip or lift.
+- **Check 90° on pine first.** Crosscut a 9"-wide pine scrap, flip one half over,
+  and butt the cut edges together — any error doubles. Half a degree off across
+  9" puts the end `0.08"` out of square and makes the case lean.
+- **Relieve the stop block's bottom inside corner** with a small chamfer so
+  sawdust cannot pack in and make later cuts creep longer.
+- **Good face up, 2 mm scoring pass first**, then full depth.
 
 | Part | Qty | Length |
 |---|---|---|
 | A — stiles | 2 | 29-1/4" |
-| B — horizontals | 7 | 9-1/4" |
+| B — horizontals (2 end rails + 5 shelves) | 7 | 9-1/4" |
 | C — divider | 1 | 28-1/8" |
 
-The seven B parts set the case width. If they differ from each other, the case
-racks and no amount of clamping fixes it. One stop setting, seven cuts.
+The seven B parts set the case width. One stop setting, seven cuts.
+
+### 2 × 7 ft (84") cutting layouts
+
+- **Layout A (matched stiles — preferred if Board 1 ends are clean):**
+  - Board 1: 2 stiles (`58-1/2"`) + 2 horizontals (`18-1/2"`) = `77"` net (~`6-1/2"` left for kerfs + end trims + ~`5-1/2"` test offcut).
+  - Board 2: 1 divider (`28-1/8"`) + 5 horizontals (`46-1/4"`) = `74-3/8"` net (~`8-3/4"` left for kerfs + end trims + ~`7-7/8"` test offcut).
+- **Layout B (balanced ends — use if Board 1 has deeper end checks):**
+  - Board 1: 1 stile + 1 divider + 2 horizontals = `75-7/8"` net (~`7-1/2"` left).
+  - Board 2: 1 stile + 5 horizontals = `75-1/2"` net (~`7-3/4"` left).
 
 Label every part in pencil on a face that will be inside the case. Mark which
-edge is the **front** on each one — it matters for the lap slots later.
-
-Cut two extra 12" offcuts for test joints. Don't skip this.
+edge is the **FRONT** on each one — it matters for the lap slots in Step 8.
 
 ---
 
 ## Step 3 — Measure your actual stock thickness
 
-Put calipers on your "3/4 inch" boards. It will read something like 0.72" or
-0.74". **Write that number down.** Every dado you cut has to match it, not the
-nominal 3/4".
-
-This is the number one reason first projects have sloppy joints.
+Put calipers on your "3/4 inch" walnut boards. They will read something like
+`0.72"` or `0.74"`. **Write that number down.** Every housing and lap slot has
+to match your actual thickness, not the nominal `3/4"`.
 
 ---
 
-## Step 4 — Build two jigs
+## Step 4 — Set up the adjustable bushing dado jig
 
-**The T-square dado jig.** A strip of 1/2" plywood about 30" long with a
-shorter piece screwed across one end at exactly 90°. Clamp it across a board
-and run the router base against the long edge. On its first use the router
-trims the crossbar, and from then on that trimmed edge sits exactly where the
-bit cuts — so you align the jig directly to your layout line. No offset maths.
+All 26 router cuts — 14 stile housings, 2 end-rail divider housings, and 10
+through lap slots — use one bit (**1/2" straight, 1/2" shank**) and one
+two-fence jig.
 
-Use a **1/2" straight bit**, not a 3/4" one, and cut each housing in two passes.
-There are two ways to control the width. Both work; the first is better for
-fourteen housings.
+### Option A — adjustable guide-bushing jig (recommended)
 
-### Option A — the exact-width jig (recommended)
-
-Capture the router between **two** fences. Rout up one side, back down the
-other, and the width is set by the gap — nothing to clamp or unclamp, and both
-walls are referenced by the jig.
+Fit the **3/4" OD bronze guide bushing** to the plunge base and ride it between
+two 3/4" MDF rails fixed to a square crossbar. Unlike a top-bearing pattern bit
+(which cannot step depth across 3/4" through-cuts), the bushing rides the rails
+independently of plunge depth.
 
 ```
-gap between fences = housing width + router base diameter − bit diameter
-router's free travel = housing width − bit diameter
+gap between rails = stock thickness + bushing OD − bit diameter
+with 3/4" bushing & 1/2" bit:  gap = stock thickness + 1/4"
 ```
 
-With a 6" base and a 1/2" bit on 3/4" stock, that's a 6-1/4" gap and 1/4" of
-travel. Add a crossbar at 90° so it registers square to the edge, exactly like
-the T-square.
+**Setting the gap:** sandwich one of your **walnut edge rip offcuts** (exact
+board thickness) plus your calibrated `1/4"` aluminium flat-bar shim between the
+two MDF rails, tighten the star knobs over fender washers, and pull the stack
+out. Note that 6 mm bar stock runs `~0.014"` under `1/4"` (cuts tight) —
+laminate paper or masking tape (`~0.004"`/layer) onto the bar until a test cut
+fits, then leave the tape stack on the bar permanently.
 
-**Setting the gap:** make one fence adjustable — slotted holes and two knobs.
-Set it roughly, cut a test housing in scrap, try a shelf, nudge the fence, repeat.
-Two or three tries. Then lock it and cut all fourteen with no further setup.
+### Option B — base-riding two-fence U-jig
 
-**The one gotcha:** you reference *opposite* sides of the router base, so if the
-base isn't perfectly concentric with the bit, that error goes straight into the
-width. **Mark the base and keep the mark facing the same way for every pass.**
-Do that and the eccentricity stays constant, and your test-fit calibration
-absorbs it.
+If using the base-riding U-jig instead, `gap = width + base Ø − bit Ø` (`~6-1/4"`
+with a 6" base and 1/2" bit). **Mark the router base and keep the mark facing
+the same direction on every pass** so any base-to-collet eccentricity stays
+constant and gets absorbed by your test cut.
 
-### Option B — one fence and a spacer strip
+**You are not trying to hit `0.750"`.** You are matching your own stock. The
+target is a feel — slides in with firm hand pressure, no mallet.
 
-Simpler to build, and immune to the concentricity problem because both passes
-reference the *same* side of the base.
-
-1. **Pass 1** — base riding the fence. This cuts the reference wall; it's final.
-2. **Clamp a thin spacer strip to the face of the fence.**
-3. **Pass 2** — base rides the spacer, widening the housing by exactly the
-   spacer's thickness.
-
-Final width = **bit diameter + spacer thickness**. You need about
-`stock thickness − 1/2"`, but converge on it rather than measuring: cut a scrap
-strip near 3/16", test, and add masking tape (~0.005") or a playing card
-(~0.010") until a shelf slides in. Then tape the stack, label it, and use that
-one object for all fourteen.
-
-The spacer must be **thinner than the bit** or the passes won't overlap and
-you'll leave a ridge. Do both passes at each jig position before moving the jig.
-
-**You are not trying to hit 0.750".** You are matching your own stock. The target
-is a feel — slides in with firm hand pressure, no mallet.
-
-**The slot jig.** For the lap notches. Two parallel straightedges clamped
-`(bit diameter)` apart won't be needed — just one straightedge plus a stop
-block that halts the router at 4-1/2" of travel. Add a sacrificial backer board
-underneath, because these cuts go all the way through the thickness.
+**For the lap slots (Step 8):** clamp a stop block across the jig rails to halt
+the bushing at exact depth, over a flat sacrificial backer.
 
 ---
 
-## Step 5 — Test joints, in the real wood
+## Step 5 — Dial the jig on scrap, then test in walnut
 
-Half an hour here saves the project. On your offcuts:
+With 2 × 7 ft boards you do not have two feet of spare walnut, so split the
+tests into two stages:
 
-1. **A dado plus a shelf end.** Rout a dado at your intended depth (1/4"), then
-   creep the second pass until an offcut slides in with hand pressure and no
-   mallet. Too tight splits the stile during glue-up; too loose shows a gap.
-2. **A rabbet at a board end.** Same setup, run off the end.
-3. **One lap crossing** — two short pieces, one slot each. It's the only joint
-   here you haven't done before.
+1. **Pine / MDF scrap first:** check that the jig crossbar cuts dead square and
+   dial in the shim thickness until one of your **walnut edge rip offcuts**
+   slides smoothly into the routed dado.
+2. **Walnut end offcuts last:** pine crushes and lies about fit, whereas walnut
+   will split a stile if a housing is too tight. Using your walnut end offcuts,
+   cut:
+   - **One `1/4"`-deep dado** — confirm a walnut piece slides in with firm hand
+     pressure and no mallet.
+   - **One lap crossing** — two short pieces, each stopped at **`4-3/4"`**
+     (`DEPTH / 2 + 1/4"` bit radius). Confirm they slide together by hand and
+     sit dead flush front and back with no chiseling.
 
-Do not proceed until the first one fits properly. Write the final jig offset on
-the jig in pencil.
+Once the walnut tests fit cleanly, lock the jig knobs and do not touch the width
+setting for the rest of the build.
 
 ---
 
-## Step 6 — The seven dadoes in each stile
+## Step 6 — The seven housings in each stile
 
 Positions, measured from the **bottom end** of the stile to the **lower edge**
-of each dado:
+of each housing:
 
 ```
 0        <- runs off the end: this is a rabbet
@@ -201,115 +215,130 @@ of each dado:
 28-1/2   <- runs off the end: this is a rabbet
 ```
 
-Each is 3/4" wide (your real thickness) × **1/4" deep**, running all the way
-through front to back.
+Each is `3/4"` wide (your actual thickness) × **1/4" deep**, running all the way
+through front to back. Take the `1/4"` depth in two light passes.
 
-**Rout both stiles at the same time.** Lay them side by side on the bench,
-inner faces up, bottom ends flush against a common stop, and clamp them
-together. Run each pass across both boards. Now the dadoes are at identical
-heights by construction rather than by measurement, which is exactly the error
-that makes shelves look crooked.
+**Rout both stiles at the same time.** Lay them side by side on the bench, inner
+faces up, bottom ends flush against a common stop, and clamp them together. Run
+each pass across both boards so the dadoes sit at identical heights by
+construction rather than by measurement.
 
-The two at the ends run off the board, so they're rabbets. You can rout them
-like the others, or cut them on the table saw.
+**Support the two end rabbets (`0` and `28-1/2"`).** Clamp a same-thickness
+scrap flush against the end of the ganged stiles so the jig and router base
+cannot tip and the exit edge cannot tear out.
 
 ---
 
 ## Step 7 — Divider housings in the two end rails
 
-Only the top and bottom rails get these — the five shelves do not, because the
-lap does that job there.
+Do these right after the stiles while the jig width is unchanged — only change
+the plunge depth stop from `1/4"` to **`3/16"`**.
 
-3/4" wide × **3/16" deep**, through, centred **4-1/4" to 5"** from either end of
-the 9-1/4" piece. Bottom rail on its top face only; top rail on its bottom face
-only.
+Only the **top and bottom rails** get this cut; the five shelves do not.
 
-Shallower than the shelf dadoes on purpose. Set your router depth stop, cut
-both, then put it back to 1/4" — or better, do all the 3/16" cuts in one
-session so you only change the setting once.
+- `3/4"` wide (your actual thickness) × **3/16" deep**, through front to back,
+  centred **`4-1/4"` to `5"`** from either end of the `9-1/4"` piece.
+- Bottom rail on its **top** face only; top rail on its **bottom** face only.
+- **Leave the ends of the end rails plain and square.** Only the stiles carry
+  end rabbets (`stiles_through`); do not rabbet the end rails.
 
 ---
 
-## Step 8 — The lap slots
+## Step 8 — The ten lap slots
 
-Ten cuts: one in each of the five shelves, five in the divider. All 3/4" wide ×
-**4-1/2" deep**, cut in from an edge, all the way through the thickness.
+Ten through-cuts: one in each of the five shelves, five in the divider. All
+`3/4"` wide (same jig setting), cut in from an edge all the way through the
+thickness in **3 or 4 stepped depth passes** (`~3/16"` per pass) over a flat
+sacrificial backer.
 
 This is where the front/back marking from Step 2 matters:
 
 | Part | Slot cut in from | Position |
 |---|---|---|
-| The 5 shelves | the **back** edge | centred, 4-1/4" to 5" from either end |
-| The divider | the **front** edge | 4-3/16, 8-15/16, 13-11/16, 18-7/16, 23-3/16 from the bottom end |
+| The 5 shelves | the **BACK** edge | centred, `4-1/4"` to `5"` from either end (identical — use one fixed stop on the jig) |
+| The divider | the **FRONT** edge | nominal `4-3/16, 8-15/16, 13-11/16, 18-7/16, 23-3/16` from bottom end — **transfer directly from a routed stile** (see below) |
 
-Get this backwards and the grid won't assemble.
+Get front/back backwards and the grid will not assemble.
 
-**Technique.** Clamp the board flat over a sacrificial backer, clamp your
-straightedge, and rout in from the edge in **three or four depth passes** —
-don't try to hog 3/4" of walnut in one go. Stop at 4-1/2". Cut the slot a hair
-fat (a few thousandths) so the parts go together without forcing; the joint is
-located by the housings anyway.
+**Stop at `4-3/4"` on BOTH shelves and divider (no chiseling).** A `1/2"` round
+router bit leaves `1/4"`-radius corners at the end of a stopped slot. Setting
+the stop block to **`DEPTH / 2 + 1/4"` (`4-3/4"` on `9"` stock)** on **both**
+the shelves and the divider pushes the straight slot walls cleanly to the
+`4-1/2"` midpoint so the parts close flush without chiseling 20 inside corners.
+The extra `1/4"` pocket is completely sealed inside the `3/4" × 3/4"` crossing
+core and invisible from every cell.
 
-You can't gang these — each slot sits at a different place on its own board — but
-once the jig is set, each takes about three minutes.
+**Transfer the divider marks directly from a routed stile.** If your walnut
+measures under `0.750"`, laying out the divider from the nominal table shifts
+every slot by `0.750" − T_actual`. Instead, dry-fit the bottom rail into one
+routed stile, seat the divider into the bottom rail's `3/16"` housing, and
+knife-mark the five shelf lower edges directly off the stile dadoes.
 
-*(A table saw can't do these: a 4-1/2" deep notch is beyond a 10" blade's reach,
-and stopping a crosscut mid-board leaves the blade's arc cutting far past your
-line on the underside.)*
+*(A track saw or mitre saw cannot finish these stopped slots: a round blade
+enters over an inch further on the top face than on the bottom, over-cutting far
+past the midpoint.)*
 
 ---
 
-## Step 9 — Dry fit, twice
+## Step 9 — Dry fit twice, then pre-sand the interior
 
 **First, just the egg crate.** Stand the five shelves up in order, line the
 divider up behind them with its notches on the shelves, and **push it forward
-4-1/2" until everything is flush.** It goes together by hand and stands square
+`4-1/2"` until everything is flush.** It goes together by hand and stands square
 on its own.
 
 The slide is the only motion that works. The two sets of slots open on opposite
 edges — shelves from the back, divider from the front — so they can only engage
-by travelling along the depth axis. The divider **cannot** drop in from above:
-it is full depth everywhere except at its five notches, and a full-depth section
-can't pass a shelf, because the shelf's slot only removes the back half.
+by travelling along the depth axis. The divider **cannot** drop in from above.
 
-Check the openings while it's dry. They should all be 4".
+Check the openings while dry. They should all be `4" × 4"`.
 
 **Then the whole carcass.** Egg crate plus both end rails into one stile, then
-the second stile on top. Everything dry, no glue.
+the second stile on top. Measure both front diagonals; they must match. Fix any
+tight spots now — once glue is on 14 housings you have minutes, not hours.
 
-Measure the diagonals of the front face. They must match. Fix problems now —
-once glue is on 14 housings you have minutes, not hours.
+**Pre-sand the interior faces before glue-up.** Sanding inside twelve narrow
+`4" × 4" × 9"` tunnels after assembly is miserable. Disassemble after the dry
+fit, sand every **inside** cell face `120 → 180 → 220`, and lightly ease the
+inside front edges (No. 4 smoothing plane, `45°` chamfer bit, or 220 grit). Keep
+all dado, rabbet, and lap gluing faces crisp and bare.
 
 ---
 
-## Step 10 — Glue up
+## Step 10 — Glue up, in two stages
 
-Have everything within reach before you open the bottle: glue, brush, all
-clamps pre-set to roughly the right opening, cauls, damp rag, square.
+Have everything within reach before you open the bottle: long-open-time glue,
+brush, clamps pre-set to opening, cauls, painter's tape/wax paper, damp rag,
+tape measure for diagonals.
 
-Do it in **two stages**. Trying to land fourteen housings and ten lap joints in
-one go is the most stressful glue-up in the project, and it's avoidable.
+**Stage one — the egg crate, registered with the dry stiles.**
 
-**Stage one — the egg crate, on its own.**
-
-1. Glue the ten lap faces lightly and slide the divider forward into the five
-   shelves as you did dry.
-2. Square it up, clamp lightly, and leave it to cure.
-
-You now have one rigid grid instead of six loose parts, which makes stage two
-enormously easier.
+1. Glue the ten lap cheek walls lightly and slide the divider forward into the
+   five shelves.
+2. **Lay the front edges face-down on a flat bench (or against a flat caul).**
+   Because the `4-3/4"` over-cut slots meet tangentially at the corners rather
+   than on a flat bottom butt stop, clamping hard without a flat reference can
+   push the divider slightly past flush.
+3. **Slip the unglued stiles onto the shelf ends** (line the dadoes with
+   painter's tape or wax paper against squeeze-out) while the egg crate cures.
+   That guarantees the cured grid stays twist-free and matches the exact stile
+   dado pitch.
 
 **Stage two — the carcass.**
 
-3. Lay one stile on the bench, inner face up.
-4. Glue and seat the two end rails and the cured egg crate into their housings.
-   Thin glue in the housing, not on the shelf end — less squeeze-out to clean.
-5. Glue the second stile and lower it onto all seven shelf ends at once.
-6. Clamp across the width, one clamp per pair of shelves, with cauls to spread
-   the pressure. Snug, not crushing.
-7. Check the diagonals and rack it square before the glue grabs.
-8. Wipe squeeze-out inside the cells with a damp rag now. Dried glue blocks
-   finish and shows as pale patches.
+4. Lay one stile on the bench, inner face up.
+5. Apply thin glue inside every stile housing **and both `3/16"` end-rail
+   divider housings** (thin glue in housings rather than on shelf ends means
+   less squeeze-out inside the cells). Seat the two end rails and cured egg
+   crate.
+6. Glue the second stile's seven housings and lower it onto all seven horizontal
+   ends at once.
+7. Clamp across the width with cauls down both stiles (your 2 × 24" F-clamps,
+   2 × 12" F-clamps, and 4 × 24" quick-release clamps easily cover every
+   housing). Snug, not crushing.
+8. Check both diagonals and rack it square before the glue grabs.
+9. Wipe squeeze-out inside the cells with a damp rag right away. Dried glue
+   blocks finish and shows as pale patches.
 
 Leave it overnight.
 
@@ -317,51 +346,54 @@ Leave it overnight.
 
 ## Step 11 — The base
 
-1. Glue a **3/4 × 1-1/2 cleat** along the front and back edges of the bottom
-   cell floor, on the inside. The bottom rail is only 3/4" thick and 5/8"
-   screws don't leave much thread; this doubles the purchase. It's invisible
-   from outside and a bottle still clears it.
-2. Screw the four plates to the underside, set in 3/8" from the edges, each
-   rotated **45° in plan** so its angle leans out toward the nearest corner.
-3. Screw in the legs.
-4. Stand it on a flat floor. If it rocks, trim or sand the long foot **flat and
-   parallel to the floor** — not square to the leg. A splayed leg with a
-   square-cut foot stands on an edge.
+No interior cleats or sub-base are needed in solid walnut — cleats shrink the
+bottom `4"` cells (blocking Burgundy/Champagne bottles) and are unnecessary in
+hardwood.
+
+1. Position the four 8° angled steel plates on the underside of the bottom rail,
+   inset **`1/2"` from the left/right side edges** (and `3/8"`–`1/2"` from front
+   and back) so each plate sits entirely on the bottom rail's face grain, clear
+   of the `1/2"` stile end-grain strip and rabbet seam.
+2. Orient each plate so its leg leans out toward the nearest corner (check your
+   specific plate hardware — some mount square with a corner-angled boss, others
+   rotate 45° in plan).
+3. Verify screw protrusion through your actual plate thickness and screw head
+   profile so every tip stops ~`1/8"` shy of the bottom cell floor. Drill proper
+   pilot holes and fasten with **`#8 × 3/4"` wood screws** without
+   over-torquing.
+4. Screw in the legs and stand the rack on a flat floor. If it rocks, trim or
+   sand the long foot **flat and parallel to the floor** — not square to the
+   leg.
 
 ---
 
 ## Step 12 — Finish
 
-1. Sand 120 → 180 → 220. Break every sharp edge with 220 or a couple of block
-   plane strokes — especially the front edges of the openings, which get
-   touched constantly.
-2. Vacuum, then wipe with a barely damp cloth and let it dry.
-3. Hardwax oil (Osmo, Rubio) or a wiping varnish. Walnut and cherry both
-   deepen dramatically with the first coat.
-4. Two or three thin coats, scuffing lightly between. Thin coats, always.
+1. Flush any slightly proud stile ends on the top/bottom with your No. 4
+   smoothing plane.
+2. Sand exterior faces `120 → 180 → 220` (wearing a respirator). Break every
+   remaining sharp outer edge lightly with 220 grit, the smoothing plane, or a
+   light `45°` chamfer pass.
+3. Vacuum, wipe dust-free, and let dry.
+4. Apply two or three thin coats of hardwax oil (Osmo, Rubio) or wiping varnish,
+   scuffing lightly between coats. Thin coats, always.
 
-Cherry will keep darkening for a year. That's normal and it's the good part.
+Cherry keeps darkening for a year. That's normal and it's the good part.
 
 ---
 
-## The five things most likely to go wrong
+## The six things most likely to go wrong
 
 1. **Boards not all the same width.** Shelves sit proud or shy at the front.
-   Fix in Step 1, not later.
-2. **Dado width set to nominal 3/4" instead of your actual thickness.** Sloppy
-   joints throughout. Step 3.
+   Fix in Step 1 with the same two spacer sticks on every blank.
+2. **Dado width set to nominal `3/4"` instead of your actual thickness.** Sloppy
+   joints throughout. Step 3 and Step 4.
 3. **Stiles routed separately.** Shelves end up at slightly different heights
    left to right and the whole grid looks off. Step 6 — clamp them together.
-4. **Lap slots cut from the wrong edge.** The grid won't assemble. Step 8.
-5. **Rushing the glue-up.** Use long-open-time glue and dry fit twice.
-
-None of these are skill problems. They're all preventable with setup.
-
-## Roughly how long
-
-Not a weekend, realistically. Milling and cutting to size is an evening. Jigs
-and test joints another. The joinery is the bulk — call it two solid sessions.
-Glue-up is an hour plus overnight. Finishing is three short sessions spread
-over several days.
-
-Take the joinery slowly. Everything else is forgiving; that part isn't.
+4. **Rabbetting the end rails by mistake.** Only the stiles get end rabbets; the
+   end rails keep plain square ends. Step 7.
+5. **Lap slots cut from the wrong edge or stopped short of `4-3/4"`.** Shelves
+   from the back, divider from the front, both stopped at `4-3/4"` (`DEPTH / 2 +
+   1/4"`) so the `1/2"` bit radius clears the midpoint. Step 8.
+6. **Rushing the glue-up or skipping interior pre-sanding.** Pre-sand inside
+   faces first, dry fit twice, and use long-open-time glue. Steps 9 and 10.
