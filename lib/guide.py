@@ -593,6 +593,71 @@ def svg_rip():
     return "\n".join(o)
 
 
+def svg_roughcut():
+    """First-cut rough breakdown map for 2 x 7 ft (84 in) boards before ripping.
+    Shows the exact cumulative tape marks from the clean left end so every blank
+    stays under ~30 in for the 55 in track saw rail while leaving all spare
+    contiguous at the far end."""
+    S = 9.2
+    pad_l, pad_t, row_h, gap = 78, 44, 46, 50
+    rough_boards = [
+        [
+            ("stile 1", 29.75, "→ 29-1/4\""),
+            ("stile 2", 29.75, "→ 29-1/4\""),
+            ("2 horiz.", 19.50, "→ 2×9-1/4\""),
+        ],
+        [
+            ("divider", 28.625, "→ 28-1/8\""),
+            ("2 horiz.", 19.50, "→ 2×9-1/4\""),
+            ("3 horiz.", 29.00, "→ 3×9-1/4\""),
+        ],
+    ]
+    ww = pad_l + BOARD_LEN * S + 70
+    hh = pad_t + len(rough_boards) * (row_h + gap) + 26
+    o = [f'<svg viewBox="0 0 {ww:.0f} {hh:.0f}" class="dwg" role="img" '
+         f'aria-label="Rough crosscut breakdown for two 7-foot boards before ripping">']
+    o.append(f'<text class="note" x="{pad_l}" y="16">Hook tape at clean left end (0&Prime;) '
+             f'&mdash; dashed lines mark the 3 rough crosscuts per board (~1/8&Prime; kerf)</text>')
+    for i, parts in enumerate(rough_boards):
+        y = pad_t + i * (row_h + gap)
+        o.append(f'<rect class="wp" x="{pad_l}" y="{y}" '
+                 f'width="{BOARD_LEN*S:.1f}" height="{row_h}"/>')
+        o.append(f'<text class="lbl" x="{pad_l-10}" y="{y+row_h/2+4}" '
+                 f'text-anchor="end">BOARD {i+1}</text>')
+        pos = 0.0
+        for name, ln, sub in parts:
+            x = pad_l + pos * S
+            o.append(f'<rect class="cut" x="{x:.1f}" y="{y}" '
+                     f'width="{ln*S:.1f}" height="{row_h}"/>')
+            cx = x + ln * S / 2
+            o.append(f'<text class="num" x="{cx:.1f}" y="{y+row_h/2-4}" '
+                     f'text-anchor="middle">{frac(ln)}" {name}</text>')
+            o.append(f'<text class="note" x="{cx:.1f}" y="{y+row_h/2+11}" '
+                     f'text-anchor="middle">{sub}</text>')
+            cut_pos = pos + ln
+            cx_cut = pad_l + cut_pos * S
+            # dashed rough cut line + cumulative tape mark above
+            o.append(f'<line x1="{cx_cut:.1f}" y1="{y-8}" x2="{cx_cut:.1f}" y2="{y+row_h+6}" '
+                     f'style="stroke:var(--warning);stroke-width:2;stroke-dasharray:5 3"/>')
+            o.append(f'<text class="warn" x="{cx_cut:.1f}" y="{y-12}" '
+                     f'text-anchor="middle">{frac(cut_pos)}"</text>')
+            pos = cut_pos + KERF
+        spare = BOARD_LEN - pos + KERF
+        if spare > 2.0:
+            sx = pad_l + (pos - KERF) * S
+            sw = spare * S
+            o.append(f'<text class="note" x="{sx + sw/2:.1f}" y="{y+row_h/2-2}" '
+                     f'text-anchor="middle">~{frac(spare,8)}"</text>')
+            o.append(f'<text class="note" x="{sx + sw/2:.1f}" y="{y+row_h/2+11}" '
+                     f'text-anchor="middle">spare</text>')
+    o.append(f'<text class="note" x="{pad_l}" y="{hh-10}">'
+             f'Each blank stays under 30&Prime; for easy ripping on a 55&Prime; rail and keeps '
+             f'+1/2&Prime;&ndash;1&Prime; oversize for squaring ends in Step 2.'
+             f'</text>')
+    o.append("</svg>")
+    return "\n".join(o)
+
+
 def svg_cutlayout():
     """Where every part comes from.  Cutting to a plan rather than to the next
     free bit of board is most of the difference between three boards and four."""
@@ -1202,18 +1267,15 @@ orange and blotches it.</li>
 
     else:
         # ------------------------------------------------ wine rack (8 lean steps)
-        steps.append(step(1, "Rip rough blanks to 9&Prime; width", f"""
+        steps.append(step(1, "Rough-crosscut, then rip to 9&Prime; width", f"""
 <p>Check usable defect-free length inside any end checks on both 7-foot boards first
 (151-3/8&Prime; net parts out of 168&Prime; &mdash; zero spare for a miscut shelf).
-Rough-crosscut into sections under ~36&Prime; so every rip fits cleanly under the
-55&Prime; rail, trimming the minimum off one end so all spare stays contiguous at the
-far end:</p>
-<ul class="tight">
-<li><b>Board 1 (84&Prime;):</b> two ~29-3/4&Prime; stile blanks + one ~19-1/2&Prime;
-two-horizontal blank (~4&ndash;5&Prime; spare).</li>
-<li><b>Board 2 (84&Prime;):</b> one ~28-5/8&Prime; divider blank + one ~19-1/2&Prime;
-two-horizontal blank + one ~29&Prime; three-horizontal blank (~6&ndash;7&Prime; spare).</li>
-</ul>
+<b>Rough-crosscut into ~20&ndash;30&Prime; blanks first</b> so every rip sits comfortably
+under the 55&Prime; rail with full lead-in/out &mdash; and keep the horizontals grouped
+in 2- and 3-shelf blanks so you aren't trying to rip tiny 9-1/4&Prime; squares. Each
+blank includes +1/2&Prime;&ndash;1&Prime; oversize for squaring both ends in Step 2,
+leaving all leftover contiguous at the far end:</p>
+{figure(svg_roughcut(), "First 6 rough crosscuts (3 per board). Hook the tape on the clean left end, mark the dashed positions, rough-cut, then rip all six blanks to 9 in.", raster=False)}
 <p><b>Track-saw rules for every cut in this build:</b> good face <b>UP</b>, 2 mm scoring
 pass before full depth, over a flat sacrificial backer, with <b>caliper-matched 4/4 pine
 supports</b> beside the walnut (shim or plane flush so the rail cannot lift or rock).</p>

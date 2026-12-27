@@ -8,13 +8,15 @@ See [guide.html](guide.html) for inline diagrams and [CUTLIST.md](CUTLIST.md) fo
 
 ---
 
-## 1. Rip rough blanks to 9" width
+## 1. Rough-crosscut, then rip to 9" width
 
-Check usable defect-free length inside any end checks on both 7 ft boards first. Break them into rough sections under ~36" (so every rip fits comfortably under the 55" rail), trimming the minimum off one end so all spare stays contiguous at the far end:
+Check usable defect-free length inside any end checks on both 7 ft boards first. **Rough-crosscut into ~20–30" blanks first** so every rip fits comfortably under the 55" rail with full lead-in/out, and keep horizontals grouped in 2- and 3-shelf blanks so you aren't ripping tiny 9-1/4" squares. Each blank carries +1/2"–1" oversize for squaring ends in Step 2, leaving all leftover contiguous at the far end.
 
-- **Board 1 (84"):** two ~29-3/4" stile blanks + one ~19-1/2" two-horizontal blank (~4–5" spare).
-- **Board 2 (84"):** one ~28-5/8" divider blank + one ~19-1/2" two-horizontal blank + one ~29" three-horizontal blank (~6–7" spare).
-*(If Board 1 has deeper end checks, swap one stile with the divider for ~7-1/2" spare on both boards.)*
+Hook your tape at the clean left end (`0"`) and make 3 rough crosscuts per board (~1/8" kerf):
+
+- **Board 1 (84"):** cut at **`29-3/4"`** (Stile 1 → 29-1/4"), **`59-5/8"`** (Stile 2 → 29-1/4"), **`79-1/4"`** (2 horizontals → 2 × 9-1/4"); leaves **`~4-3/4"`** spare.
+- **Board 2 (84"):** cut at **`28-5/8"`** (Divider → 28-1/8"), **`48-1/4"`** (2 horizontals → 2 × 9-1/4"), **`77-3/8"`** (3 horizontals → 3 × 9-1/4"); leaves **`~6-5/8"`** spare.
+*(If Board 1 has deeper end checks, swap one stile with the divider for balanced ~7-1/2" margins.)*
 
 **Track-saw rules for every cut:** good face **UP**, 2 mm scoring pass before full depth, flat sacrificial backer underneath, and **caliper-matched 4/4 pine supports** beside the walnut (shim with tape/paper or plane flush so the rail cannot lift or rock).
 
