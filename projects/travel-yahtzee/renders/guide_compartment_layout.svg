@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" role="img" aria-label="Divider positions — inches"><rect width="1000" height="720" fill="#faf8f3"/><style>text{font-family:Arial,sans-serif;font-size:19px;fill:#263a3b}.title{font-size:27px;font-weight:bold}.small{font-size:16px}.wood{fill:#dfc7a1;stroke:#69543c;stroke-width:2}.metal{fill:#bfd7dc;stroke:#315d6a;stroke-width:2}.line{fill:none;stroke:#476368;stroke-width:1.6}.dim{fill:none;stroke:#476368;stroke-width:1.6;marker-start:url(#tick);marker-end:url(#tick)}</style><defs><marker id="tick" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M5 0V10" stroke="#476368" stroke-width="1.5"/></marker></defs><text x="36" y="46" class="title">Divider positions — inches</text>
+<rect class="wood" x="100" y="110" width="697.0" height="379.25"/>
+<rect x="120.5" y="130.5" width="656.0" height="338.25" fill="#faf8f3" stroke="#476368"/>
+<rect x="643.25" y="130.5" width="41.0" height="338.25" fill="#bfd7dc"/>
+<rect class="wood" x="622.75" y="130.5" width="20.5" height="338.25"/>
+<rect class="wood" x="684.25" y="130.5" width="20.5" height="338.25"/>
+<text x="300.5" y="250">4 × 6-in scorepad</text>
+<text x="265.5" y="288" class="small">Paper bay: 6 1/8 in clear</text>
+<text x="728.75" y="185" transform="rotate(90 728.75 185)" class="small">Dice bay: 7/8 in clear</text>
+<path class="line" d="M653.25 155V80H597.75"/>
+<text x="597.75" y="73" text-anchor="end" class="small">Pencil bay: 1/2 in clear</text>
+<path class="dim" d="M120.5 534.25H622.75"/>
+<path class="line" d="M120.5 110V589.25M622.75 489.25V539.25M684.25 489.25V594.25"/>
+<text x="290.5" y="562.25" class="small">Paper-side divider: 6 1/8 in</text>
+<path class="dim" d="M120.5 589.25H684.25"/>
+<text x="290.5" y="616.25" class="small">Dice-side divider: 6 7/8 in</text>
+<text x="40" y="335" transform="rotate(-90 40 335)" class="small">Front / lid entry</text>
+<text x="95" y="652.25" class="small">Positions are from the FRONT INSIDE FACE to each divider’s near face.</text>
+<text x="95" y="679.25" class="small">Top view; lid, contents and scoop omitted. Layout dimensions use 1/16-in steps.</text>
+</svg>

@@ -17,6 +17,9 @@ def render_markdown(source, *, base_dir, page_links=None):
     while i<len(lines):
         line=lines[i].strip()
         if not line:i+=1;continue
+        if line.startswith('<!--'):
+            while i<len(lines) and '-->' not in lines[i]:i+=1
+            i+=1;continue
         if line=='---':out.append('<hr>');i+=1;continue
         if line.startswith('```'):
             code=[];i+=1
@@ -49,7 +52,7 @@ def render_markdown(source, *, base_dir, page_links=None):
                 out.append('<li>'+inline(' '.join(item))+'</li>')
             out.append('</'+tag+'>');continue
         paragraph=[line];i+=1
-        while i<len(lines) and lines[i].strip() and not re.match(r'^(#|!\[|\||```|\d+\. |[-] )',lines[i].strip()):paragraph.append(lines[i].strip());i+=1
+        while i<len(lines) and lines[i].strip() and not re.match(r'^(#|!\[|\||```|\d+\. |[-] |<!--)',lines[i].strip()):paragraph.append(lines[i].strip());i+=1
         out.append('<p>'+inline(' '.join(paragraph))+'</p>')
     return '\n'.join(out)
 

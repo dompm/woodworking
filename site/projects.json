@@ -4,6 +4,61 @@
   "repository": "https://github.com/dompm/woodworking",
   "projects": [
     {
+      "slug": "travel-yahtzee",
+      "title": "Travel Yahtzee box",
+      "status": "Built",
+      "description": "A sliding-lid box for five dice, a mini mechanical pencil and a 4 \u00d7 6-inch scorepad.",
+      "material": "Baltic birch plywood",
+      "dimensions": "4\u215d \u00d7 8\u00bd \u00d7 1 7/16 in",
+      "hero": "renders/butt_open.png",
+      "guides": [
+        {
+          "file": "guide.html",
+          "title": "Box build guide"
+        },
+        {
+          "file": "router-table-guide.html",
+          "title": "Optional router table and finger joints"
+        }
+      ],
+      "notes": [
+        "Built in December 2026 with butt-jointed corners, grooves in the quarter-inch plywood walls and a sliding plywood lid. The fitted lid stays in place by friction, without a separate catch.",
+        "Separate compartments hold five dice, a mini mechanical pencil and personalized 4 \u00d7 6-inch score sheets. The pencil compartment has a raised floor for easier access. Finger joints are an unbuilt alternative."
+      ],
+      "views": [
+        {
+          "file": "photos/built_open.jpg",
+          "caption": "Finished box with the lid removed",
+          "kind": "Photo"
+        },
+        {
+          "file": "photos/built_detail.jpg",
+          "caption": "Dice, pencil and personalized score sheets",
+          "kind": "Photo"
+        },
+        {
+          "file": "renders/butt_closed.png",
+          "caption": "Closed box"
+        },
+        {
+          "file": "renders/butt_detail.png",
+          "caption": "Butt-joint corner"
+        },
+        {
+          "file": "renders/finger_open.png",
+          "caption": "Finger-joint alternative"
+        },
+        {
+          "file": "renders/guide_groove_section.svg",
+          "caption": "Lid groove section"
+        },
+        {
+          "file": "renders/butt_stage04.png",
+          "caption": "Dividers and pencil compartment"
+        }
+      ]
+    },
+    {
       "slug": "document-unit",
       "title": "Document unit",
       "status": "Built",
