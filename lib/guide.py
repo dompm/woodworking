@@ -955,14 +955,9 @@ def build():
 
     steps = []
 
-    steps.append(step(1, "Lock the thing you don't control", f"""
-<p>{"Two things drive every other dimension and both are outside your control, so settle them first." if P["legs"] else "One thing drives every other dimension, so settle it first."}</p>
-""" + ("""
-<p><b>Buy the legs first.</b> You want 10&Prime; tapered legs with brass ferrules and
-<b>8&deg; angled mounting plates</b>. Check the plates are angled &mdash; plenty of
-sellers ship flat 0&deg; ones by default.</p>
-<p><b>Ask what board width your yard actually stocks, surfaced.</b> Whatever you get
-becomes the case depth.</p>""" if P["legs"] else f"""
+    if DOCS:
+        steps.append(step(1, "Lock the thing you don't control", f"""
+<p>One thing drives every other dimension, so settle it first.</p>
 <p><b>The board width becomes the case depth.</b> A nominal 1&times;12 is actually
 11-1/4&Prime; &mdash; softwood is sold nominal &mdash; and you rip both edges square,
 landing at <b>{frac(DEPTH)}&Prime;</b>. Everything below assumes that number.
@@ -980,13 +975,12 @@ negotiate. Measure the closet before you buy wood.</p>
 <p>Cells are {frac(OPENING_W)}&Prime; wide, which takes letter (11&Prime;) and A4
 (11.69&Prime;) laid flat with room to spare. Legal is 14&Prime; long and will never
 go in. If you need legal, the cell width has to change and so does everything else.</p>
-</div>""") + """
+</div>
 <div class="callout"><span class="k">The one thing to get right</span>
 <p>Every part uses the <b>full width of the board</b>, and those edges become the
 visible front and back edges of the case. So all your stock has to finish at exactly
 the same width.</p></div>"""))
 
-    if DOCS:
         steps.append(step(2, "Bring every board to one width", f"""
 <p>A 1&times;12 is 11-1/4&Prime; nominal-actual with slightly rounded edges from the
 moulder. Both of those have to go: the edges become the visible front and back of
@@ -1038,53 +1032,7 @@ the side facing up at you. Cut with the better face down.</p></div>
 <p><b>Whatever width you actually land on, that is the number the rest of this guide
 depends on.</b> Measure it and set <span class="mono">DEPTH</span> in the model to
 match. The lap slots are exactly half of it and there is no tolerance in that.</p>"""))
-    else:
-        steps.append(step(2, "Bring every board to one width", f"""
-<p>With surfaced ~9-1/2&Prime; walnut boards, taking a clean skim off both edges with
-the <b>Makita SP6000 track saw (55&Prime; rail)</b> lands right on the model's
-<b>{frac(DEPTH)}&Prime;</b> depth. Those two ripped edges become the exposed front and
-back of every part, and they are the datum the lap slots measure from.</p>
 
-<p><b>Break the 7-foot boards into rough blanks under ~36&Prime; first.</b> That keeps
-every rip well inside the 55&Prime; rail with full lead-in and lead-out. Because two
-7-foot boards leave almost no extra length, trim only the minimum off one end first and
-keep the rough allowance tight (+1/4&Prime; to +1/2&Prime;) so all leftover stays in one
-contiguous offcut at the far end of each board:</p>
-<ul class="tight">
-<li><b>Board 1 (84&Prime;):</b> two ~29-3/4&Prime; stile blanks + one ~19-1/2&Prime;
-two-horizontal blank (~4&ndash;5&Prime; spare at the far end).</li>
-<li><b>Board 2 (84&Prime;):</b> one ~28-5/8&Prime; divider blank + one ~19-1/2&Prime;
-two-horizontal blank + one ~29&Prime; three-horizontal blank (~6&ndash;7&Prime; spare).</li>
-</ul>
-
-<p><b>Straight-line one edge of each blank.</b> Take the smallest skim that leaves a
-dead-straight edge. Support the rail past both ends of the blank on <b>caliper-matched
-pine 4/4 scraps</b> over a flat sacrificial backer &mdash; even 0.02&Prime; of height
-mismatch will lift the splinter strip off the walnut or let the rail rock. Shim the
-thinner piece with tape/paper or take a couple smoothing-plane passes off the pine.</p>
-
-<p><b>Then rip every blank to {frac(DEPTH)}&Prime; off that straight edge.</b> With no
-table saw fence, cut <b>two identical spacer sticks to ({frac(DEPTH)}&Prime; &minus; rail
-width)</b> and butt them between the straightened reference edge and the back of the
-track at both ends of the blank. Same two sticks on every blank &mdash; never a tape
-measure.</p>
-
-{figure(svg_rip_tracksaw(), "Ripping to one width with the track saw. The rail sits on the keeper side with its splinter strip directly on the cut line; two identical spacer sticks gauge every blank off its straightened reference edge.", raster=False)}
-
-<div class="callout"><span class="k">Good face up, 2 mm scoring pass first</span>
-<p>Unlike a freehand circular saw, the track saw's splinter strip protects the <em>top</em>
-face. Put the better face up, engage the SP6000's 2 mm scoring stop for a light first
-pass, then plunge full depth into the sacrificial backer.</p></div>
-
-<p><b>Save the long edge rip offcuts.</b> They have the exact same milled thickness as
-your boards and let you check dado width on scrap without burning your short end
-offcuts.</p>
-
-<p>Check the blanks against each other with calipers when you are done. If your boards
-finish slightly under {frac(DEPTH)}&Prime;, update <span class="mono">DEPTH</span> in
-the model &mdash; the lap midpoint is always <span class="mono">DEPTH / 2</span>.</p>"""))
-
-    if DOCS:
         steps.append(step(3, "Cut the parts to length", f"""
 <p>Mitre saw with a <b>stop block</b>, or a crosscut sled. Never measure each piece
 individually.</p>
@@ -1117,38 +1065,8 @@ on the boards before the saw runs, and put the knots where they will be cut away
 <p><b>Label every part in pencil, and mark which edge is the FRONT.</b> That matters in
 step 9 and it is not recoverable later.</p>
 <p>Cut two extra offcuts for test joints. Don't skip them.</p>"""))
-    else:
-        steps.append(step(3, "Cut the parts to length", f"""
-<p>Crosscut on the <b>track saw</b> over a flat sacrificial station with a fixed
-perpendicular fence and a <b>clamped stop block</b> (or a tuned sliding mitre saw with
-a stop block). Never measure the seven shelves individually.</p>
-{figure(stopb, "The stop block is what makes identical parts. Slide the squared end against the stop, cut, repeat &mdash; the length is set by the setup, not by a pencil line.")}
-<ul class="tight">
-<li><b>Support the rail level.</b> Place caliper-matched pine 4/4 offcuts on both sides
-of the {frac(DEPTH)}&Prime; walnut board so the 55&Prime; rail cannot tip or lift.</li>
-<li><b>Verify 90&deg; on pine first.</b> Crosscut a {frac(DEPTH)}&Prime;-wide scrap, flip
-one half over, and butt the cut edges together &mdash; any error doubles. Half a degree
-off across {frac(DEPTH)}&Prime; puts the end 0.08&Prime; out of square and makes the case
-lean.</li>
-<li><b>Relieve the stop block's bottom inside corner</b> with a small chamfer so sawdust
-cannot pack in and make the later {frac(HORIZ_LEN)}&Prime; pieces creep longer.</li>
-<li><b>Score first.</b> Good face up, 2 mm scoring pass, then full depth.</li>
-</ul>
-<div class="tablewrap"><table>
-<thead><tr><th>Part</th><th>What</th><th>Qty</th><th>Size (in)</th></tr></thead>
-<tbody>{rows}</tbody></table></div>
-<p>The {ROWS+1} B parts set the case width. If they differ from each other the case
-racks and no amount of clamping fixes it. One stop setting, {ROWS+1} cuts.</p>
-{figure(svg_cutlayout(), raster=False, cap="Layout on two 7-foot (84 in) boards: 151-3/8 in net parts out of 168 in total stock. Both stiles come from Board 1 for matched grain, leaving ~5-1/2 in and ~7-7/8 in of contiguous test stock after end trims. If Board 1 has heavy end checks, swap one stile with the divider for ~7-1/2 in spare on both boards.")}
-<div class="callout"><span class="k">Zero margin for a miscut shelf</span>
-<p>On 2 &times; 7 ft boards there is not enough spare to replace a single {frac(HORIZ_LEN)}&Prime;
-horizontal. Check usable defect-free length inside end checks on both boards before
-making the first cut, trim the minimum needed off one end, and cut parts sequentially
-from that end so the leftover stays in one usable piece.</p></div>
-<p><b>Label every part in pencil on an inside face, and mark which edge is the FRONT.</b>
-That matters in step 9 and it is not recoverable later.</p>"""))
 
-    steps.append(step(4, "Measure your actual stock thickness", f"""
+        steps.append(step(4, "Measure your actual stock thickness", f"""
 <p>Put calipers on your &ldquo;3/4 inch&rdquo; boards. They will read something like
 <span class="mono">0.72</span>&Prime; or <span class="mono">0.74</span>&Prime;.
 <b>Write that number on the wall.</b> Every housing you cut has to match it, not the
@@ -1158,7 +1076,6 @@ nominal 3/4&Prime;.</p>
 piece ends up sloppy and there is no fixing it afterwards.</p></div>
 {figure(svg_fit(), raster=False, cap="The same " + frac(DADO) + "&Prime;-deep housing against three shelf thicknesses. You are not aiming at a number, you are aiming at the middle one.")}"""))
 
-    if DOCS:
         steps.append(step(5, "Build the T-square jig", f"""
 <p>A strip of 1/2&Prime; plywood about 30&Prime; long, with a shorter piece fixed across one
 end at 90&deg;. The long arm is the fence the router rides; the short arm hooks over the
@@ -1205,43 +1122,7 @@ concentric by construction.</p></div>
 <p>You are matching your own stock. If your boards measure 0.727&Prime;, a
 &ldquo;perfect&rdquo; 0.750&Prime; housing is a <em>bad</em> housing. The target is a feel:
 slides in with firm hand pressure, no mallet.</p></div>"""))
-    else:
-        steps.append(step(5, "Set up the adjustable bushing dado jig", f"""
-<p>All 26 cuts in this build &mdash; 14 stile housings, 2 end-rail divider housings, and
-10 through lap slots &mdash; use one bit (<b>1/2&Prime; straight, 1/2&Prime; shank</b>)
-and one two-fence jig. Run the plunge router at full RPM (~25,000) with a steady feed.</p>
 
-<h3>Option A &mdash; adjustable guide-bushing jig (recommended)</h3>
-<p>Fit the <b>3/4&Prime; OD bronze guide bushing</b> to the plunge base and ride it
-between two 3/4&Prime; MDF rails fixed to a square crossbar. Unlike a top-bearing
-pattern bit (which cannot step depth cleanly on 3/4&Prime; through-cuts), the guide
-bushing rides the rails at the top regardless of plunge depth.</p>
-<p class="mono" style="background:var(--surface);border:1px solid var(--rule);padding:.7rem .9rem;border-radius:2px">
-gap between rails&nbsp;= stock thickness + bushing OD &minus; bit &Oslash;<br>
-with 3/4&Prime; bushing &amp; 1/2&Prime; bit:&nbsp; gap = stock thickness + 1/4&Prime;</p>
-<div class="callout" style="border-left-color:var(--accent)">
-<span class="k" style="color:var(--accent)">Self-calibrating setup</span>
-<p>Sandwich one of your walnut edge rip offcuts (exact board thickness) plus your
-calibrated 1/4&Prime; aluminium flat-bar shim between the two MDF rails, tighten the
-knobs over fender washers, and pull the stack out. Remember that 6 mm bar stock measures
-~0.014&Prime; under 1/4&Prime; (cuts tight) &mdash; laminate paper/tape (~0.004&Prime;
-per layer) onto the bar until a test cut fits, then leave it taped.</p></div>
-{figure(svg_bushing_jig(), "Cross-section of the bushing jig. The 3/4 in bushing rides the MDF rails while the 1/2 in straight bit steps down to any depth, from 3/16 in housings to full 3/4 in through lap slots.", raster=False)}
-{figure(ujb, "Plan view of the two-rail jig. The router base rides on top of the rails; run down one rail and back along the other to cut the exact housing width.")}
-
-<h3>Option B &mdash; base-riding two-fence U-jig</h3>
-<p>If you use the base-riding U-jig instead, the router's base diameter replaces the
-bushing OD (<span class="mono">gap = width + base&Oslash; &minus; bit&Oslash;</span>,
-about 6-1/4&Prime; with a 6&Prime; base). <b>Mark the router base and keep the mark
-facing the same direction on every pass</b> so any base-to-collet eccentricity stays
-constant and gets absorbed by your test cut.</p>
-{figure(uj, "The base-riding U-jig. Same two-pass motion, calibrated by trial cuts in scrap.")}
-<div class="callout"><span class="k">You are not trying to hit 0.750 inches</span>
-<p>You are matching your own stock. If your walnut measures 0.73&Prime;, a
-&ldquo;perfect&rdquo; 0.750&Prime; housing is a <em>bad</em> housing. The target is a feel:
-slides in with firm hand pressure, no mallet.</p></div>"""))
-
-    if DOCS:
         steps.append(step(6, "Cut test joints in real offcuts", f"""
 <p>Half an hour here saves the project. Pine will lie to you about fit &mdash; it crushes.
 Use walnut or cherry offcuts.</p>
@@ -1253,36 +1134,19 @@ with hand pressure and no mallet.</li>
 </ul>
 {figure(lap, "The half lap that makes the interior grid. Each part gives up half its 9&Prime; width where they cross &mdash; the shelf keeps the front half, the divider the back half.")}
 <p>Write the final jig offset on the jig in pencil, then stop.</p>"""))
-    else:
-        steps.append(step(6, "Dial the jig on scrap, then test in walnut", f"""
-<p>With 2 &times; 7 ft boards you do not have two feet of spare walnut, so split the
-tests in two:</p>
-<ol class="tight">
-<li><b>Pine / MDF scrap first:</b> verify the jig crossbar cuts dead square and dial in
-the shim thickness until one of your <b>walnut edge rip offcuts</b> slides cleanly into
-the routed dado.</li>
-<li><b>Walnut end offcuts last:</b> pine crushes and lies about fit, whereas walnut will
-split a stile if a joint is too tight. Cut one 1/4&Prime;-deep dado and one test lap
-crossing (stopped at <b>{frac(LAP_STOP)}&Prime;</b> on both halves) in your walnut end
-offcuts. Confirm every joint goes together by firm hand pressure with no mallet and sits
-dead flush front and back.</li>
-</ol>
-{figure(lap, "The half lap that makes the interior grid. Each part gives up half its 9&Prime; width where they cross &mdash; the shelf keeps the front half, the divider the back half.")}
-<p>Once the walnut test fits cleanly, lock the jig knobs and leave the width alone for
-the rest of the build.</p>"""))
 
-    steps.append(step(7, "Rout the seven housings in each stile", f"""
+        steps.append(step(7, "Rout the seven housings in each stile", f"""
 <p>Each is {frac(T)}&Prime; wide (your real thickness) &times; <b>1/4&Prime; deep</b>,
 straight through front to back. Measured from the <b>bottom end</b> to the <b>lower
 edge</b> of each:</p>
 {figure(svg_stile(), "The stile lying flat, as you actually rout it. The two brass housings at the ends run off the board, so they are rabbets rather than trenches.", raster=False)}
-{figure(jp, "Rout both stiles at once: side by side, inner faces up, bottom ends against a common stop. Now the housings are at identical heights by construction rather than by measurement &mdash; which is exactly the error that makes a twelve-cell grid read as crooked.")}
+{figure(jp, "Rout both stiles at once: side by side, inner faces up, bottom ends against a common stop. Now the housings are at identical heights by construction rather than by measurement.")}
 <div class="callout"><span class="k">Support both ends on the rabbets</span>
 <p>For the 0 and {frac(STILE_DADO[-1])}&Prime; end rabbets, clamp a same-thickness scrap
 flush against the end of the ganged stiles so the jig and router base stay flat and the
-exit edge cannot tear out. Take the 1/4&Prime; depth in two light passes.</p></div>"""))
+exit edge cannot tear out.</p></div>"""))
 
-    steps.append(step(8, "Housings for the divider ends", f"""
+        steps.append(step(8, "Housings for the divider ends", f"""
 <p>Do these right after the stiles while the jig width is unchanged &mdash; only drop the
 plunge depth stop from 1/4&Prime; to <b>3/16&Prime;</b>. Only the top and bottom rails
 get this cut; the {ROWS-1} shelves do not.</p>
@@ -1293,178 +1157,212 @@ on its <b>top</b> face only; top rail on its <b>bottom</b> face only.</p>
 {figure(svg_rail(), raster=False, cap="The end rail takes only one cut: a shallow 3/16 in divider housing on its inner face. Its ends remain plain and square &mdash; they land inside the stile rabbets.")}
 {figure(joint, "The corner: the stiles run full height with 1/4 in end rabbets, and the plain square end rails drop straight onto those ledges.")}"""))
 
-    steps.append(step(9, "Cut the ten lap slots", f"""
+        steps.append(step(9, "Cut the ten lap slots", f"""
 <p>All {frac(T)}&Prime; wide (same jig setting), cut in from an edge, all the way through
-the thickness in <b>3 or 4 stepped depth passes</b> (~3/16&Prime; per pass) over a flat
-sacrificial backer. {ROWS-1} in the shelves, {ROWS-1} in the divider.</p>
+the thickness in <b>3 or 4 stepped depth passes</b> over a flat sacrificial backer.
+{ROWS-1} in the shelves, {ROWS-1} in the divider.</p>
 {figure(svg_slots(), "The shelves are slotted from the BACK edge, the divider from the FRONT. Get this backwards and the grid will not assemble.", raster=False)}
 <div class="tablewrap"><table>
 <thead><tr><th>Cut in</th><th>From which edge</th><th>Position</th></tr></thead>
 <tbody>
 <tr><td>The {ROWS-1} shelves</td><td class="n">BACK</td>
-<td class="n">{frac(SLOT_FROM_END)} to {frac(SLOT_FROM_END + T)} from either end (identical &mdash; use one stop)</td></tr>
+<td class="n">{frac(SLOT_FROM_END)} to {frac(SLOT_FROM_END + T)} from either end</td></tr>
 <tr><td>The divider</td><td class="n">FRONT</td>
-<td class="n">{", ".join(frac(v) for v in DIV_SLOTS)} from the bottom end (or transfer directly from stiles)</td></tr>
+<td class="n">{", ".join(frac(v) for v in DIV_SLOTS)} from the bottom end</td></tr>
 </tbody></table></div>
-<p class="mono" style="color:var(--muted);font-size:.85rem">Positions are to the lower /
-nearer edge of each slot. Nominal overlap is {frac(LAP_DEPTH)}&Prime;; router stop depth
-is <b>{frac(LAP_STOP)}&Prime;</b> with a 1/2&Prime; bit.</p>
-{figure(js_, "The slot setup: clamp a stop block across the jig rails to halt the bushing at the exact depth, with a flat sacrificial board underneath because these cuts go all the way through.")}
-<div class="callout" style="border-left-color:var(--accent)">
-<span class="k" style="color:var(--accent)">Stop at {frac(LAP_STOP)}&Prime; on both pieces (no chiseling)</span>
-<p>A 1/2&Prime; round bit leaves 1/4&Prime;-radius corners at the end of a stopped cut.
-Stopping <b>both</b> the shelf slots and the divider slots at <b>{frac(LAP_STOP)}&Prime;</b>
-(<span class="mono">DEPTH / 2 + bit radius</span>) pushes the straight slot walls cleanly
-to the {frac(LAP_DEPTH)}&Prime; midpoint so the parts close flush without chiseling 20
-inside corners. The extra 1/4&Prime; pocket stays completely sealed inside the
-3/4&Prime; &times; 3/4&Prime; crossing core and is invisible from every cell.</p></div>
-<div class="callout"><span class="k">Transfer divider marks directly from a routed stile</span>
-<p>If your stock is under 0.750&Prime;, laying out the divider from the nominal table
-shifts every slot by <span class="mono">0.750&Prime; &minus; T<sub>actual</sub></span>.
-Instead, dry-fit the bottom rail into one stile, seat the divider into the bottom rail's
-3/16&Prime; housing, and knife-mark the {ROWS-1} shelf lower edges directly off the stile
-dadoes.</p></div>
-<div class="callout"><span class="k">Why not the track saw or mitre saw</span>
-<p>A round saw blade enters over an inch further on the top face than on the bottom, so
-a stopped cut leaves an arc far past {frac(LAP_DEPTH)}&Prime;. Keep these on the plunge
-router with the bushing jig.</p></div>"""))
+{figure(js_, "The slot setup: clamp a stop block across the jig rails to halt the cut at depth, with a sacrificial board underneath.")}
+<p>Stop both shelf and divider slots at <b>{frac(LAP_STOP)}&Prime;</b>
+(<span class="mono">DEPTH / 2 + 1/4&Prime;</span> bit radius) so the straight slot walls
+reach the {frac(LAP_DEPTH)}&Prime; midpoint without chiseling the rounded bit corners.</p>"""))
 
-    steps.append(step(10, "Dry fit twice, then pre-sand the interior", f"""
-<p><b>First just the egg crate.</b> Stand the {ROWS-1} shelves up in order, line the
-divider up behind them with its notches on the shelves, and <b>push it forward
-{frac(LAP_DEPTH)}&Prime; until everything is flush.</b> It goes together by hand and
-stands square on its own.</p>
-{figure(egg, "The only motion that works. The shelf slots open toward the back and the divider's notches open toward the front, so the two engage by sliding along the depth axis &mdash; divider in from the back, travelling forward.")}
-<div class="callout"><span class="k">The divider cannot drop in from above</span>
-<p>It is full depth everywhere except at its {ROWS-1} notches, and a full-depth section
-can't pass a shelf &mdash; the shelf's slot only removes the back half. Assemble the grid
-with a horizontal slide, never a vertical drop.</p></div>
-<p>Measure the openings while it's dry; they should all be {frac(OPENING_W)} &times; {frac(OPENING_H)}&Prime;.</p>
-<p><b>Then the whole carcass</b>, dry, no glue.</p>
-{figure(svg_square(), raster=False, cap="The only check that catches a racked case. Measure corner to corner both ways; if the numbers differ, push on the long diagonal until they agree.")}
-<p>Fix problems now. Once glue is on {2*(ROWS+1)} housings you have minutes, not hours.</p>
-<div class="callout" style="border-left-color:var(--accent)">
-<span class="k" style="color:var(--accent)">Pre-sand interior faces before glue-up</span>
-<p>Sanding inside {COLS*ROWS} narrow {frac(OPENING_W)} &times; {frac(OPENING_H)} &times;
-{frac(DEPTH)}&Prime; tunnels after assembly is miserable. Disassemble after the dry fit,
-sand every <b>inside</b> cell face 120 &rarr; 180 &rarr; 220, and ease the inside front
-edges lightly (a pass of the smoothing plane, 45&deg; chamfer bit, or 220 grit). Keep all
-dado, rabbet, and lap gluing faces crisp and bare.</p></div>"""))
+        steps.append(step(10, "Dry fit twice, then pre-sand the interior", f"""
+<p>Slide the divider horizontally forward into the {ROWS-1} shelves, check the
+{frac(OPENING_W)} &times; {frac(OPENING_H)}&Prime; openings, then dry-fit the full
+carcass and check diagonals. Disassemble and sand interior faces 120 &rarr; 220 before
+gluing.</p>
+{figure(egg, "Horizontal slide: divider enters from the back and travels forward.")}
+{figure(svg_square(), raster=False, cap="Compare both diagonals before gluing.")}"""))
 
-    steps.append(step(11, "Glue up, in two stages", f"""
-<p>Do it in two stages. Landing {2*(ROWS+1)} housings and {2*(ROWS-1)} lap joints in one
-go is the most stressful glue-up in the project, and it is avoidable. Use <b>Titebond
-Extend or liquid hide glue</b> &mdash; you want the open time.</p>
-<p><b>Stage one &mdash; the egg crate, registered with the dry stiles.</b></p>
-<ul class="tight">
-<li>Glue the {2*(ROWS-1)} lap cheek walls lightly and slide the divider forward into the
-shelves.</li>
-<li><b>Register the front edges face-down on a flat bench (or against a flat caul).</b>
-Because the {frac(LAP_STOP)}&Prime; over-cut slots meet tangentially at the corners
-rather than on a flat bottom stop, clamping hard without a flat reference can push the
-divider slightly past flush.</li>
-<li><b>Slip the unglued stiles onto the shelf ends</b> (line the dadoes with painter's
-tape or wax paper against squeeze-out) while the egg crate cures. That locks the cured
-grid twist-free and at the exact stile dado pitch.</li>
-</ul>
-<p><b>Stage two &mdash; the carcass.</b></p>
-{figure(expl, "One stile flat on the bench; the two end rails and the cured egg crate into their housings; the second stile lowered onto all seven shelf ends at once.")}
-<ul class="tight">
-<li>Apply thin glue inside every stile housing <b>and both 3/16&Prime; end-rail divider
-housings</b> &mdash; less squeeze-out to clean than coating the shelf ends.</li>
-<li>Lower the second stile onto all {ROWS+1} horizontal ends at once.</li>
-</ul>
-{figure(svg_clamping(), raster=False, cap="Clamp at every housing, with a caul down each stile. Four F-clamps (24 in and 12 in) plus 24 in quick-release clamps easily span the width with cauls.")}
-<ul class="tight">
-<li>Check the diagonals and rack it square before the glue grabs.</li>
-<li>Wipe squeeze-out inside the cells now with a damp rag. Dried glue blocks finish and
-shows as pale patches.</li>
-</ul>
-<p>Leave it overnight.</p>"""))
+        steps.append(step(11, "Glue up, in two stages", f"""
+<p>Use <b>Titebond Extend or liquid hide glue</b>. Stage 1: glue the egg crate front-down
+on a flat bench with the dry taped stiles slipped on while it cures. Stage 2: glue all
+{2*(ROWS+1)} stile housings and both 3/16&Prime; end-rail divider housings, clamp with
+cauls, check diagonals, and wipe squeeze-out.</p>
+{figure(expl, "Stage 2 carcass assembly.")}
+{figure(svg_clamping(), raster=False, cap="Clamp at every housing with cauls down both stiles.")}"""))
 
-    if DOCS:
         steps.append(step(12, "Finish", f"""
-<p>No base and no legs &mdash; it sits flat. That is one whole operation you do not have
-to do on your first piece.</p>
+<p>No base and no legs &mdash; it sits flat.</p>
 <ul class="tight">
 <li>Flush any proud joint edges, sand exterior faces 120 &rarr; 180 &rarr; 220, and break
 every remaining sharp edge.</li>
-<li>Vacuum, then wipe with a barely damp cloth and let it dry.</li>
-</ul>
-<div class="callout"><span class="k">Oil will turn pine orange</span>
-<p>This single choice decides whether it reads as considered or as a hardware-store
-shelf. Oil and oil-based varnish amber pine badly and blotch it. Use a <b>water-based
-clear</b>, a white or liming wax, or the traditional soap or lye finish that keeps
-nordic pine pale.</p></div>
-<p>If it sits on a closet floor, put a couple of thin strips underneath to keep it off
-the deck &mdash; dust and damp both find end grain first.</p>"""))
+<li>Use a <b>water-based clear</b>, white wax, or soap finish &mdash; oil turns pine
+orange and blotches it.</li>
+</ul>"""))
+
     else:
-        steps.append(step(12, "Base, then finish", f"""
-{figure(base, "The legs spring straight off the underside on angled steel plates. No blocks and no interior cleats &mdash; solid walnut holds #8 &times; 3/4 in screws cleanly without sacrificing bottom-cell bottle clearance.")}
+        # ------------------------------------------------ wine rack (8 lean steps)
+        steps.append(step(1, "Rip rough blanks to 9&Prime; width", f"""
+<p>Check usable defect-free length inside any end checks on both 7-foot boards first
+(151-3/8&Prime; net parts out of 168&Prime; &mdash; zero spare for a miscut shelf).
+Rough-crosscut into sections under ~36&Prime; so every rip fits cleanly under the
+55&Prime; rail, trimming the minimum off one end so all spare stays contiguous at the
+far end:</p>
 <ul class="tight">
-<li><b>Mount the plates straight to the 3/4&Prime; bottom rail (no cleats).</b> Inset
-each plate <b>1/2&Prime; from the left/right side edges</b> (and 3/8&Prime;&ndash;1/2&Prime;
-from front/back) so the entire plate sits on the bottom rail's face grain, clear of the
-1/2&Prime; stile end-grain strip and rabbet seam. Orient each plate so its leg leans out
-toward the nearest corner (check your specific plate hardware &mdash; some mount square
-with a corner-tilted boss, others rotate 45&deg;).</li>
-<li><b>Pre-drill and fasten with #8 &times; 3/4&Prime; wood screws.</b> Verify screw
-protrusion through your actual plate thickness and head style first so every tip stops
-~1/8&Prime; shy of the bottom cell floor. Do not over-torque.</li>
-<li>Screw in the legs. Stand it on a flat floor; if it rocks, trim or sand the long foot
-<b>flat and parallel to the floor</b> &mdash; not square to the leg.</li>
-<li>Flush any slightly proud stile ends on the top/bottom with your No. 4 smoothing
-plane, sand exterior faces 120 &rarr; 180 &rarr; 220, and ease the remaining outer
-edges.</li>
-<li>Vacuum, wipe dust-free, and apply two or three thin coats of hardwax oil or wiping
-varnish, scuffing lightly between coats. (Wear a respirator while sanding walnut.)</li>
+<li><b>Board 1 (84&Prime;):</b> two ~29-3/4&Prime; stile blanks + one ~19-1/2&Prime;
+two-horizontal blank (~4&ndash;5&Prime; spare).</li>
+<li><b>Board 2 (84&Prime;):</b> one ~28-5/8&Prime; divider blank + one ~19-1/2&Prime;
+two-horizontal blank + one ~29&Prime; three-horizontal blank (~6&ndash;7&Prime; spare).</li>
 </ul>
-<p>Cherry keeps darkening for about a year. That's normal, and it's the good part.</p>"""))
+<p><b>Track-saw rules for every cut in this build:</b> good face <b>UP</b>, 2 mm scoring
+pass before full depth, over a flat sacrificial backer, with <b>caliper-matched 4/4 pine
+supports</b> beside the walnut (shim or plane flush so the rail cannot lift or rock).</p>
+<p>Straight-line one edge of each blank, then rip every blank to <b>{frac(DEPTH)}&Prime;</b>
+using <b>two identical spacer sticks</b> cut to <span class="mono">({frac(DEPTH)}&Prime;
+&minus; rail width)</span> between the reference edge and the back of the rail. Verify
+blanks match with calipers, and <b>save the long edge rip offcuts</b> for dado test-fits.</p>
+{figure(svg_rip_tracksaw(), "Rip to one uniform width with the rail on the keeper side and the same two spacer sticks on every blank.", raster=False)}"""))
+
+        steps.append(step(2, "Crosscut to length", f"""
+<p>Crosscut on the track saw against a fixed perpendicular fence and clamped stop block
+(or a tuned sliding mitre saw). Before touching walnut: run a <b>flip-and-butt 90&deg;
+test</b> on a {frac(DEPTH)}&Prime;-wide pine scrap, and <b>chamfer the stop block's
+bottom inside corner</b> so sawdust cannot pack in and lengthen later cuts.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Part</th><th>What</th><th>Qty</th><th>Size (in)</th></tr></thead>
+<tbody>{rows}</tbody></table></div>
+{figure(svg_cutlayout(), raster=False, cap="2 &times; 7 ft (84 in) layout: both stiles on Board 1 for matched grain. If Board 1 has deeper end checks, swap one stile with the divider for ~7-1/2 in spare on both boards.")}
+<p>Cut all {ROWS+1} B horizontals at one stop setting. Label each part on an inside face
+and mark its <b>FRONT</b> edge.</p>"""))
+
+        steps.append(step(3, "Dial in the bushing jig &amp; test cuts", f"""
+<p>Caliper your walnut's actual thickness (often 0.72&ndash;0.74&Prime;) and fit the
+<b>1/2&Prime; straight bit (1/2&Prime; shank)</b> with the <b>3/4&Prime; OD bronze guide
+bushing</b> at full RPM (~25,000). Sandwich a walnut edge rip offcut + calibrated
+1/4&Prime; aluminium bar shim between the jig rails (tape layers onto 6 mm bar stock as
+needed) and lock the knobs over fender washers.</p>
+{figure(svg_bushing_jig(), "3/4 in guide bushing + 1/2 in straight bit: rail gap = actual stock + 1/4 in, and plunge depth steps freely for both housings and through-slots.", raster=False)}
+<ul class="tight">
+<li><b>Scrap check first:</b> rout a test dado in pine/MDF and check squareness and fit
+with a walnut edge rip offcut.</li>
+<li><b>Walnut end-offcut check last:</b> cut one 1/4&Prime; dado and one lap crossing
+stopped at <b>{frac(LAP_STOP)}&Prime;</b> on both halves. Confirm firm hand-pressure fit
+(no mallet &mdash; walnut splits where pine crushes) and flush front/back edges, then
+leave the jig width locked for the rest of the build.</li>
+</ul>"""))
+
+        steps.append(step(4, "Rout the stiles &amp; end rails", f"""
+<p><b>Stiles (A &times;2) &mdash; 1/4&Prime; deep in two light passes.</b> Gang both
+stiles side by side, inner faces up, bottom ends flush against a common stop. Clamp a
+same-thickness scrap flush against each end when routing the 0 and
+{frac(STILE_DADO[-1])}&Prime; rabbets so the router cannot tip or blow out the edge.</p>
+{figure(svg_stile(), "Housing lower edges measured from the bottom end; 0 and 28-1/2 in run off the ends as rabbets.", raster=False)}
+{figure(jp, "Gang-routing both stiles keeps every shelf level left to right.")}
+<p><b>End rails (2 of the B blanks) &mdash; drop depth to 3/16&Prime;.</b> Rout one
+centred through-housing (<span class="mono">{frac(SLOT_FROM_END)}&Prime;</span> to
+<span class="mono">{frac(SLOT_FROM_END + T)}&Prime;</span>) on the <b>top</b> face of
+the bottom rail and the <b>bottom</b> face of the top rail. <b>Leave the rail ends plain
+and square</b> &mdash; only the stiles are rabbeted.</p>
+{figure(svg_rail(), raster=False, cap="One cut per end rail (3/16 in divider housing on the inner face); plain square ends seat into the stile rabbets.")}
+{figure(joint, "Corner assembly: plain square end rail dropping onto the 1/4 in stile rabbet.")}"""))
+
+        steps.append(step(5, "Rout the ten lap slots", f"""
+<p>Same jig width, routed all the way through in <b>3&ndash;4 stepped depth passes</b>
+(~3/16&Prime; per pass) over a flat sacrificial backer. Set the rail stop block to
+<b>{frac(LAP_STOP)}&Prime;</b> (<span class="mono">DEPTH / 2 + 1/4&Prime;</span> bit
+radius) on <b>both</b> the shelves and the divider &mdash; the straight slot walls reach
+the {frac(LAP_DEPTH)}&Prime; midpoint cleanly with no chiseling, and the extra 1/4&Prime;
+pocket stays completely hidden inside the crossing core.</p>
+{figure(svg_slots(), "Shelves slotted from the BACK edge; divider slotted from the FRONT.", raster=False)}
+<div class="tablewrap"><table>
+<thead><tr><th>Part</th><th>Enter from</th><th>Position (lower / nearer edge)</th></tr></thead>
+<tbody>
+<tr><td>5 shelves</td><td class="n">BACK</td>
+<td class="n">{frac(SLOT_FROM_END)} to {frac(SLOT_FROM_END + T)} from either end (one fixed stop)</td></tr>
+<tr><td>1 divider</td><td class="n">FRONT</td>
+<td class="n">Transfer directly from a routed stile (nominal: {", ".join(frac(v) for v in DIV_SLOTS)})</td></tr>
+</tbody></table></div>
+<p><b>Transfer divider marks directly:</b> dry-fit the bottom rail into one stile, seat
+the divider in its 3/16&Prime; housing, and knife-mark all five shelf lower edges off the
+stile dadoes. That absorbs any thickness variance under 0.750&Prime;.</p>"""))
+
+        steps.append(step(6, "Dry fit &amp; pre-sand interior", f"""
+<p>Slide the divider horizontally forward from the back into the five shelves (it cannot
+drop in from above), verify the {frac(OPENING_W)}&Prime; square openings, then dry-fit
+the whole carcass and check both front diagonals.</p>
+{figure(egg, "Horizontal engagement along the depth axis.")}
+{figure(svg_square(), raster=False, cap="Compare both diagonals and fix any tight fit before glue.")}
+<p><b>Pre-sand before glue-up:</b> disassemble, sand all <b>inside</b> cell faces
+120 &rarr; 180 &rarr; 220 (wear a respirator for walnut), and lightly ease the inside
+front edges with your No. 4 plane, 45&deg; chamfer bit, or 220 grit. Keep all dado,
+rabbet, and lap glue faces crisp and bare.</p>"""))
+
+        steps.append(step(7, "Glue up in two stages", f"""
+<p>Use <b>Titebond Extend or liquid hide glue</b>.</p>
+<p><b>Stage 1 &mdash; egg crate:</b> lightly glue the 10 lap cheek walls, slide together,
+and register the front edges <b>face-down on a flat bench</b> (the {frac(LAP_STOP)}&Prime;
+over-cut slots have no flat bottom butt stop). Slip the <b>unglued stiles</b> onto the
+shelf ends (tape/wax paper in the dadoes) while it cures so the grid stays twist-free at
+exact stile pitch.</p>
+<p><b>Stage 2 &mdash; carcass:</b> apply thin glue inside all 14 stile housings <b>and
+both 3/16&Prime; end-rail divider housings</b>, seat the end rails and cured egg crate
+into one stile, lower the second stile on top, clamp across all seven housings with cauls,
+check diagonals, wipe squeeze-out immediately, and cure overnight.</p>
+{figure(expl, "Stage 2 assembly order.")}
+{figure(svg_clamping(), raster=False, cap="Cauls down both stiles; your 24 in &amp; 12 in F-clamps plus 24 in quick-release clamps cover every housing.")}"""))
+
+        steps.append(step(8, "Base &amp; finish", f"""
+{figure(base, "Angled steel plates screwed straight into the 3/4 in walnut bottom rail (no interior cleats).")}
+<ul class="tight">
+<li><b>Mount the 8&deg; plates directly to the bottom rail (no cleats):</b> inset
+<b>1/2&Prime; from the left/right side edges</b> (3/8&ndash;1/2&Prime; front/back) to
+stay cleanly on the bottom rail's face grain, clear of the 1/2&Prime; stile end grain.
+Orient so each leg leans toward the nearest corner (check whether your plates mount
+square or rotated 45&deg;).</li>
+<li><b>Fasten with #8 &times; 3/4&Prime; wood screws:</b> check protrusion through your
+actual plate first so tips stop ~1/8&Prime; shy of the cell floor, pre-drill, and drive
+snug without over-torquing.</li>
+<li>Screw in the bought 10&Prime; legs; if the rack rocks on a flat floor, trim or sand
+the long foot <b>flat and parallel to the floor</b>.</li>
+<li>Flush any proud stile ends with your No. 4 smoothing plane, sand exterior faces
+120 &rarr; 180 &rarr; 220, ease remaining outer edges, and apply 2&ndash;3 thin coats of
+hardwax oil or wiping varnish.</li>
+</ul>"""))
 
     BLURB = (f"""<p>Ten cells sized so letter and A4 sit flat with the long edge
 left to right &mdash; which is the trick that lets {frac(DEPTH)}&Prime; boards hold
 11&Prime; paper. The five shelves are housed into the stiles, the interior grid is a
 half-lapped egg crate, and the end rails land in a rabbet.</p>
 <p>It is the same joinery as the walnut wine rack at a different scale, which is exactly
-why it is the right thing to build first.</p>""" if DOCS else """<p>The five shelves are
-housed into the stiles. The interior grid is a half-lapped egg crate &mdash; one
-continuous divider notched into the shelves where they cross. At the top and bottom the
-rails land in a rabbet, so the outside of the case shows nothing but two continuous
-vertical lines.</p>""")
+why it is the right thing to build first.</p>""" if DOCS else """<p>Five shelves housed
+into full-height stiles, a half-lapped egg-crate divider, and plain square end rails
+seated in 1/4&Prime; stile rabbets on bought 10&Prime; splayed legs.</p>""")
 
     LEGS_SECTION = "" if DOCS else f"""<section class="step" style="border-top-width:2px">
 <div class="num-badge" style="color:var(--accent);background:transparent;border:1px solid var(--accent)">ALT</div>
 <div class="step-body">
 <h2>Variant &mdash; shop-made pine square legs</h2>
-<p>Instead of bought turned legs, you can make four slender tapered square pine
-legs ({frac(SQ_TOP)}&Prime; tapering to {frac(SQ_BOT)}&Prime;) and mount them
-with the <b>same 8&deg; angled steel plates and hanger bolts</b> as the walnut
-build. Using the plates keeps the underside completely open &mdash; no apron
-rails, no glue blocks, and no compound-angle top shoulder cuts.</p>
-{figure(spine, "The rack in pine with shop-made splayed tapered square legs on angled steel plates.")}
-
-<h3>Stock</h3>
-<p>Start with clear straight-grained pine milled to {frac(SQ_TOP)}&Prime; square
-(laminate two strips of {frac(T)}&Prime; board and plane to {frac(SQ_TOP)}&Prime;,
-or trim a straight nominal 2&times;2 slightly). Leave the top end cut dead square
-at 90&deg; &mdash; the mounting plate supplies the {SQ_SPLAY:.0f}&deg; splay.</p>
-
-<h3>Taper all four faces equally</h3>
-{figure(svg_scandi_leg(), "Continuous four-face taper from 1-3/8 in at the square top shoulder to 3/4 in at the foot, with a centred 5/16 in hanger bolt.", raster=False)}
-<p>Mark 5/16&Prime; in from each edge at the foot and taper continuously from top
-to bottom on all four faces with a track saw tapering sled or a hand plane.
-Ease every long arris lightly afterwards &mdash; pine dents easily and crisp
-corners chip when the rack is moved.</p>
-
-<h3>Mounting on the angled plates</h3>
-{figure(sbase, "The same 8-degree angled steel mounting plates used on the walnut build, with nothing between the legs.")}
-<p>Bore a centred pilot hole straight into the square top of each leg and drive
-in a 5/16&Prime; hanger bolt. For a pine carcass (softer than walnut), fit flush
-<b>1/2&Prime; knife-thread inserts</b> (#10-24 or M5) into the underside of the
-bottom rail instead of wood screws so the threads hold without adding bulky
-cleats inside the bottom cells. Spin the legs on and trim the feet <b>flat and
-parallel to the floor</b> so all four sit without rocking.</p>
+<p>Tapered four-face square pine legs ({frac(SQ_TOP)}&Prime; to {frac(SQ_BOT)}&Prime;,
+square 90&deg; top with centred 5/16&Prime; hanger bolt) mount on the same 8&deg; angled
+steel plates. In softer pine, fit flush <b>1/2&Prime; knife-thread inserts</b> (#10-24 or
+M5) into the bottom rail instead of wood screws.</p>
+{figure(spine, "Pine variant with shop-made tapered square legs on 8-degree plates.")}
+{figure(svg_scandi_leg(), "5/16 in taper per face from 1-3/8 in top to 3/4 in foot.", raster=False)}
 </div></section>"""
+
+    RISKS_SECTION = f"""<section class="step" style="border-top-width:2px">
+<div class="num-badge" style="color:var(--warning);background:transparent;border:1px solid var(--warning)">!</div>
+<div class="step-body">
+<h2>Common setup problems</h2>
+<p>Check these points during dry assembly.</p>
+<ol class="risks">
+<li><b>Boards not all the same width.</b> Shelves sit proud or shy at the front.</li>
+<li><b>Housings cut to nominal 3/4&Prime; instead of actual thickness.</b> Sloppy joints throughout.</li>
+<li><b>Stiles routed separately.</b> Shelves land at different heights left to right.</li>
+<li><b>Rabbetting the end rails by mistake.</b> Only the stiles carry end rabbets.</li>
+<li><b>Lap slots cut from the wrong edge.</b> Shelves from the back, divider from the front.</li>
+</ol>
+</div></section>""" if DOCS else ""
 
     boards = pack_boards()
     material_chip = (f'{len(boards)} &times; {int(BOARD_LEN//12)} ft boards '
@@ -1492,43 +1390,21 @@ parallel to the floor</b> so all four sit without rocking.</p>
   </ul>
 </header>
 
-{figure(hero, "The piece as designed: stiles running full height, an egg-crate interior, and bought legs on angled plates.")}
+{figure(hero, "Stiles running full height, egg-crate interior, bought 10 in legs on 8-degree plates.")}
 
 <h3>What it is</h3>
 {BLURB}
 
-{figure(svg_elevation(), "Front elevation. The case is 29-1/4&Prime;; the legs set the rest of the height, so buy them first.", raster=False)}
+{figure(svg_elevation(), "Front elevation (29-1/4 in carcass; bought legs set overall height).", raster=False)}
 
 {"".join(steps)}
 
 {LEGS_SECTION}
 
-<section class="step" style="border-top-width:2px">
-<div class="num-badge" style="color:var(--warning);background:transparent;border:1px solid var(--warning)">!</div>
-<div class="step-body">
-<h2>Common setup problems</h2>
-<p>Check these points during dry assembly.</p>
-<ol class="risks">
-<li><b>Boards not all the same width.</b> Shelves sit proud or shy at the front. Fixed in
-step 2, nowhere else.</li>
-<li><b>Housings cut to nominal 3/4&Prime; instead of your real thickness.</b> Sloppy joints
-throughout. Step 4.</li>
-<li><b>Stiles routed separately.</b> Shelves land at slightly different heights left to
-right and the whole grid looks off. Step 7 &mdash; clamp them together.</li>
-<li><b>Rabbetting the end rails by mistake.</b> Only the stiles get end rabbets; the end
-rails have plain square ends. Step 8.</li>
-<li><b>Lap slots cut from the wrong edge or stopped short of {frac(LAP_STOP)}&Prime;.</b>
-Shelves from the back, divider from the front, both stopped at {frac(LAP_STOP)}&Prime;
-to clear the 1/2&Prime; bit radius. Step 9.</li>
-<li><b>Rushing the glue-up.</b> Long-open-time glue, dry fit twice, and pre-sand interior
-faces first.</li>
-</ol>
-</div></section>
+{RISKS_SECTION}
 
 <footer>
-<p>Allow separate sessions for preparing stock, making jigs, cutting joints,
-glue-up and finishing. Follow the glue and finish manufacturers' curing times.</p>
-<p>Check the current model and your material sizes before cutting.</p>
+<p>Check the current model and your actual board dimensions before cutting.</p>
 </footer>
 </div>
 <script>{JS}</script>
