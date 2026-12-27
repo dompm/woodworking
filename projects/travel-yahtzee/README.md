@@ -6,7 +6,7 @@ A Christmas gift: a slim sliding-lid box for a personalized 4 × 6-inch
 scorepad, five 15 mm dice, and a Zebra TS-3-sized mini mechanical pencil.
 The dice and pencil each have their own transverse compartment above the pad.
 
-**Current simple build: butt-jointed corners, grooved ¼-inch walls and a ⅛-inch plywood lid.**
+**Built December 2026: butt-jointed corners, grooved ¼-inch walls and a ⅛-inch plywood lid.**
 The sliding fit retains the lid without a separate catch.
 **Optional: finger joints**, with the same outside dimensions and
 contents but an additional corner-machining setup. Glued-on lid tracks remain a selectable

@@ -6,10 +6,10 @@
     {
       "slug": "travel-yahtzee",
       "title": "Travel Yahtzee box",
-      "status": "Design",
+      "status": "Built",
       "description": "A sliding-lid box for five dice, a mini mechanical pencil and a 4 \u00d7 6-inch scorepad.",
       "material": "Baltic birch plywood",
-      "dimensions": "118 \u00d7 216 \u00d7 35 mm",
+      "dimensions": "4\u215d \u00d7 8\u00bd \u00d7 1 7/16 in",
       "hero": "renders/butt_open.png",
       "guides": [
         {
@@ -22,10 +22,20 @@
         }
       ],
       "notes": [
-        "The lid runs in grooves in the quarter-inch walls. Butt joints are the simple option; finger joints are an alternative.",
-        "The pencil compartment has a raised floor so the pencil is easier to pick up. Final fitting depends on the actual plywood, dice and pencil. A travel catch is still to be chosen."
+        "Built in December 2026 with butt-jointed corners, grooves in the quarter-inch plywood walls and a sliding plywood lid. The fitted lid stays in place by friction, without a separate catch.",
+        "Separate compartments hold five dice, a mini mechanical pencil and personalized 4 \u00d7 6-inch score sheets. The pencil compartment has a raised floor for easier access. Finger joints are an unbuilt alternative."
       ],
       "views": [
+        {
+          "file": "photos/built_open.jpg",
+          "caption": "Finished box with the lid removed",
+          "kind": "Photo"
+        },
+        {
+          "file": "photos/built_detail.jpg",
+          "caption": "Dice, pencil and personalized score sheets",
+          "kind": "Photo"
+        },
         {
           "file": "renders/butt_closed.png",
           "caption": "Closed box"
