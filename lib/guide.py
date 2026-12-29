@@ -596,20 +596,21 @@ def svg_rip():
 def svg_roughcut():
     """First-cut rough breakdown map for 2 x 7 ft (84 in) boards before ripping.
     Shows the exact cumulative tape marks from the clean left end so every blank
-    stays under ~30 in for the 55 in track saw rail while leaving all spare
-    contiguous at the far end."""
+    stays under ~30 in for the 55 in track saw rail. Board 2 keeps ~4 in of
+    spare/defect allowance inside the middle 23-1/2 in blank (9-3/4 + ~4 junk +
+    9-3/4) so the two horizontals straddle a mid-board defect cleanly."""
     S = 9.2
-    pad_l, pad_t, row_h, gap = 78, 44, 46, 50
+    pad_l, pad_t, row_h, gap = 78, 44, 46, 52
     rough_boards = [
         [
-            ("stile 1", 29.75, "→ 29-1/4\""),
-            ("stile 2", 29.75, "→ 29-1/4\""),
-            ("2 horiz.", 19.50, "→ 2×9-1/4\""),
+            ("stile 1", 29.75, "→ 29-1/4\"", None),
+            ("stile 2", 29.75, "→ 29-1/4\"", None),
+            ("2 horiz.", 19.50, "→ 2×9-1/4\"", None),
         ],
         [
-            ("divider", 28.625, "→ 28-1/8\""),
-            ("2 horiz.", 19.50, "→ 2×9-1/4\""),
-            ("3 horiz.", 29.00, "→ 3×9-1/4\""),
+            ("divider", 28.625, "→ 28-1/8\"", None),
+            ("2 horiz. + junk", 23.50, "9-3/4 + ~4 junk + 9-3/4", (9.75, 4.0)),
+            ("3 horiz.", 29.00, "→ 3×9-1/4\"", None),
         ],
     ]
     ww = pad_l + BOARD_LEN * S + 70
@@ -625,10 +626,16 @@ def svg_roughcut():
         o.append(f'<text class="lbl" x="{pad_l-10}" y="{y+row_h/2+4}" '
                  f'text-anchor="end">BOARD {i+1}</text>')
         pos = 0.0
-        for name, ln, sub in parts:
+        for name, ln, sub, defect in parts:
             x = pad_l + pos * S
             o.append(f'<rect class="cut" x="{x:.1f}" y="{y}" '
                      f'width="{ln*S:.1f}" height="{row_h}"/>')
+            if defect is not None:
+                d_off, d_w = defect
+                dx = x + d_off * S
+                o.append(f'<rect x="{dx:.1f}" y="{y}" width="{d_w*S:.1f}" height="{row_h}" '
+                         f'style="fill:var(--warning);fill-opacity:.28;stroke:var(--warning);'
+                         f'stroke-width:1;stroke-dasharray:3 2"/>')
             cx = x + ln * S / 2
             o.append(f'<text class="num" x="{cx:.1f}" y="{y+row_h/2-4}" '
                      f'text-anchor="middle">{frac(ln)}" {name}</text>')
@@ -643,16 +650,23 @@ def svg_roughcut():
                      f'text-anchor="middle">{frac(cut_pos)}"</text>')
             pos = cut_pos + KERF
         spare = BOARD_LEN - pos + KERF
-        if spare > 2.0:
+        if spare > 1.5:
             sx = pad_l + (pos - KERF) * S
             sw = spare * S
-            o.append(f'<text class="note" x="{sx + sw/2:.1f}" y="{y+row_h/2-2}" '
-                     f'text-anchor="middle">~{frac(spare,8)}"</text>')
-            o.append(f'<text class="note" x="{sx + sw/2:.1f}" y="{y+row_h/2+11}" '
-                     f'text-anchor="middle">spare</text>')
+            if sw >= 42:
+                o.append(f'<text class="note" x="{sx + sw/2:.1f}" y="{y+row_h/2-2}" '
+                         f'text-anchor="middle">~{frac(spare,8)}"</text>')
+                o.append(f'<text class="note" x="{sx + sw/2:.1f}" y="{y+row_h/2+11}" '
+                         f'text-anchor="middle">spare</text>')
+            else:
+                rx = pad_l + BOARD_LEN * S + 8
+                o.append(f'<text class="note" x="{rx:.1f}" y="{y+row_h/2-2}" '
+                         f'text-anchor="start">~{frac(spare,8)}"</text>')
+                o.append(f'<text class="note" x="{rx:.1f}" y="{y+row_h/2+11}" '
+                         f'text-anchor="start">spare</text>')
     o.append(f'<text class="note" x="{pad_l}" y="{hh-10}">'
-             f'Each blank stays under 30&Prime; for easy ripping on a 55&Prime; rail and keeps '
-             f'+1/2&Prime;&ndash;1&Prime; oversize for squaring ends in Step 2.'
+             f'Each blank stays under 30&Prime; for easy ripping on a 55&Prime; rail; '
+             f'cut the two Board 2 middle horizontals from either side of the ~4&Prime; junk zone in Step 2.'
              f'</text>')
     o.append("</svg>")
     return "\n".join(o)

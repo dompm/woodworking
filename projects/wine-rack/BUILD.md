@@ -15,7 +15,7 @@ Check usable defect-free length inside any end checks on both 7 ft boards first.
 Hook your tape at the clean left end (`0"`) and make 3 rough crosscuts per board (~1/8" kerf):
 
 - **Board 1 (84"):** cut at **`29-3/4"`** (Stile 1 → 29-1/4"), **`59-5/8"`** (Stile 2 → 29-1/4"), **`79-1/4"`** (2 horizontals → 2 × 9-1/4"); leaves **`~4-3/4"`** spare.
-- **Board 2 (84"):** cut at **`28-5/8"`** (Divider → 28-1/8"), **`48-1/4"`** (2 horizontals → 2 × 9-1/4"), **`77-3/8"`** (3 horizontals → 3 × 9-1/4"); leaves **`~6-5/8"`** spare.
+- **Board 2 (84"):** cut at **`28-5/8"`** (Divider → 28-1/8"), **`52-1/4"`** (`23-1/2"` middle blank: `9-3/4"` + `~4"` junk/defect zone + `9-3/4"` → 2 × 9-1/4"), **`81-3/8"`** (3 horizontals → 3 × 9-1/4"); leaves **`~2-5/8"`** spare at the far right end.
 *(If Board 1 has deeper end checks, swap one stile with the divider for balanced ~7-1/2" margins.)*
 
 **Track-saw rules for every cut:** good face **UP**, 2 mm scoring pass before full depth, flat sacrificial backer underneath, and **caliper-matched 4/4 pine supports** beside the walnut (shim with tape/paper or plane flush so the rail cannot lift or rock).
