@@ -29,7 +29,6 @@ for i in 0 1; do ex "stile$i" stile $i; done
 for i in 0 1 2 3 4 5 6; do ex "horiz$i" horiz $i; done
 ex divider divider 0
 for i in 0 1 2 3; do ex "leg$i" leg $i; done
-ex brass brass 0
 ex steel steel 0
 ex bottles bottles 0
 

@@ -78,10 +78,9 @@ ROWS    = DOCS ? 5 : 6;
 LEG_LENGTH = 10;      // nominal length of the bought leg, along the leg
 
 // Total lean off plumb, in degrees.  This is how angled leg plates are sold:
-// a single 8 or 10 degree tilt, with the plate turned 45 degrees in plan so
-// the leg leans out toward the corner.  It is NOT 8 degrees on each axis --
-// that would be 11.3 degrees total and no stock plate does it.
-LEG_TILT_SPEC = 8;
+// a single 8, 10, or 12 degree tilt, with the plate turned 45 degrees in plan
+// so the leg leans out toward the corner.  It is NOT 10 degrees on each axis.
+LEG_TILT_SPEC = 10;
 
 LEG_TOP_D   = 1.50;
 LEG_BOT_D   = 0.90;
@@ -108,7 +107,7 @@ LEG_MOUNT   = "plate";
 //              mounted on the same angled steel plates + hanger bolts.
 //  "metal"     bought black steel, splayed on flat 4-hole welded mounting plates
 //              with rounded black rubber foot caps.
-LEG_STYLE = "round";
+LEG_STYLE = "octagonal";
 
 OCT_TOP  = 1.3125;  // octagonal leg, across the flats at the top
 OCT_BOT  = 0.75;    // across the flats at the foot
@@ -159,11 +158,15 @@ LEG_BOT_D_EFF = METAL ? 0.55 : LEG_BOT_D;
 SQ_PLATED = SQUARE && !SQ_FRAME && (LEG_MOUNT == "plate");
 PLATED    = (LEG_MOUNT == "plate") && (!SQUARE || SQ_PLATED);
 MOUNT_XY  = METAL ? METAL_PLATE_XY : (OCTAG ? 2.00 : (PLATED ? PLATE_XY : BLOCK_XY));
-MOUNT_IN  = (METAL || OCTAG) ? 0.50 : MOUNT_INSET;
+MOUNT_IN  = METAL ? 0.50 : (OCTAG ? 0.20 : MOUNT_INSET);
+PLATE_T_EFF = OCTAG ? 0.08 : PLATE_T;
+// Center distance from carcass edge to leg shoulder: for OCTAG, the 2" plate is
+// rotated 45 deg in plan so its diagonal is MOUNT_XY * sqrt(2).
+LEG_CENTER_IN = OCTAG ? (MOUNT_IN + MOUNT_XY * sqrt(2) / 2) : (MOUNT_IN + MOUNT_XY / 2);
 // Framed/glue-block square legs butt directly under the case; plate-mounted
 // wood legs sit on the angled plate seat; welded steel legs meet a flat plate.
 MOUNT_H   = (SQUARE && !SQ_PLATED) ? 0
-          : (METAL ? PLATE_T : (PLATED ? PLATE_T + PLATE_BOSS : BLOCK_H));
+          : (METAL ? PLATE_T : (PLATED ? PLATE_T_EFF + PLATE_BOSS : BLOCK_H));
 
 LEG_TILT_EFF = (SQUARE && !SQ_PLATED) ? SQ_SPLAY : LEG_TILT_SPEC;
 
@@ -367,8 +370,8 @@ module above_shoulder() { translate([-60, -60, -MOUNT_H]) cube([120, 120, 60]); 
 
 // place leg geometry at corner (sx, sy); origin sits on the leg's shoulder
 module at_leg(sx, sy) {
-    px = (sx < 0) ? MOUNT_IN + MOUNT_XY/2 : W - MOUNT_IN - MOUNT_XY/2;
-    py = (sy < 0) ? MOUNT_IN + MOUNT_XY/2 : DEPTH - MOUNT_IN - MOUNT_XY/2;
+    px = (sx < 0) ? LEG_CENTER_IN : W - LEG_CENTER_IN;
+    py = (sy < 0) ? LEG_CENTER_IN : DEPTH - LEG_CENTER_IN;
     translate([px, py, -MOUNT_H]) rotate([leg_ax(sy), leg_ay(sx), 0]) children();
 }
 
@@ -627,15 +630,22 @@ module base_round(explode = 0) {
             if (METAL) {
                 metal_plate(sx, sy);
             } else if (PLATED) {
-                color(STEEL) {
+                color(OCTAG ? POWDER : STEEL) {
                     // flat base, screwed to the underside of the bottom rail
-                    translate([px, py, -PLATE_T])
-                        cube([MOUNT_XY, MOUNT_XY, PLATE_T]);
+                    if (OCTAG) {
+                        cx = (sx < 0) ? LEG_CENTER_IN : W - LEG_CENTER_IN;
+                        cy = (sy < 0) ? LEG_CENTER_IN : DEPTH - LEG_CENTER_IN;
+                        translate([cx, cy, -PLATE_T_EFF/2]) rotate([0, 0, 45])
+                            cube([MOUNT_XY, MOUNT_XY, PLATE_T_EFF], center = true);
+                    } else {
+                        translate([px, py, -PLATE_T_EFF])
+                            cube([MOUNT_XY, MOUNT_XY, PLATE_T_EFF]);
+                    }
                     // the angled seat: a wedge whose underside is square to
                     // the leg and whose top is flat against the plate
                     intersection() {
-                        at_leg(sx, sy) cylinder(h = 3, d = (SQUARE || OCTAG) ? 1.20 : LEG_TOP_D_EFF);
-                        translate([-60, -60, -60 - PLATE_T]) cube([120, 120, 60]);
+                        at_leg(sx, sy) cylinder(h = 3, d = (SQUARE || OCTAG) ? 1.18 : LEG_TOP_D_EFF);
+                        translate([-60, -60, -60 - PLATE_T_EFF]) cube([120, 120, 60]);
                     }
                 }
             } else {
