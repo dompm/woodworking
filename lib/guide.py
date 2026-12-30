@@ -32,11 +32,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PIECE = sys.argv[1] if len(sys.argv) > 1 else "winerack"
 PIECES = {
     "winerack":  dict(open_w=4.0,  open_h=4.0,  rows=6, depth=9.00, legs=True,
+                      board_len=84.0, end_trim=0.5,
                       title="Mid-century wine rack",
                       lede="Build notes and drawings for a twelve-bottle rack "
                            "in walnut or cherry, with splayed legs.",
-                      stock="4/4 walnut, 9 in wide", hero="renders/beauty_walnut.png"),
+                      stock="4/4 walnut, ~9-1/2 in ripped to 9 in",
+                      hero="renders/beauty_walnut.png"),
     "documents": dict(open_w=12.0, open_h=3.5,  rows=5, depth=11.0, legs=False,
+                      board_len=96.0, end_trim=1.0,
                       title="Document unit",
                       lede="Build notes and drawings for a pine unit with ten "
                            "compartments for letter and A4 folders.",
@@ -69,13 +72,15 @@ OPENING_H  = P["open_h"]
 COLS, ROWS = 2, P["rows"]
 DADO       = 0.25
 DADO_DIV   = 0.1875
+BIT_D      = 0.50
 LAP_DEPTH  = DEPTH / 2
+LAP_STOP   = LAP_DEPTH + BIT_D / 2   # clears the 1/2" bit's corner radius inside the hidden crossing core
 LEG_LENGTH = 10.0
-LEG_TILT   = 8.0
-# shop-made tapered square legs (mounted on 8-deg angled steel plates)
-SQ_TOP   = 1.375
-SQ_BOT   = 0.75
-SQ_SPLAY = 8.0
+LEG_TILT   = 10.0
+# shop-made slender chamfered square walnut legs (mounted on compact ~2" angled plates)
+SQ_TOP   = 1.25     # 1-1/4" square top
+SQ_BOT   = 0.6875   # 11/16" square foot (9/32" taper per face)
+SQ_SPLAY = 10.0
 
 W = COLS * OPENING_W + (COLS + 1) * T
 H = ROWS * OPENING_H + (ROWS + 1) * T
@@ -211,6 +216,72 @@ def svg_slots():
     return "\n".join(o)
 
 
+def svg_bushing_jig():
+    """Cross-section through the adjustable guide-bushing dado jig (3/4" bronze
+    bushing + 1/2" straight bit).  Unlike a top-bearing pattern bit, the bushing
+    rides the rails independently of plunge depth, so the same jig handles both
+    shallow housings and stepped through-cuts."""
+    S = 88.0
+    pad = 26
+    wp_w = 6.0
+    bit = BIT_D
+    bush = 0.75
+    gap = T + bush - bit          # 1.00" gap for 3/4" stock with 3/4" bushing & 1/2" bit
+    tpl = 0.75
+    base_t = 0.28
+    bush_h = 0.34
+
+    ww = wp_w * S + pad * 2
+    gx0 = pad + (wp_w * S - gap * S) / 2
+    # Workpiece housing sits inset by (bush - bit)/2 = 1/8" from each rail
+    off = (bush - bit) / 2
+    hx0 = gx0 + off * S
+    y_wp = pad + 150
+    y_tpl = y_wp - tpl * S
+    y_base = y_tpl - base_t * S
+    hh = y_wp + T * S + pad + 34
+
+    o = [f'<svg viewBox="0 0 {ww:.0f} {hh:.0f}" class="dwg" role="img" '
+         f'aria-label="Cross-section of an adjustable guide-bushing dado jig">']
+    # workpiece with the housing cut into it
+    o.append(f'<path class="wp" d="M {pad} {y_wp} H {hx0:.1f} V {y_wp + DADO*S:.1f} '
+             f'H {hx0 + T*S:.1f} V {y_wp} H {pad + wp_w*S:.1f} '
+             f'V {y_wp + T*S:.1f} H {pad} Z"/>')
+    # MDF rails either side of the bushing gap
+    for x0, x1 in ((pad, gx0), (gx0 + gap * S, pad + wp_w * S)):
+        o.append(f'<rect class="tpl" x="{x0:.1f}" y="{y_tpl:.1f}" '
+                 f'width="{x1-x0:.1f}" height="{tpl*S:.1f}"/>')
+    # router base sitting on top of the rails (shown on Pass 1, bushing against left rail)
+    bx = gx0 + bush * S / 2
+    o.append(f'<rect class="rtr" x="{bx - 2.4*S:.1f}" y="{y_base:.1f}" '
+             f'width="{4.8*S:.1f}" height="{base_t*S:.1f}"/>')
+    # 1/2" shank
+    o.append(f'<rect class="shank" x="{bx - 0.25*S:.1f}" y="{pad}" '
+             f'width="{0.50*S:.1f}" height="{y_base - pad:.1f}"/>')
+    # 3/4" bronze guide bushing collar riding the left rail
+    o.append(f'<rect class="bearing" x="{gx0:.1f}" y="{y_tpl:.1f}" '
+             f'width="{bush*S:.1f}" height="{bush_h*S:.1f}"/>')
+    # 1/2" straight cutter reaching into the workpiece
+    o.append(f'<rect class="cutter" x="{hx0:.1f}" y="{y_tpl + bush_h*S:.1f}" '
+             f'width="{bit*S:.1f}" height="{y_wp + DADO*S - y_tpl - bush_h*S:.1f}"/>')
+    # dimension across the housing
+    dy = y_wp + T * S + 22
+    o.append(f'<line class="dim" x1="{hx0:.1f}" y1="{dy}" x2="{hx0+T*S:.1f}" y2="{dy}"/>')
+    for x in (hx0, hx0 + T * S):
+        o.append(f'<line class="tick" x1="{x:.1f}" y1="{dy-5}" x2="{x:.1f}" y2="{dy+5}"/>')
+    o.append(f'<text class="num" x="{hx0 + T*S/2:.1f}" y="{dy+20}" text-anchor="middle">'
+             f'housing = stock ({frac(T)}") &middot; rail gap = stock + 1/4"</text>')
+    # labels
+    o.append(f'<text class="lbl" x="{pad+6}" y="{y_base - 9:.1f}">ROUTER BASE</text>')
+    o.append(f'<text class="edge" x="{pad+6}" y="{y_tpl + tpl*S/2 + 4:.1f}">3/4" MDF RAIL</text>')
+    o.append(f'<text class="edge" x="{pad+6}" y="{y_wp + T*S/2 + 4:.1f}">WORKPIECE</text>')
+    o.append(f'<text class="note" x="{bx + 0.34*S:.1f}" y="{pad + 26:.1f}">1/2" straight bit</text>')
+    o.append(f'<text class="warn" x="{ww - 10:.0f}" y="{y_tpl + 16:.1f}" '
+             f'text-anchor="end">3/4" bushing rides rail; depth steps freely</text>')
+    o.append("</svg>")
+    return "\n".join(o)
+
+
 def svg_pattern_bit():
     """Cross-section through a pattern-bit template jig.  The mechanism lives
     inside the slot where no photograph or 3D view can show it."""
@@ -273,35 +344,39 @@ def svg_pattern_bit():
 
 
 def svg_scandi_leg():
-    """Plate-mounted tapered square leg: elevation showing the continuous
-    four-face taper and square top shoulder for a hanger bolt, plus plan."""
+    """Shop-made slender chamfered square walnut leg: elevation showing the
+    continuous four-face taper (1-1/4" -> 11/16", 9/32" per face) with square
+    90-deg top for hanger bolt, plus plan showing light 1/16" corner easing."""
     S = 34.0
     pad_l, pad_t = 92, 44
     LH = LEG_LENGTH * S
     top_w, bot_w = SQ_TOP * S, SQ_BOT * S
     inset = (top_w - bot_w) / 2
+    taper_face = (SQ_TOP - SQ_BOT) / 2
     x0, y0 = pad_l, pad_t
     plan_x, plan_y = pad_l + top_w + 185, pad_t + 30
-    ww, hh = plan_x + top_w + 145, y0 + LH + 62
+    ww, hh = plan_x + top_w + 165, y0 + LH + 62
 
     o = [f'<svg viewBox="0 0 {ww:.0f} {hh:.0f}" class="dwg" role="img" '
-         f'aria-label="Plate-mounted tapered square leg, elevation and plan">']
-    # elevation: symmetric four-face taper from 1-3/8" down to 3/4"
+         f'aria-label="Shop-made tapered chamfered square walnut leg, elevation and plan">']
+    # elevation: symmetric four-face taper from 1-1/4" down to 11/16"
     o.append(f'<path class="wp" d="M {x0} {y0} H {x0+top_w:.1f} '
              f'L {x0+top_w-inset:.1f} {y0+LH:.1f} '
              f'H {x0+inset:.1f} Z"/>')
-    # hanger bolt stud centered at the square top shoulder
+    # hanger bolt stud centered at the square 90-deg top shoulder
     bx = x0 + top_w / 2
     o.append(f'<line x1="{bx:.1f}" y1="{y0}" x2="{bx:.1f}" y2="{y0-18}" '
              f'stroke="var(--accent)" stroke-width="3"/>')
     o.append(f'<text class="edge" x="{x0-8}" y="{y0+10:.1f}" text-anchor="end">'
-             f'SQUARE TOP</text>')
+             f'90&deg; SQUARE TOP</text>')
     o.append(f'<text class="note" x="{x0-8}" y="{y0+23:.1f}" text-anchor="end">'
-             f'plate sets {SQ_SPLAY:.0f}&deg; splay</text>')
-    o.append(f'<text class="edge front" x="{x0+top_w+10:.1f}" y="{y0+LH*0.56:.1f}">'
+             f'plate sets {SQ_SPLAY:.0f}&ndash;12&deg; splay</text>')
+    o.append(f'<text class="edge front" x="{x0+top_w+10:.1f}" y="{y0+LH*0.52:.1f}">'
              f'4-FACE TAPER</text>')
-    o.append(f'<text class="note" x="{x0+top_w+10:.1f}" y="{y0+LH*0.56+14:.1f}">'
-             f'5/16" per face</text>')
+    o.append(f'<text class="note" x="{x0+top_w+10:.1f}" y="{y0+LH*0.52+14:.1f}">'
+             f'{frac(taper_face)}" per face (No. 4 plane)</text>')
+    o.append(f'<text class="note" x="{x0+top_w+10:.1f}" y="{y0+LH*0.52+28:.1f}">'
+             f'light 1/16&ndash;3/32" corner chamfers</text>')
 
     # dimensions
     dy = y0 - 28
@@ -317,9 +392,16 @@ def svg_scandi_leg():
     o.append(f'<text class="num" x="{lx-6}" y="{y0+LH/2:.1f}" text-anchor="end">'
              f'{frac(LEG_LENGTH)}"</text>')
 
-    # plan at the top of the leg, showing symmetric taper and centered bolt
-    o.append(f'<rect class="wp" x="{plan_x}" y="{plan_y}" '
-             f'width="{top_w:.1f}" height="{top_w:.1f}"/>')
+    # plan at the top of the leg, showing chamfered square top + foot
+    c = 0.075 * S
+    pts = [
+        (plan_x + c, plan_y), (plan_x + top_w - c, plan_y),
+        (plan_x + top_w, plan_y + c), (plan_x + top_w, plan_y + top_w - c),
+        (plan_x + top_w - c, plan_y + top_w), (plan_x + c, plan_y + top_w),
+        (plan_x, plan_y + top_w - c), (plan_x, plan_y + c),
+    ]
+    pts_str = " ".join(f"{px:.1f},{py:.1f}" for px, py in pts)
+    o.append(f'<polygon class="wp" points="{pts_str}"/>')
     o.append(f'<rect x="{plan_x+inset:.1f}" y="{plan_y+inset:.1f}" '
              f'width="{bot_w:.1f}" height="{bot_w:.1f}" fill="none" '
              f'stroke="var(--accent)" stroke-dasharray="3 2"/>')
@@ -327,23 +409,23 @@ def svg_scandi_leg():
              f'r="3.5" fill="var(--accent)"/>')
     o.append(f'<text class="lbl" x="{plan_x}" y="{plan_y-32}">PLAN (TOP &amp; FOOT)</text>')
     o.append(f'<text class="note" x="{plan_x}" y="{plan_y-14}">'
-             f'outer: {frac(SQ_TOP)}" sq · dashed: {frac(SQ_BOT)}" foot</text>')
-    o.append(f'<text class="note" x="{plan_x}" y="{plan_y+top_w+26:.1f}">'
-             f'centred 5/16" hanger bolt;</text>')
-    o.append(f'<text class="note" x="{plan_x}" y="{plan_y+top_w+42:.1f}">'
-             f'all four legs are identical</text>')
+             f'top: {frac(SQ_TOP)}" sq · dashed: {frac(SQ_BOT)}" foot</text>')
+    o.append(f'<text class="note" x="{plan_x}" y="{plan_y+top_w+24:.1f}">'
+             f'centred 5/16" or M8 hanger bolt;</text>')
+    o.append(f'<text class="note" x="{plan_x}" y="{plan_y+top_w+38:.1f}">'
+             f'break all 4 corners ~1/16&ndash;3/32"</text>')
     o.append("</svg>")
     return "\n".join(o)
 
 
-BOARD_LEN = 96.0      # 8 ft
+BOARD_LEN = P["board_len"]
 KERF      = 0.125
-END_TRIM  = 1.0       # squared off each end before anything else
+END_TRIM  = P["end_trim"]       # squared off each end before anything else
 
 
 def pack_boards():
-    """First-fit-decreasing onto 8-foot boards.  Not optimal, but it is what a
-    person actually does at the bench: cut the longest parts first."""
+    """First-fit-decreasing onto the stock boards.  Not optimal in general, but
+    it matches what you actually do at the bench: cut the longest parts first."""
     parts = ([("stile", STILE_LEN)] * 2
              + [("shelf/rail", HORIZ_LEN)] * (ROWS + 1)
              + [("divider", DIV_LEN)])
@@ -357,6 +439,78 @@ def pack_boards():
             boards.append({"parts": [(name, ln)],
                            "free": BOARD_LEN - 2 * END_TRIM - ln - KERF})
     return boards
+
+
+def svg_rip_tracksaw():
+    """Ripping every blank to one uniform width with a track saw.  Plan view.
+    The guide rail sits on the keeper side with its splinter strip directly on
+    the cut line -- zero blade-to-shoe offset math.  Two identical spacer sticks
+    between the straightened reference edge and the back of the rail lock the
+    same width across every blank."""
+    S = 21.0
+    RAIL_W = 7.3       # Makita guide rail width (~186 mm)
+    BL  = 24.0         # rough blank length shown
+    BW  = DEPTH + 0.35 # board before final rip
+    pad_l, pad_t, pad_b, pad_r = 30, 72, 92, 168
+    bw, bh = BL * S, BW * S
+    ww, hh = bw + pad_l + pad_r, bh + pad_t + pad_b
+    y0 = pad_t                      # top of board = waste side
+    yref = pad_t + bh               # bottom = straightened reference edge
+    ycut = yref - DEPTH * S         # splinter strip / cut line
+    yrail_bot = ycut + RAIL_W * S   # back edge of the track
+
+    o = [f'<svg viewBox="0 0 {ww:.0f} {hh:.0f}" class="dwg" role="img" '
+         f'aria-label="Ripping to uniform width with a track saw and spacer sticks">']
+    o.append(f'<rect class="wp" x="{pad_l}" y="{y0}" width="{bw:.1f}" height="{bh:.1f}"/>')
+
+    # waste strip above the cut
+    o.append(f'<rect class="cut" x="{pad_l}" y="{y0}" width="{bw:.1f}" '
+             f'height="{ycut-y0:.1f}"/>')
+    o.append(f'<text class="lbl" x="{pad_l+bw-4:.1f}" y="{ycut-8:.1f}" '
+             f'text-anchor="end">WASTE &#8212; save for thickness test-fit</text>')
+
+    # track saw guide rail on the keeper side
+    o.append(f'<rect x="{pad_l-18:.1f}" y="{ycut:.1f}" width="{bw+36:.1f}" '
+             f'height="{RAIL_W*S:.1f}" style="fill:var(--accent);fill-opacity:.22;'
+             f'stroke:var(--accent);stroke-width:1.4"/>')
+    o.append(f'<text class="lbl" x="{pad_l+10:.1f}" y="{ycut+RAIL_W*S/2+4:.1f}">'
+             f'TRACK SAW GUIDE RAIL (good face UP &middot; 2 mm score pass first)</text>')
+
+    # splinter strip / cut line
+    o.append(f'<line x1="{pad_l-18:.1f}" y1="{ycut:.1f}" x2="{pad_l+bw+18:.1f}" '
+             f'y2="{ycut:.1f}" style="stroke:var(--warning);stroke-width:2.4;'
+             f'stroke-dasharray:9 5"/>')
+    o.append(f'<text class="warn" x="{pad_l+8:.1f}" y="{ycut-8:.1f}">'
+             f'splinter strip = cut line</text>')
+
+    # spacer sticks between straightened reference edge and back edge of rail
+    for sx in (pad_l + bw * 0.25, pad_l + bw * 0.72):
+        o.append(f'<rect x="{sx:.1f}" y="{yrail_bot:.1f}" width="16" '
+                 f'height="{yref-yrail_bot:.1f}" style="fill:none;'
+                 f'stroke:var(--ink);stroke-width:1.4;stroke-dasharray:5 3"/>')
+    o.append(f'<text class="lbl" x="{pad_l+bw/2:.1f}" y="{(yrail_bot+yref)/2+4:.1f}" '
+             f'text-anchor="middle">TWO IDENTICAL SPACER STICKS</text>')
+
+    # straightened reference edge
+    o.append(f'<line x1="{pad_l:.1f}" y1="{yref:.1f}" x2="{pad_l+bw:.1f}" '
+             f'y2="{yref:.1f}" style="stroke:var(--ink);stroke-width:3"/>')
+    o.append(f'<text class="lbl" x="{pad_l:.1f}" y="{yref+18:.1f}">'
+             f'REFERENCE EDGE &#8212; straight-lined first; everything gauges from here</text>')
+
+    # dimensions on the right
+    dx = pad_l + bw + 26
+    o.append(f'<path class="arrow" d="M {dx-4} {ycut:.1f} v {yref-ycut:.1f}"/>')
+    o.append(f'<text class="dim" x="{dx+2:.1f}" y="{(ycut+yref)/2+4:.1f}">'
+             f'final width ({frac(DEPTH)}")</text>')
+
+    o.append(f'<text class="note" x="{pad_l}" y="{hh-40}">Cut the spacer sticks once to '
+             f'(final width &#8722; rail width), then use the same two sticks on every blank.</text>')
+    o.append(f'<text class="note" x="{pad_l}" y="{hh-24}">Support the rail past both ends '
+             f'with caliper-matched scraps over a flat sacrificial backer.</text>')
+    o.append(f'<text class="note" x="{pad_l}" y="{hh-8}">Keep rough blanks under ~36" so '
+             f'a 55" rail has full lead-in and lead-out on every rip.</text>')
+    o.append("</svg>")
+    return "\n".join(o)
 
 
 def svg_rip():
@@ -450,6 +604,85 @@ def svg_rip():
     return "\n".join(o)
 
 
+def svg_roughcut():
+    """First-cut rough breakdown map for 2 x 7 ft (84 in) boards before ripping.
+    Shows the exact cumulative tape marks from the clean left end so every blank
+    stays under ~30 in for the 55 in track saw rail. Board 2 keeps ~4 in of
+    spare/defect allowance inside the middle 23-1/2 in blank (9-3/4 + ~4 junk +
+    9-3/4) so the two horizontals straddle a mid-board defect cleanly."""
+    S = 9.2
+    pad_l, pad_t, row_h, gap = 78, 44, 46, 52
+    rough_boards = [
+        [
+            ("stile 1", 29.75, "→ 29-1/4\"", None),
+            ("stile 2", 29.75, "→ 29-1/4\"", None),
+            ("2 horiz.", 19.50, "→ 2×9-1/4\"", None),
+        ],
+        [
+            ("divider", 28.625, "→ 28-1/8\"", None),
+            ("2 horiz. + junk", 23.50, "9-3/4 + ~4 junk + 9-3/4", (9.75, 4.0)),
+            ("3 horiz.", 29.00, "→ 3×9-1/4\"", None),
+        ],
+    ]
+    ww = pad_l + BOARD_LEN * S + 70
+    hh = pad_t + len(rough_boards) * (row_h + gap) + 26
+    o = [f'<svg viewBox="0 0 {ww:.0f} {hh:.0f}" class="dwg" role="img" '
+         f'aria-label="Rough crosscut breakdown for two 7-foot boards before ripping">']
+    o.append(f'<text class="note" x="{pad_l}" y="16">Hook tape at clean left end (0&Prime;) '
+             f'&mdash; dashed lines mark the 3 rough crosscuts per board (~1/8&Prime; kerf)</text>')
+    for i, parts in enumerate(rough_boards):
+        y = pad_t + i * (row_h + gap)
+        o.append(f'<rect class="wp" x="{pad_l}" y="{y}" '
+                 f'width="{BOARD_LEN*S:.1f}" height="{row_h}"/>')
+        o.append(f'<text class="lbl" x="{pad_l-10}" y="{y+row_h/2+4}" '
+                 f'text-anchor="end">BOARD {i+1}</text>')
+        pos = 0.0
+        for name, ln, sub, defect in parts:
+            x = pad_l + pos * S
+            o.append(f'<rect class="cut" x="{x:.1f}" y="{y}" '
+                     f'width="{ln*S:.1f}" height="{row_h}"/>')
+            if defect is not None:
+                d_off, d_w = defect
+                dx = x + d_off * S
+                o.append(f'<rect x="{dx:.1f}" y="{y}" width="{d_w*S:.1f}" height="{row_h}" '
+                         f'style="fill:var(--warning);fill-opacity:.28;stroke:var(--warning);'
+                         f'stroke-width:1;stroke-dasharray:3 2"/>')
+            cx = x + ln * S / 2
+            o.append(f'<text class="num" x="{cx:.1f}" y="{y+row_h/2-4}" '
+                     f'text-anchor="middle">{frac(ln)}" {name}</text>')
+            o.append(f'<text class="note" x="{cx:.1f}" y="{y+row_h/2+11}" '
+                     f'text-anchor="middle">{sub}</text>')
+            cut_pos = pos + ln
+            cx_cut = pad_l + cut_pos * S
+            # dashed rough cut line + cumulative tape mark above
+            o.append(f'<line x1="{cx_cut:.1f}" y1="{y-8}" x2="{cx_cut:.1f}" y2="{y+row_h+6}" '
+                     f'style="stroke:var(--warning);stroke-width:2;stroke-dasharray:5 3"/>')
+            o.append(f'<text class="warn" x="{cx_cut:.1f}" y="{y-12}" '
+                     f'text-anchor="middle">{frac(cut_pos)}"</text>')
+            pos = cut_pos + KERF
+        spare = BOARD_LEN - pos + KERF
+        if spare > 1.5:
+            sx = pad_l + (pos - KERF) * S
+            sw = spare * S
+            if sw >= 42:
+                o.append(f'<text class="note" x="{sx + sw/2:.1f}" y="{y+row_h/2-2}" '
+                         f'text-anchor="middle">~{frac(spare,8)}"</text>')
+                o.append(f'<text class="note" x="{sx + sw/2:.1f}" y="{y+row_h/2+11}" '
+                         f'text-anchor="middle">spare</text>')
+            else:
+                rx = pad_l + BOARD_LEN * S + 8
+                o.append(f'<text class="note" x="{rx:.1f}" y="{y+row_h/2-2}" '
+                         f'text-anchor="start">~{frac(spare,8)}"</text>')
+                o.append(f'<text class="note" x="{rx:.1f}" y="{y+row_h/2+11}" '
+                         f'text-anchor="start">spare</text>')
+    o.append(f'<text class="note" x="{pad_l}" y="{hh-10}">'
+             f'Each blank stays under 30&Prime; for easy ripping on a 55&Prime; rail; '
+             f'cut the two Board 2 middle horizontals from either side of the ~4&Prime; junk zone in Step 2.'
+             f'</text>')
+    o.append("</svg>")
+    return "\n".join(o)
+
+
 def svg_cutlayout():
     """Where every part comes from.  Cutting to a plan rather than to the next
     free bit of board is most of the difference between three boards and four."""
@@ -480,8 +713,9 @@ def svg_cutlayout():
             o.append(f'<text class="note" x="{x + spare/2:.1f}" y="{y+row_h/2+4}" '
                      f'text-anchor="middle">{frac(spare/S)}" spare</text>')
     o.append(f'<text class="note" x="{pad_l}" y="{hh-12}">'
-             f'{len(boards)} boards. Allows {frac(END_TRIM)}" trimmed off each end and a '
-             f'{frac(KERF)}" kerf per cut. Spare on the last board is your test stock.'
+             f'{len(boards)} &times; {int(BOARD_LEN//12)} ft boards. Allows {frac(END_TRIM)}" '
+             f'trimmed off each end and a {frac(KERF)}" kerf per cut. Keep the spare at one '
+             f'end for test cuts.'
              f'</text>')
     o.append("</svg>")
     return "\n".join(o)
@@ -560,19 +794,21 @@ def svg_clamping():
 
 
 def svg_rail():
-    """The end rail in plan.  It is the only part carrying three different cuts,
-    so it is worth drawing on its own."""
+    """The end rail in plan.  In stiles_through joinery, the end rails have
+    plain square ends (they seat into the stile rabbets) and carry only the
+    single 3/16"-deep divider housing on their inner face."""
     S = 26.0
     pad_l, pad_t = 60, 46
     bw, bh = HORIZ_LEN * S, DEPTH * S
-    ww, hh = pad_l + bw + 60, pad_t + bh + 74
+    ww, hh = pad_l + bw + 170, pad_t + bh + 90
     o = [f'<svg viewBox="0 0 {ww:.0f} {hh:.0f}" class="dwg" role="img" '
-         f'aria-label="End rail in plan with its divider housing">']
+         f'aria-label="End rail in plan with its centre divider housing and plain square ends">']
     o.append(f'<rect class="wp" x="{pad_l}" y="{pad_t}" width="{bw:.1f}" height="{bh:.1f}"/>')
-    # end rabbets, one at each end
-    for x in (pad_l, pad_l + bw - DADO * S):
-        o.append(f'<rect class="cut end" x="{x:.1f}" y="{pad_t}" '
-                 f'width="{DADO*S:.1f}" height="{bh:.1f}"/>')
+    # dashed reference lines showing the 1/4" end zone that seats inside each stile rabbet
+    for x in (pad_l + DADO * S, pad_l + bw - DADO * S):
+        o.append(f'<line x1="{x:.1f}" y1="{pad_t}" x2="{x:.1f}" y2="{pad_t+bh:.1f}" '
+                 f'style="stroke:var(--ink);stroke-opacity:.35;stroke-width:1.2;'
+                 f'stroke-dasharray:4 3"/>')
     # divider housing, through, on one face only
     hx = pad_l + SLOT_FROM_END * S
     o.append(f'<rect class="cut" x="{hx:.1f}" y="{pad_t}" width="{T*S:.1f}" '
@@ -586,13 +822,17 @@ def svg_rail():
              f'text-anchor="middle">{frac(SLOT_FROM_END)}"</text>')
     o.append(f'<text class="lbl" x="{pad_l}" y="{pad_t-24}">END RAIL &#215;2</text>')
     o.append(f'<text class="note" x="{pad_l}" y="{pad_t-10}">'
-             f'{frac(HORIZ_LEN)}&#8221; long &#183; the same blank as a shelf</text>')
-    o.append(f'<text class="edge front" x="{pad_l+bw+8:.1f}" y="{pad_t+14:.1f}">'
-             f'rabbet {frac(DADO)}&#8221;</text>')
+             f'{frac(HORIZ_LEN)}&#8221; long &#183; plain square ends (no rabbets)</text>')
+    o.append(f'<text class="note" x="{pad_l+bw+8:.1f}" y="{pad_t+16:.1f}">'
+             f'end seats {frac(DADO)}&#8221;</text>')
+    o.append(f'<text class="note" x="{pad_l+bw+8:.1f}" y="{pad_t+30:.1f}">'
+             f'into stile rabbet</text>')
     o.append(f'<text class="warn" x="{hx+T*S+8:.1f}" y="{pad_t+bh-8:.1f}">'
              f'housing {frac(DADO_DIV)}&#8221; deep, ONE face only</text>')
-    o.append(f'<text class="note" x="{pad_l}" y="{hh-10}">Bottom rail: housing on its '
+    o.append(f'<text class="note" x="{pad_l}" y="{hh-26}">Bottom rail: housing on its '
              f'top face. Top rail: on its bottom face.</text>')
+    o.append(f'<text class="note" x="{pad_l}" y="{hh-10}">Do not rabbet the rail ends '
+             f'&#8212; only the stiles carry end rabbets.</text>')
     o.append("</svg>")
     return "\n".join(o)
 
@@ -795,9 +1035,8 @@ def build():
         ("C", "Divider, one continuous piece", 1,
          f'3/4 &times; {frac(DEPTH)} &times; {frac(DIV_LEN)}'),
     ] + ([
-        ("D", "Angled leg plate, 8&deg;, + hangar bolt", 4, "steel, 2-3/8 sq"),
-        ("E", "Tapered leg", 4, f'{frac(LEG_LENGTH)}" long, bought'),
-        ("F", "Brass ferrule", 4, "7/8 ID"),
+        ("D", "Angled leg plate, 10&ndash;12&deg;, + hanger bolt", 4, "48&ndash;50 mm (~2 in) matte-black steel"),
+        ("E", "Tapered walnut leg, shop-made", 4, f'{frac(SQ_TOP)} &rarr; {frac(SQ_BOT)} &times; {frac(LEG_LENGTH)}" (from 1-1/2 sq &times; 12" blanks)'),
     ] if P["legs"] else [])
     rows = "".join(
         f'<tr><td class="n">{a}</td><td>{b}</td><td class="n">{c}</td><td class="n">{d}</td></tr>'
@@ -805,14 +1044,9 @@ def build():
 
     steps = []
 
-    steps.append(step(1, "Lock the thing you don't control", f"""
-<p>{"Two things drive every other dimension and both are outside your control, so settle them first." if P["legs"] else "One thing drives every other dimension, so settle it first."}</p>
-""" + ("""
-<p><b>Buy the legs first.</b> You want 10&Prime; tapered legs with brass ferrules and
-<b>8&deg; angled mounting plates</b>. Check the plates are angled &mdash; plenty of
-sellers ship flat 0&deg; ones by default.</p>
-<p><b>Ask what board width your yard actually stocks, surfaced.</b> Whatever you get
-becomes the case depth.</p>""" if P["legs"] else f"""
+    if DOCS:
+        steps.append(step(1, "Lock the thing you don't control", f"""
+<p>One thing drives every other dimension, so settle it first.</p>
 <p><b>The board width becomes the case depth.</b> A nominal 1&times;12 is actually
 11-1/4&Prime; &mdash; softwood is sold nominal &mdash; and you rip both edges square,
 landing at <b>{frac(DEPTH)}&Prime;</b>. Everything below assumes that number.
@@ -830,13 +1064,13 @@ negotiate. Measure the closet before you buy wood.</p>
 <p>Cells are {frac(OPENING_W)}&Prime; wide, which takes letter (11&Prime;) and A4
 (11.69&Prime;) laid flat with room to spare. Legal is 14&Prime; long and will never
 go in. If you need legal, the cell width has to change and so does everything else.</p>
-</div>""") + """
+</div>
 <div class="callout"><span class="k">The one thing to get right</span>
 <p>Every part uses the <b>full width of the board</b>, and those edges become the
 visible front and back edges of the case. So all your stock has to finish at exactly
 the same width.</p></div>"""))
 
-    steps.append(step(2, "Bring every board to one width", f"""
+        steps.append(step(2, "Bring every board to one width", f"""
 <p>A 1&times;12 is 11-1/4&Prime; nominal-actual with slightly rounded edges from the
 moulder. Both of those have to go: the edges become the visible front and back of
 every part, and they are the datum the lap slots get measured from. You cannot measure
@@ -888,7 +1122,7 @@ the side facing up at you. Cut with the better face down.</p></div>
 depends on.</b> Measure it and set <span class="mono">DEPTH</span> in the model to
 match. The lap slots are exactly half of it and there is no tolerance in that.</p>"""))
 
-    steps.append(step(3, "Cut the parts to length", f"""
+        steps.append(step(3, "Cut the parts to length", f"""
 <p>Mitre saw with a <b>stop block</b>, or a crosscut sled. Never measure each piece
 individually.</p>
 {figure(stopb, "The stop block is what makes identical parts. Slide the board until it touches the stop, cut, repeat &mdash; the length is set by the setup, not by your pencil line.")}
@@ -918,10 +1152,10 @@ racks and no amount of clamping fixes it. One stop setting, {ROWS+1} cuts.</p>
 yourself two feet short of a stile with only offcuts left. Lay out every part in pencil
 on the boards before the saw runs, and put the knots where they will be cut away.</p>
 <p><b>Label every part in pencil, and mark which edge is the FRONT.</b> That matters in
-step 8 and it is not recoverable later.</p>
+step 9 and it is not recoverable later.</p>
 <p>Cut two extra offcuts for test joints. Don't skip them.</p>"""))
 
-    steps.append(step(4, "Measure your actual stock thickness", f"""
+        steps.append(step(4, "Measure your actual stock thickness", f"""
 <p>Put calipers on your &ldquo;3/4 inch&rdquo; boards. They will read something like
 <span class="mono">0.72</span>&Prime; or <span class="mono">0.74</span>&Prime;.
 <b>Write that number on the wall.</b> Every housing you cut has to match it, not the
@@ -931,7 +1165,7 @@ nominal 3/4&Prime;.</p>
 piece ends up sloppy and there is no fixing it afterwards.</p></div>
 {figure(svg_fit(), raster=False, cap="The same " + frac(DADO) + "&Prime;-deep housing against three shelf thicknesses. You are not aiming at a number, you are aiming at the middle one.")}"""))
 
-    steps.append(step(5, "Build the T-square jig", f"""
+        steps.append(step(5, "Build the T-square jig", f"""
 <p>A strip of 1/2&Prime; plywood about 30&Prime; long, with a shorter piece fixed across one
 end at 90&deg;. The long arm is the fence the router rides; the short arm hooks over the
 edge of the board, which is what makes the cut square without measuring an angle.</p>
@@ -978,7 +1212,7 @@ concentric by construction.</p></div>
 &ldquo;perfect&rdquo; 0.750&Prime; housing is a <em>bad</em> housing. The target is a feel:
 slides in with firm hand pressure, no mallet.</p></div>"""))
 
-    steps.append(step(6, "Cut test joints in real offcuts", f"""
+        steps.append(step(6, "Cut test joints in real offcuts", f"""
 <p>Half an hour here saves the project. Pine will lie to you about fit &mdash; it crushes.
 Use walnut or cherry offcuts.</p>
 <ul class="tight">
@@ -990,15 +1224,32 @@ with hand pressure and no mallet.</li>
 {figure(lap, "The half lap that makes the interior grid. Each part gives up half its 9&Prime; width where they cross &mdash; the shelf keeps the front half, the divider the back half.")}
 <p>Write the final jig offset on the jig in pencil, then stop.</p>"""))
 
-    steps.append(step(7, "Rout the seven housings in each stile", f"""
-<p>Each is 3/4&Prime; wide (your real thickness) &times; <b>1/4&Prime; deep</b>, straight through
-front to back. Measured from the <b>bottom end</b> to the <b>lower edge</b> of each:</p>
-{figure(svg_stile(), "The stile lying flat, as you actually rout it. The two brass housings at the ends run off the board, so they are rabbets rather than trenches &mdash; you can saw those out instead.", raster=False)}
-{figure(jp, "Rout both stiles at once: side by side, inner faces up, bottom ends against a common stop. Now the housings are at identical heights by construction rather than by measurement &mdash; which is exactly the error that makes a twelve-cell grid read as crooked.")}"""))
+        steps.append(step(7, "Rout the seven housings in each stile", f"""
+<p>Each is {frac(T)}&Prime; wide (your real thickness) &times; <b>1/4&Prime; deep</b>,
+straight through front to back. Measured from the <b>bottom end</b> to the <b>lower
+edge</b> of each:</p>
+{figure(svg_stile(), "The stile lying flat, as you actually rout it. The two brass housings at the ends run off the board, so they are rabbets rather than trenches.", raster=False)}
+{figure(jp, "Rout both stiles at once: side by side, inner faces up, bottom ends against a common stop. Now the housings are at identical heights by construction rather than by measurement.")}
+<div class="callout"><span class="k">Support both ends on the rabbets</span>
+<p>For the 0 and {frac(STILE_DADO[-1])}&Prime; end rabbets, clamp a same-thickness scrap
+flush against the end of the ganged stiles so the jig and router base stay flat and the
+exit edge cannot tear out.</p></div>"""))
 
-    steps.append(step(8, "Cut the ten lap slots", f"""
-<p>All 3/4&Prime; wide &times; <b>{frac(LAP_DEPTH)}&Prime; deep</b>, cut in from an edge, all the
-way through the thickness. Five in the shelves, five in the divider.</p>
+        steps.append(step(8, "Housings for the divider ends", f"""
+<p>Do these right after the stiles while the jig width is unchanged &mdash; only drop the
+plunge depth stop from 1/4&Prime; to <b>3/16&Prime;</b>. Only the top and bottom rails
+get this cut; the {ROWS-1} shelves do not.</p>
+<p>{frac(T)}&Prime; wide &times; <b>3/16&Prime; deep</b>, through, centred
+<span class="mono">{frac(SLOT_FROM_END)}&Prime;</span> to
+<span class="mono">{frac(SLOT_FROM_END + T)}&Prime;</span> from either end. Bottom rail
+on its <b>top</b> face only; top rail on its <b>bottom</b> face only.</p>
+{figure(svg_rail(), raster=False, cap="The end rail takes only one cut: a shallow 3/16 in divider housing on its inner face. Its ends remain plain and square &mdash; they land inside the stile rabbets.")}
+{figure(joint, "The corner: the stiles run full height with 1/4 in end rabbets, and the plain square end rails drop straight onto those ledges.")}"""))
+
+        steps.append(step(9, "Cut the ten lap slots", f"""
+<p>All {frac(T)}&Prime; wide (same jig setting), cut in from an edge, all the way through
+the thickness in <b>3 or 4 stepped depth passes</b> over a flat sacrificial backer.
+{ROWS-1} in the shelves, {ROWS-1} in the divider.</p>
 {figure(svg_slots(), "The shelves are slotted from the BACK edge, the divider from the FRONT. Get this backwards and the grid will not assemble.", raster=False)}
 <div class="tablewrap"><table>
 <thead><tr><th>Cut in</th><th>From which edge</th><th>Position</th></tr></thead>
@@ -1008,137 +1259,221 @@ way through the thickness. Five in the shelves, five in the divider.</p>
 <tr><td>The divider</td><td class="n">FRONT</td>
 <td class="n">{", ".join(frac(v) for v in DIV_SLOTS)} from the bottom end</td></tr>
 </tbody></table></div>
-<p class="mono" style="color:var(--muted);font-size:.85rem">Positions are to the lower /
-nearer edge of each slot. All {2*(ROWS-1)} are {frac(T)}&Prime; wide &times;
-{frac(LAP_DEPTH)}&Prime; deep.</p>
-{figure(js_, "The slot setup: straightedge for the router to follow, a stop block (red) that ends the cut at the right depth, and a sacrificial board underneath because these cuts go all the way through.")}
-<p>Three or four depth passes &mdash; don't try to hog {frac(T)}&Prime; of walnut in one go.
-Cut the slot a hair fat so the parts go together without forcing.</p>
-<div class="callout"><span class="k">Why not the mitre saw</span>
-<p>Tempting, since it crosses the board already &mdash; but a slot has to
-<em>stop</em> at {frac(LAP_DEPTH)}&Prime;, and a stopped cut on a round blade leaves a
-curved bottom that cuts far past your line on the underside. The lap needs a flat
-floor square to the face, which is a router cut.</p></div>"""))
+{figure(js_, "The slot setup: clamp a stop block across the jig rails to halt the cut at depth, with a sacrificial board underneath.")}
+<p>Stop both shelf and divider slots at <b>{frac(LAP_STOP)}&Prime;</b>
+(<span class="mono">DEPTH / 2 + 1/4&Prime;</span> bit radius) so the straight slot walls
+reach the {frac(LAP_DEPTH)}&Prime; midpoint without chiseling the rounded bit corners.</p>"""))
 
-    steps.append(step(9, "Housings for the divider ends", f"""
-<p>Only the top and bottom rails get these &mdash; the five shelves don't, because the lap
-does that job there.</p>
-<p>3/4&Prime; wide &times; <b>3/16&Prime; deep</b>, through, centred
-<span class="mono">{frac(SLOT_FROM_END)}&Prime;</span> to
-<span class="mono">{frac(SLOT_FROM_END + T)}&Prime;</span> from either end. Bottom rail on
-its top face only; top rail on its bottom face only.</p>
-{figure(svg_rail(), raster=False, cap="The end rail carries three cuts: a rabbet at each end where the stile lands, and one shallow housing for the divider. It is otherwise the same blank as a shelf.")}
-{figure(joint, "The corner: the stiles run the full height and the end rails land in a 1/4&Prime; rabbet, which is the same cut as a housing, just run off the end of the board.")}"""))
+        steps.append(step(10, "Dry fit twice, then pre-sand the interior", f"""
+<p>Slide the divider horizontally forward into the {ROWS-1} shelves, check the
+{frac(OPENING_W)} &times; {frac(OPENING_H)}&Prime; openings, then dry-fit the full
+carcass and check diagonals. Disassemble and sand interior faces 120 &rarr; 220 before
+gluing.</p>
+{figure(egg, "Horizontal slide: divider enters from the back and travels forward.")}
+{figure(svg_square(), raster=False, cap="Compare both diagonals before gluing.")}"""))
 
-    steps.append(step(10, "Dry fit &mdash; twice", f"""
-<p><b>First just the egg crate.</b> Stand the five shelves up in order, line the divider
-up behind them with its notches on the shelves, and <b>push it forward
-{frac(LAP_DEPTH)}&Prime; until everything is flush.</b> It goes together by hand and
-stands square on its own.</p>
-{figure(egg, "The only motion that works. The shelf slots open toward the back and the divider's notches open toward the front, so the two engage by sliding along the depth axis &mdash; divider in from the back, travelling forward.")}
-<div class="callout"><span class="k">The divider cannot drop in from above</span>
-<p>It is full depth everywhere except at its five notches, and a full-depth section
-can't pass a shelf &mdash; the shelf's slot only removes the back half. Assemble the grid
-with a horizontal slide, never a vertical drop.</p></div>
-<p>Measure the openings while it's dry; they should all be {frac(OPENING_W)} &times; {frac(OPENING_H)}&Prime;.</p>
-<p><b>Then the whole carcass</b>, dry, no glue.</p>
-{figure(svg_square(), raster=False, cap="The only check that catches a racked case. Measure corner to corner both ways; if the numbers differ, push on the long diagonal until they agree.")}
-<p>Fix problems now. Once glue is on twelve housings you have minutes, not hours.</p>"""))
+        steps.append(step(11, "Glue up, in two stages", f"""
+<p>Use <b>Titebond Extend or liquid hide glue</b>. Stage 1: glue the egg crate front-down
+on a flat bench with the dry taped stiles slipped on while it cures. Stage 2: glue all
+{2*(ROWS+1)} stile housings and both 3/16&Prime; end-rail divider housings, clamp with
+cauls, check diagonals, and wipe squeeze-out.</p>
+{figure(expl, "Stage 2 carcass assembly.")}
+{figure(svg_clamping(), raster=False, cap="Clamp at every housing with cauls down both stiles.")}"""))
 
-    steps.append(step(11, "Glue up, in two stages", f"""
-<p>Do it in two stages. Landing fourteen housings and ten lap joints in one go is the
-most stressful glue-up in the project, and it is avoidable. Use <b>Titebond Extend or
-liquid hide glue</b> &mdash; you want the open time.</p>
-<p><b>Stage one &mdash; the egg crate on its own.</b> Glue the ten lap faces lightly, slide
-the divider forward into the shelves as you did dry, square it up, clamp lightly and let
-it cure. You now have one rigid grid instead of six loose parts.</p>
-<p><b>Stage two &mdash; the carcass.</b></p>
-{figure(expl, "One stile flat on the bench; the two end rails and the cured egg crate into their housings; the second stile lowered onto all seven shelf ends at once.")}
-<ul class="tight">
-<li>Thin glue in the housing, not on the shelf end &mdash; less squeeze-out to clean.</li>
-</ul>
-{figure(svg_clamping(), raster=False, cap="Clamp at every housing, with a caul down each stile. A clamp bearing straight on the stile closes the joint beside it and much less four inches away; the caul is what carries the pressure between them.")}
-<ul class="tight">
-<li>Check the diagonals and rack it square before the glue grabs.</li>
-<li>Wipe squeeze-out inside the cells now. Dried glue blocks finish and shows as pale
-patches.</li>
-</ul>
-<p>Leave it overnight.</p>"""))
-
-    if DOCS:
         steps.append(step(12, "Finish", f"""
-<p>No base and no legs &mdash; it sits flat. That is one whole operation you do not have
-to do on your first piece.</p>
+<p>No base and no legs &mdash; it sits flat.</p>
 <ul class="tight">
-<li>Sand 120 &rarr; 180 &rarr; 220. Break every sharp edge, especially the front edges
-of the cells, which get touched constantly.</li>
-<li>Vacuum, then wipe with a barely damp cloth and let it dry.</li>
-</ul>
-<div class="callout"><span class="k">Oil will turn pine orange</span>
-<p>This single choice decides whether it reads as considered or as a hardware-store
-shelf. Oil and oil-based varnish amber pine badly and blotch it. Use a <b>water-based
-clear</b>, a white or liming wax, or the traditional soap or lye finish that keeps
-nordic pine pale.</p></div>
-<p>If it sits on a closet floor, put a couple of thin strips underneath to keep it off
-the deck &mdash; dust and damp both find end grain first.</p>"""))
+<li>Flush any proud joint edges, sand exterior faces 120 &rarr; 180 &rarr; 220, and break
+every remaining sharp edge.</li>
+<li>Use a <b>water-based clear</b>, white wax, or soap finish &mdash; oil turns pine
+orange and blotches it.</li>
+</ul>"""))
+
     else:
-        steps.append(step(12, "Base, then finish", f"""
-{figure(base, "The legs spring straight off the underside on angled steel plates. No blocks &mdash; the bottom rail is 3/4&Prime; stock, so a bored tenon would break through it.")}
+        # ------------------------------------------------ wine rack (8 lean steps)
+        steps.append(step(1, "Rough-crosscut, then rip to 9&Prime; width", f"""
+<p>Check usable defect-free length inside any end checks on both 7-foot boards first
+(151-3/8&Prime; net parts out of 168&Prime; &mdash; zero spare for a miscut shelf).
+<b>Rough-crosscut into ~20&ndash;30&Prime; blanks first</b> so every rip sits comfortably
+under the 55&Prime; rail with full lead-in/out &mdash; and keep the horizontals grouped
+in 2- and 3-shelf blanks so you aren't trying to rip tiny 9-1/4&Prime; squares. Each
+blank includes +1/2&Prime;&ndash;1&Prime; oversize for squaring both ends in Step 2,
+leaving all leftover contiguous at the far end:</p>
+{figure(svg_roughcut(), "First 6 rough crosscuts (3 per board). Hook the tape on the clean left end, mark the dashed positions, rough-cut, then rip all six blanks to 9 in.", raster=False)}
+<p><b>Track-saw rules for every cut in this build:</b> good face <b>UP</b>, 2 mm scoring
+pass before full depth, over a flat sacrificial backer, with <b>caliper-matched 4/4 pine
+supports</b> beside the walnut (shim or plane flush so the rail cannot lift or rock).</p>
+<p>Straight-line one edge of each blank, then rip every blank to <b>{frac(DEPTH)}&Prime;</b>
+using <b>two identical spacer sticks</b> cut to <span class="mono">({frac(DEPTH)}&Prime;
+&minus; rail width)</span> between the reference edge and the back of the rail. Verify
+blanks match with calipers, and <b>save the long edge rip offcuts</b> for dado test-fits.</p>
+{figure(svg_rip_tracksaw(), "Rip to one uniform width with the rail on the keeper side and the same two spacer sticks on every blank.", raster=False)}"""))
+
+        steps.append(step(2, "Crosscut to length", f"""
+<p>Crosscut on the track saw against a fixed perpendicular fence and clamped stop block
+(or a tuned sliding mitre saw). Before touching walnut: run a <b>flip-and-butt 90&deg;
+test</b> on a {frac(DEPTH)}&Prime;-wide pine scrap, and <b>chamfer the stop block's
+bottom inside corner</b> so sawdust cannot pack in and lengthen later cuts.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Part</th><th>What</th><th>Qty</th><th>Size (in)</th></tr></thead>
+<tbody>{rows}</tbody></table></div>
+{figure(svg_cutlayout(), raster=False, cap="2 &times; 7 ft (84 in) layout: both stiles on Board 1 for matched grain. If Board 1 has deeper end checks, swap one stile with the divider for ~7-1/2 in spare on both boards.")}
+<p>Cut all {ROWS+1} B horizontals at one stop setting. Label each part on an inside face
+and mark its <b>FRONT</b> edge.</p>"""))
+
+        steps.append(step(3, "Dial in the bushing jig &amp; test cuts", f"""
+<p>Caliper your walnut's actual thickness (often 0.72&ndash;0.74&Prime;) and fit the
+<b>1/2&Prime; straight bit (1/2&Prime; shank)</b> with the <b>3/4&Prime; OD bronze guide
+bushing</b> at full RPM (~25,000). Sandwich a walnut edge rip offcut + calibrated
+1/4&Prime; aluminium bar shim between the jig rails (tape layers onto 6 mm bar stock as
+needed) and lock the knobs over fender washers.</p>
+{figure(svg_bushing_jig(), "3/4 in guide bushing + 1/2 in straight bit: rail gap = actual stock + 1/4 in, and plunge depth steps freely for both housings and through-slots.", raster=False)}
 <ul class="tight">
-<li>Glue a <b>3/4 &times; 1-1/2 cleat</b> along the front and back edges of the bottom
-cell floor, inside. It doubles the screw purchase and is invisible from outside.</li>
-<li>Screw the plates to the underside, set in 3/8&Prime; from the edges, each rotated
-<b>45&deg; in plan</b> so its angle leans out toward the nearest corner.</li>
-<li>Screw in the legs. If it rocks, trim the long foot <b>flat and parallel to the
-floor</b> &mdash; not square to the leg.</li>
-<li>Sand 120 &rarr; 180 &rarr; 220, breaking every sharp edge. Hardwax oil or wiping
-varnish, two or three thin coats.</li>
-</ul>
-<p>Cherry keeps darkening for about a year. That's normal, and it's the good part.</p>"""))
+<li><b>Scrap check first:</b> rout a test dado in pine/MDF and check squareness and fit
+with a walnut edge rip offcut.</li>
+<li><b>Walnut end-offcut check last:</b> cut one 1/4&Prime; dado and one lap crossing
+stopped at <b>{frac(LAP_STOP)}&Prime;</b> on both halves. Confirm firm hand-pressure fit
+(no mallet &mdash; walnut splits where pine crushes) and flush front/back edges, then
+leave the jig width locked for the rest of the build.</li>
+</ul>"""))
+
+        steps.append(step(4, "Rout the stiles &amp; end rails", f"""
+<p><b>Stiles (A &times;2) &mdash; 1/4&Prime; deep in two light passes.</b> Gang both
+stiles side by side, inner faces up, bottom ends flush against a common stop. Clamp a
+same-thickness scrap flush against each end when routing the 0 and
+{frac(STILE_DADO[-1])}&Prime; rabbets so the router cannot tip or blow out the edge.</p>
+{figure(svg_stile(), "Housing lower edges measured from the bottom end; 0 and 28-1/2 in run off the ends as rabbets.", raster=False)}
+{figure(jp, "Gang-routing both stiles keeps every shelf level left to right.")}
+<p><b>End rails (2 of the B blanks) &mdash; drop depth to 3/16&Prime;.</b> Rout one
+centred through-housing (<span class="mono">{frac(SLOT_FROM_END)}&Prime;</span> to
+<span class="mono">{frac(SLOT_FROM_END + T)}&Prime;</span>) on the <b>top</b> face of
+the bottom rail and the <b>bottom</b> face of the top rail. <b>Leave the rail ends plain
+and square</b> &mdash; only the stiles are rabbeted.</p>
+{figure(svg_rail(), raster=False, cap="One cut per end rail (3/16 in divider housing on the inner face); plain square ends seat into the stile rabbets.")}
+{figure(joint, "Corner assembly: plain square end rail dropping onto the 1/4 in stile rabbet.")}"""))
+
+        steps.append(step(5, "Rout the ten lap slots", f"""
+<p>Same jig width, routed all the way through in <b>3&ndash;4 stepped depth passes</b>
+(~3/16&Prime; per pass) over a flat sacrificial backer. Set the rail stop block to
+<b>{frac(LAP_STOP)}&Prime;</b> (<span class="mono">DEPTH / 2 + 1/4&Prime;</span> bit
+radius) on <b>both</b> the shelves and the divider &mdash; the straight slot walls reach
+the {frac(LAP_DEPTH)}&Prime; midpoint cleanly with no chiseling, and the extra 1/4&Prime;
+pocket stays completely hidden inside the crossing core.</p>
+{figure(svg_slots(), "Shelves slotted from the BACK edge; divider slotted from the FRONT.", raster=False)}
+<div class="tablewrap"><table>
+<thead><tr><th>Part</th><th>Enter from</th><th>Position (lower / nearer edge)</th></tr></thead>
+<tbody>
+<tr><td>5 shelves</td><td class="n">BACK</td>
+<td class="n">{frac(SLOT_FROM_END)} to {frac(SLOT_FROM_END + T)} from either end (one fixed stop)</td></tr>
+<tr><td>1 divider</td><td class="n">FRONT</td>
+<td class="n">Transfer directly from a routed stile (nominal: {", ".join(frac(v) for v in DIV_SLOTS)})</td></tr>
+</tbody></table></div>
+<p><b>Transfer divider marks directly:</b> dry-fit the bottom rail into one stile, seat
+the divider in its 3/16&Prime; housing, and knife-mark all five shelf lower edges off the
+stile dadoes. That absorbs any thickness variance under 0.750&Prime;.</p>"""))
+
+        steps.append(step(6, "Dry fit &amp; pre-sand interior", f"""
+<p>Slide the divider horizontally forward from the back into the five shelves (it cannot
+drop in from above), verify the {frac(OPENING_W)}&Prime; square openings, then dry-fit
+the whole carcass and check both front diagonals.</p>
+{figure(egg, "Horizontal engagement along the depth axis.")}
+{figure(svg_square(), raster=False, cap="Compare both diagonals and fix any tight fit before glue.")}
+<p><b>Pre-sand before glue-up:</b> disassemble, sand all <b>inside</b> cell faces
+120 &rarr; 180 &rarr; 220 (wear a respirator for walnut), and lightly ease the inside
+front edges with your No. 4 plane, 45&deg; chamfer bit, or 220 grit. Keep all dado,
+rabbet, and lap glue faces crisp and bare.</p>"""))
+
+        steps.append(step(7, "Glue up in two stages", f"""
+<p>Use <b>Titebond Extend or liquid hide glue</b>.</p>
+<p><b>Stage 1 &mdash; egg crate:</b> lightly glue the 10 lap cheek walls, slide together,
+and register the front edges <b>face-down on a flat bench</b> (the {frac(LAP_STOP)}&Prime;
+over-cut slots have no flat bottom butt stop). Slip the <b>unglued stiles</b> onto the
+shelf ends (tape/wax paper in the dadoes) while it cures so the grid stays twist-free at
+exact stile pitch.</p>
+<p><b>Stage 2 &mdash; carcass:</b> apply thin glue inside all 14 stile housings <b>and
+both 3/16&Prime; end-rail divider housings</b>, seat the end rails and cured egg crate
+into one stile, lower the second stile on top, clamp across all seven housings with cauls,
+check diagonals, wipe squeeze-out immediately, and cure overnight.</p>
+{figure(expl, "Stage 2 assembly order.")}
+{figure(svg_clamping(), raster=False, cap="Cauls down both stiles; your 24 in &amp; 12 in F-clamps plus 24 in quick-release clamps cover every housing.")}"""))
+
+        steps.append(step(8, "Make the four tapered square walnut legs", f"""
+<p>Start with four <b>1-1/2&Prime; &times; 1-1/2&Prime; &times; 12&Prime; kiln-dried walnut
+turning blanks</b> (or 6/4 S2S walnut ripped square). Clean up the four faces square to
+<b>{frac(SQ_TOP)}&Prime;</b> with your Stanley No. 4 plane and crosscut to
+<b>10-3/4&Prime;</b> (extra 3/4&Prime; at the foot for final floor trimming). Leave the
+top end dead square at <b>90&deg;</b> &mdash; never bevel the top; the angled plate
+supplies the splay.</p>
+{figure(svg_scandi_leg(), "Shop-made tapered chamfered square walnut leg: 90-degree square top for the hanger bolt, 9/32 in taper per face, and lightly eased corners.", raster=False)}
+<ol class="tight">
+<li><b>Drill the hanger-bolt holes FIRST, while the blanks are still square.</b> Mark the
+center of each 90&deg; top end, drill a plumb pilot hole (~1/4&Prime; in walnut for a
+5/16&Prime; / M8 bolt), and drive the wood-screw end of the hanger bolt in using two
+jammed nuts on the machine-thread end (leave ~3/8&ndash;1/2&Prime; of machine thread
+exposed). Ignore the spare insert nuts included in generic Amazon kits.</li>
+<li><b>Mark all four legs identically:</b> lock your combination square at <b>9/32&Prime;</b>,
+mark the centered <b>{frac(SQ_BOT)}&Prime;</b> foot square on all four bottoms, and rule
+sharp pencil lines up to the top corners on all 16 faces.</li>
+<li><b>Hand-plane all four faces with your Stanley No. 4</b> (never rip 10&Prime; sticks
+lengthwise on a mitre saw). Use progressive strokes &mdash; bottom 3&Prime;, then 6&Prime;,
+then 8&Prime;, then full 10&Prime; &mdash; stopping as the shaving splits your pencil
+line on both edges. Check flatness with your square blade and match all four feet with
+calipers.</li>
+<li><b>Ease the four corners:</b> take 2&ndash;3 light strokes along each long corner
+with your No. 4 plane (or a light 45&deg; chamfer pass) for a crisp <b>1/16&ndash;3/32&Prime;</b>
+chamfer so the arrises read refined and resist chipping.</li>
+</ol>"""))
+
+        steps.append(step(9, "Mount base &amp; finish", f"""
+{figure(base, "Compact matte-black angled steel plates screwed straight into the 3/4 in walnut bottom rail (no interior cleats).")}
+<ul class="tight">
+<li><b>Mount the 48&ndash;50 mm (~2&Prime;) matte-black angled plates directly to the
+bottom rail (no cleats):</b> thread a hanger bolt halfway into a plate, hold it under a
+corner, and rotate it (usually <b>45&deg;</b> in plan) until the bolt leans straight
+toward the nearest corner. Keep all mounting screws past the 1/2&Prime; stile end-grain
+strip onto the bottom rail's face grain.</li>
+<li><b>Check screw length before driving:</b> measure the kit's included screws against
+the 3/4&Prime; bottom rail and swap to <b>#8 &times; 3/4&Prime;</b> wood screws if the
+kit includes longer ones so tips stop ~1/8&Prime; shy of the bottom cell floor. Pre-drill
+and drive snug without over-torquing. <i>(If building a softer pine carcass instead of
+walnut, use flush 1/2&Prime; knife-thread inserts.)</i></li>
+<li>Spin on the legs, stand the rack on a flat floor, and trim the feet <b>flat and
+parallel to the floor</b> (~10&ndash;12&deg; on the mitre saw, clamped to the fence, or
+with a hand plane) so all four sit dead solid.</li>
+<li>Flush any proud stile ends with your No. 4 plane, sand exterior faces 120 &rarr; 180
+&rarr; 220, ease remaining outer edges, and apply 2&ndash;3 thin coats of hardwax oil or
+wiping varnish.</li>
+</ul>"""))
 
     BLURB = (f"""<p>Ten cells sized so letter and A4 sit flat with the long edge
 left to right &mdash; which is the trick that lets {frac(DEPTH)}&Prime; boards hold
 11&Prime; paper. The five shelves are housed into the stiles, the interior grid is a
 half-lapped egg crate, and the end rails land in a rabbet.</p>
 <p>It is the same joinery as the walnut wine rack at a different scale, which is exactly
-why it is the right thing to build first.</p>""" if DOCS else """<p>The five shelves are
-housed into the stiles. The interior grid is a half-lapped egg crate &mdash; one
-continuous divider notched into the shelves where they cross. At the top and bottom the
-rails land in a rabbet, so the outside of the case shows nothing but two continuous
-vertical lines.</p>""")
+why it is the right thing to build first.</p>""" if DOCS else """<p>Five shelves housed
+into full-height stiles, a half-lapped egg-crate divider, and plain square end rails
+seated in 1/4&Prime; stile rabbets on shop-made tapered walnut legs.</p>""")
 
-    LEGS_SECTION = "" if DOCS else f"""<section class="step" style="border-top-width:2px">
-<div class="num-badge" style="color:var(--accent);background:transparent;border:1px solid var(--accent)">ALT</div>
+    LEGS_SECTION = ""
+
+    RISKS_SECTION = f"""<section class="step" style="border-top-width:2px">
+<div class="num-badge" style="color:var(--warning);background:transparent;border:1px solid var(--warning)">!</div>
 <div class="step-body">
-<h2>Variant &mdash; shop-made pine square legs</h2>
-<p>Instead of bought turned legs, you can make four slender tapered square pine
-legs ({frac(SQ_TOP)}&Prime; tapering to {frac(SQ_BOT)}&Prime;) and mount them
-with the <b>same 8&deg; angled steel plates and hanger bolts</b> as the walnut
-build. Using the plates keeps the underside completely open &mdash; no apron
-rails, no glue blocks, and no compound-angle top shoulder cuts.</p>
-{figure(spine, "The rack in pine with shop-made splayed tapered square legs on angled steel plates.")}
+<h2>Common setup problems</h2>
+<p>Check these points during dry assembly.</p>
+<ol class="risks">
+<li><b>Boards not all the same width.</b> Shelves sit proud or shy at the front.</li>
+<li><b>Housings cut to nominal 3/4&Prime; instead of actual thickness.</b> Sloppy joints throughout.</li>
+<li><b>Stiles routed separately.</b> Shelves land at different heights left to right.</li>
+<li><b>Rabbetting the end rails by mistake.</b> Only the stiles carry end rabbets.</li>
+<li><b>Lap slots cut from the wrong edge.</b> Shelves from the back, divider from the front.</li>
+</ol>
+</div></section>""" if DOCS else ""
 
-<h3>Stock</h3>
-<p>Start with clear straight-grained pine milled to {frac(SQ_TOP)}&Prime; square
-(laminate two strips of {frac(T)}&Prime; board and plane to {frac(SQ_TOP)}&Prime;,
-or trim a straight nominal 2&times;2 slightly). Leave the top end cut dead square
-at 90&deg; &mdash; the mounting plate supplies the {SQ_SPLAY:.0f}&deg; splay.</p>
-
-<h3>Taper all four faces equally</h3>
-{figure(svg_scandi_leg(), "Continuous four-face taper from 1-3/8 in at the square top shoulder to 3/4 in at the foot, with a centred 5/16 in hanger bolt.", raster=False)}
-<p>Mark 5/16&Prime; in from each edge at the foot and taper continuously from top
-to bottom on all four faces with a track saw tapering sled or a hand plane.
-Ease every long arris lightly afterwards &mdash; pine dents easily and crisp
-corners chip when the rack is moved.</p>
-
-<h3>Mounting on the angled plates</h3>
-{figure(sbase, "The same 8-degree angled steel mounting plates used on the walnut build, with nothing between the legs.")}
-<p>Bore a centred pilot hole straight into the square top of each leg and drive
-in a 5/16&Prime; hanger bolt. Screw the four plates to the underside of the
-bottom rail (reinforced inside the bottom cells with the same hidden cleats from
-step 12), spin the legs on, and trim the feet <b>flat and parallel to the
-floor</b> so all four sit without rocking.</p>
-</div></section>"""
+    boards = pack_boards()
+    material_chip = (f'{len(boards)} &times; {int(BOARD_LEN//12)} ft boards '
+                     f'({int(len(boards)*BOARD_LEN//12)} linear ft)'
+                     if not DOCS else f'~{MATERIAL_FT:.0f} linear ft')
 
     # Has to follow the piece: this is the browser tab, and it is the name the
     # published page carries around.  Both guides went out called "Wine Rack".
@@ -1157,42 +1492,25 @@ floor</b> so all four sit without rocking.</p>
     <li class="chip">Finished <b>{frac(W)} &times; {frac(DEPTH)} &times; {frac(OVERALL_H,8)} in</b></li>
     <li class="chip">Cells <b>{frac(OPENING_W)} &times; {frac(OPENING_H)} in</b></li>
     <li class="chip">Stock <b>{P["stock"]}</b></li>
-    <li class="chip">Material <b>~{MATERIAL_FT:.0f} linear ft</b></li>
+    <li class="chip">Material <b>{material_chip}</b></li>
   </ul>
 </header>
 
-{figure(hero, "The piece as designed: stiles running full height, an egg-crate interior, and bought legs on angled plates.")}
+{figure(hero, "Stiles running full height, egg-crate interior, and splayed tapered legs on angled plates.")}
 
 <h3>What it is</h3>
 {BLURB}
 
-{figure(svg_elevation(), "Front elevation. The case is 29-1/4&Prime;; the legs set the rest of the height, so buy them first.", raster=False)}
+{figure(svg_elevation(), "Front elevation (29-1/4 in carcass; 10 in legs set overall height to ~39-1/2 in).", raster=False)}
 
 {"".join(steps)}
 
 {LEGS_SECTION}
 
-<section class="step" style="border-top-width:2px">
-<div class="num-badge" style="color:var(--warning);background:transparent;border:1px solid var(--warning)">!</div>
-<div class="step-body">
-<h2>Common setup problems</h2>
-<p>Check these points during dry assembly.</p>
-<ol class="risks">
-<li><b>Boards not all the same width.</b> Shelves sit proud or shy at the front. Fixed in
-step 2, nowhere else.</li>
-<li><b>Housings cut to nominal 3/4&Prime; instead of your real thickness.</b> Sloppy joints
-throughout. Step 4.</li>
-<li><b>Stiles routed separately.</b> Shelves land at slightly different heights left to
-right and the whole grid looks off. Step 7 &mdash; clamp them together.</li>
-<li><b>Lap slots cut from the wrong edge.</b> The grid won't assemble. Step 8.</li>
-<li><b>Rushing the glue-up.</b> Long-open-time glue, and dry fit twice.</li>
-</ol>
-</div></section>
+{RISKS_SECTION}
 
 <footer>
-<p>Allow separate sessions for preparing stock, making jigs, cutting joints,
-glue-up and finishing. Follow the glue and finish manufacturers' curing times.</p>
-<p>Check the current model and your material sizes before cutting.</p>
+<p>Check the current model and your actual board dimensions before cutting.</p>
 </footer>
 </div>
 <script>{JS}</script>

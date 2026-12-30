@@ -71,28 +71,32 @@ board foot, whether they rip to width and the up-charge, minimum order, turnarou
 
 ---
 
-## 2. Legs and mounting hardware
+## 2. Leg blanks and angled mounting plates
 
-Buy — do not attempt to turn these. Requires a lathe.
+Shop-made solid walnut legs (hand-planed slender chamfered square taper with
+a No. 4 plane) avoid paying ~CA$165+ shipping for true solid-walnut turned legs
+and avoid "walnut finish" stained beech fakes.
+
+### Walnut leg stock (pick one)
+
+| Option | Size | Qty | Notes |
+|---|---|---|---|
+| **Turning blanks (easiest — zero ripping)** | `1-1/2" × 1-1/2" × 12"` kiln-dried black walnut | 4 blanks | Cleans up at `1-1/4"` sq; e.g. Barrington Hardwoods 4-pack on Amazon.ca (`B07MLXQQ87`) or William Wood-Write (`penblanks.ca`) |
+| **Local hardwood yard shorts bin** | `6/4` S2S black walnut (`~1-1/4"`–`1-5/16"` actual) | ~1.5–2 bd ft | E.g. ~24"–28" × 5"–6" short board or 4 ft × 2" strip; match rip width to actual S2S thickness |
+
+### Angled mounting plates & hanger bolts
 
 | Spec | Value |
 |---|---|
-| Style | Mid-century tapered, round |
-| Length | **10"** preferred (gives 39-1/2" overall). 12" acceptable (41-1/2") |
-| Top diameter | ~1-1/2" |
-| Foot diameter | ~7/8" |
-| Ferrule | Brass foot cap, ~7/8" ID — included or bought separately |
-| Mounting plate | **Angled, 8° or 10°.** Steel, ~2-3/8" square, with hangar bolt |
-| Quantity | 4 legs, 4 plates, 4 hangar bolts, 4 ferrules |
-| Material | Walnut preferred; beech or maple acceptable if stainable |
+| Footprint | Compact **`48 × 48 mm` (`1.89"`)** to **`2" × 2"` (`50 mm`)** square — hides deeper in shadow than `2-7/16"` plates |
+| Splay angle | **`10°`–`12°`** (angled — **never** flat `0°`) |
+| Finish | **Matte black** preferred (or spray zinc plates matte black so they disappear under dark walnut) |
+| Thread & bolts | Matching **`5/16"-18`** or **`M8`** hanger bolts included (ignore the spare insert nuts bundled in generic kits) |
+| Verified kits | Swpeet Black `48 × 48 mm` `12°` 8-pack (Amazon.ca `B08JP82ZN4`); Anwenk `2" × 2"` `11°` 4-pack (`B071DJQFY5`); RONA Waddell #2752 (`2-7/16"`, item `3794015`) |
 
-**Critical:** the plates must be **angled**, not flat. Many sellers ship 0° flat
-plates by default and sell angled ones separately. An 8° and a 10° plate change
-the finished height by less than 1/10" — either is fine, but note which, because
-the CAD model has a parameter for it.
-
-**Report back:** exact leg length, top and foot diameters, plate angle, whether
-ferrules and bolts are included, price per set of 4.
+**Critical:** check the kit's included mounting screws against your `3/4"` bottom
+rail — swap to **`#8 × 3/4"`** wood screws if the kit ships with `7/8"` or `1"`
+screws so no tips poke through the bottom cell floor.
 
 ---
 
@@ -101,7 +105,7 @@ ferrules and bolts are included, price per set of 4.
 | Item | Spec | Qty |
 |---|---|---|
 | Wood glue | **Long open time** — Titebond II/III Extend, or liquid hide glue (Old Brown Glue, Titebond Liquid Hide). Standard Titebond II is too fast for a 14-joint glue-up | 8–16 oz |
-| Screws | #8 × 5/8" wood screws, for the leg plates | 20 (16 + spares) |
+| Screws | #8 × 3/4" wood screws, for the leg plates into 3/4" walnut (confirm protrusion stops ~1/8" shy of bottom cell floor) | 20 (16 + spares) |
 | Sandpaper | 120, 180, 220 grit | a few sheets each |
 | Finish | Hardwax oil (Osmo Polyx, Rubio Monocoat) **or** wiping varnish (Arm-R-Seal, Waterlox) | smallest can |
 
@@ -113,18 +117,13 @@ Confirm the screw length against the actual plate thickness once chosen.
 
 | Item | Spec | Notes |
 |---|---|---|
-| **Pattern bit** (top-bearing straight bit) | **1/2" diameter**, bearing OD **equal to** the cutter OD, cutting length ~1", shank to match the router collet | For the 14 housings. The equal bearing makes the cut reproduce the template one-to-one, so the jig can be set with a piece of the actual shelf stock — no measuring |
-| Straight or spiral upcut bit | **1/2" diameter**, cutting length **≥ 1"** | For the 10 lap slots, which are through-cuts guided by a straightedge rather than a template. Not a 3/4" bit |
-| Clamps | **6, opening to 18"** — F-style bar or quick-grip trigger | The glue-up clamps across the case width: 10-1/4 plus 1-1/2 of cauls = 11-3/4 needed, so 12" is the hard minimum and tight. Six puts one at nearly every housing. Beware: some "12-inch" clamps quote bar length, not jaw opening |
-| Plywood scrap | 3/4" for the housing template, 1/2" for other jigs | Template thickness must roughly equal bit cutting length minus housing depth |
-| Cauls | two straight strips, ~1 × 1-1/2 × 12" | Scrap. Spreads clamp pressure across all seven housings and stops the pads embossing the wood |
+| **Straight bit** | **1/2" diameter, 1/2" shank**, 2-flute carbide, cutting length ≥ 1" | Cuts every joint in the build (14 stile housings, 2 end-rail divider housings, and 10 stepped-pass through lap slots) |
+| **Guide bushing** | **3/4" OD** bronze bushing + 1/4" aluminium shim bar | Rides the adjustable two-fence MDF jig regardless of plunge depth (replaces a top-bearing pattern bit, which cannot step depth on 3/4" through-cuts) |
+| Clamps | **6–8, opening to ≥ 13"** — F-style bar and/or 24" quick-release | The glue-up clamps across the 10-1/4" case width plus cauls (~12–13" needed). Six to seven puts one at every housing |
+| MDF / plywood scrap | 3/4" MDF for the adjustable bushing jig rails; flat foam/MDF sacrificial backer + caliper-matched 4/4 pine rail supports | Rail supports keep the track saw flat and level when ripping and crosscutting |
+| Cauls | two straight strips, ~1 × 1-1/2 × 30" | Spreads clamp pressure evenly along both stiles |
 
-**Template stock:** 3/4" plywood or MDF for the housing jig. The thickness has to
-roughly equal (bit cutting length − housing depth) so the bearing rides on the
-template; 1/2" is too thin with a 1" cutter.
-
-**Not needed:** dado stack. A table saw is used only to rip the boards to a single
-width (the buyer has access to one) — all the joinery is router work.
+**Not needed:** table saw, dado stack, or top-bearing pattern bit. The track saw handles ripping to uniform width and crosscutting to length; one 1/2" straight bit with a 3/4" guide bushing handles all joinery.
 
 ---
 

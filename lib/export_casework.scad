@@ -23,10 +23,17 @@ module leg_plate(sx, sy) {
     if (METAL) {
         metal_plate(sx, sy);
     } else if (PLATED) {
-        translate([px, py, -PLATE_T]) cube([MOUNT_XY, MOUNT_XY, PLATE_T]);
+        if (COMPACT_PLATE) {
+            cx = (sx < 0) ? LEG_CENTER_IN : W - LEG_CENTER_IN;
+            cy = (sy < 0) ? LEG_CENTER_IN : DEPTH - LEG_CENTER_IN;
+            translate([cx, cy, -PLATE_T_EFF/2]) rotate([0, 0, 45])
+                cube([MOUNT_XY, MOUNT_XY, PLATE_T_EFF], center = true);
+        } else {
+            translate([px, py, -PLATE_T_EFF]) cube([MOUNT_XY, MOUNT_XY, PLATE_T_EFF]);
+        }
         intersection() {
-            at_leg(sx, sy) cylinder(h = 3, d = SQUARE ? 1.20 : LEG_TOP_D_EFF);
-            translate([-60, -60, -60 - PLATE_T]) cube([120, 120, 60]);
+            at_leg(sx, sy) cylinder(h = 3, d = (SQUARE || OCTAG) ? 1.12 : LEG_TOP_D_EFF);
+            translate([-60, -60, -60 - PLATE_T_EFF]) cube([120, 120, 60]);
         }
     } else {
         difference() {
@@ -41,7 +48,8 @@ scale(UNIT) {
     else if (PART == "horiz")   horizontal(PART_I);
     else if (PART == "divider") dividers(PART_I);
     else if (PART == "leg")
-        if      (SQUARE) leg_square(LEG_CORNER[PART_I][0], LEG_CORNER[PART_I][1]);
+        if      (OCTAG)  leg_octagonal_plated(LEG_CORNER[PART_I][0], LEG_CORNER[PART_I][1]);
+        else if (SQUARE) leg_square(LEG_CORNER[PART_I][0], LEG_CORNER[PART_I][1]);
         else if (METAL)  leg_metal (LEG_CORNER[PART_I][0], LEG_CORNER[PART_I][1]);
         else             leg_wood  (LEG_CORNER[PART_I][0], LEG_CORNER[PART_I][1]);
     else if (PART == "blocks")

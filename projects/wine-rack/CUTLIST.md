@@ -5,8 +5,9 @@ Finished size **10-1/4" W × 9" D × 39-1/2" H** with 10" legs
 (carcass 29-1/4 high, the legs raise it 10-1/4). The leg length sets the
 height — see the table below.
 
-All carcass parts are 3/4" thick and a full 9" wide — the boards are used at
-full width, so there is no ripping at all. Every crosscut is 9" wide.
+All carcass parts are 3/4" thick and 9" wide — ripped from ~9-1/2" surfaced
+boards to one uniform width so every crosscut is 9" wide and every exposed front
+and back edge sits flush.
 
 ---
 
@@ -24,19 +25,17 @@ full width, so there is no ripping at all. Every crosscut is 9" wide.
 
 | # | Part | Qty | Size |
 |---|------|-----|------|
-| D | Angled leg top plate, 8° | 4 | steel, 2-3/8" square, hangar-bolt type |
-| E | Leg | 4 | turned from 1-3/4 sq × 12" blank |
-| F | Brass ferrule / foot cap | 4 | 7/8" ID |
+| D | Angled leg top plate, 10–12° + hanger bolt | 4 | matte-black steel, 48–50 mm (~2" sq), 5/16"-18 or M8 |
+| E | Tapered walnut leg (shop-made) | 4 | 1-1/4" → 11/16" × 10" chamfered sq (from 1-1/2" sq × 12" blanks) |
 
 ### Material to buy
 
 | | |
 |---|---|
-| 4/4 walnut, 9" wide, planed to 3/4" | **~18 linear feet** (12-1/2 ft net, ~13 bd ft with waste, plus 2 ft of offcut for test joints) |
-| 8/4 walnut for legs | 4 blanks 1-3/4 sq × 12" (~3 bd ft) |
-| Brass foot caps | 4, 7/8" ID |
-| 8° angled leg plates + hangar bolts | 4 sets |
-| #8 × 5/8" screws | 16, to fix the plates |
+| 4/4 walnut, ~9-1/2" wide, planed to 3/4" | **2 × 7 ft boards (14 linear ft)** tight minimum (151-3/8" net parts out of 168" — zero spare for a miscut shelf; buy ~18 linear ft if starting fresh and wanting extra test stock) |
+| Walnut leg blanks | 4 × **1-1/2" × 1-1/2" × 12"** kiln-dried turning blanks (or ~1.5–2 bd ft of `6/4` S2S walnut) |
+| Compact angled leg plates + hanger bolts | 4 sets, **48–50 mm (~2" sq)**, matte black, 10–12° splay |
+| #8 × 3/4" wood screws | 16, to fix the plates straight into the 3/4" walnut bottom rail (swap if kit screws are longer than 3/4") |
 
 Part B is the same blank seven times, so cut all seven at one stop-block
 setting. They are the parts that set the case width — if they differ, the case
@@ -82,11 +81,12 @@ open-ended slot — two saw cuts and knock the waste out — not a trench.
 
 | Cut | On | Where |
 |-----|----|-------|
-| Slot 3/4" wide × **4-1/2" deep**, in from the **back** edge, through the thickness | each of the 5 shelves | centred, **4-1/4" to 5"** from either end |
-| Slot 3/4" wide × **4-1/2" deep**, in from the **front** edge, through the thickness | the divider | 5 of them, see spacing below |
+| Slot 3/4" wide × **4-1/2" overlap** (rout to **4-3/4"** stop with 1/2" bit), in from the **back** edge, through the thickness | each of the 5 shelves | centred, **4-1/4" to 5"** from either end |
+| Slot 3/4" wide × **4-1/2" overlap** (rout to **4-3/4"** stop with 1/2" bit), in from the **front** edge, through the thickness | the divider | 5 of them, see spacing below (or transfer directly from routed stiles) |
 
 Divider slot positions, from the bottom end of the 28-1/8" divider to the
-**lower** edge of each slot:
+**lower** edge of each slot (for exact `T = 0.750"`; if actual stock is thinner,
+transfer directly off a routed stile with the bottom rail dry-fitted):
 
 ```
 4-3/16
@@ -96,8 +96,10 @@ Divider slot positions, from the bottom end of the 28-1/8" divider to the
 23-3/16
 ```
 
-Cut them a whisker fat — about 0.002" of fit clearance in the slot width —
-so the parts go together without forcing.
+Stopping both sets of router slots at **4-3/4"** (`DEPTH/2 + 1/4"` bit radius)
+pushes the straight slot walls cleanly to the 4-1/2" midpoint without chiseling
+the 1/4" rounded bit corners; the extra 1/4" pocket stays completely hidden
+inside the 3/4" × 3/4" crossing core.
 
 ### End rails (B) — divider housings
 
@@ -106,20 +108,31 @@ The two end rails still get a plain housing for the ends of the divider:
 Bottom rail top face only, top rail bottom face only. The five shelves get no
 divider housings at all — the lap does that job.
 
-### Legs (E) and plates (D) — buy these
+### Legs (E) and plates (D) — shop-made tapered square walnut
 
-Turning round tapered legs needs a lathe. Don't. Mid-century tapered legs with
-brass ferrules and angled mounting plates are a stock item, roughly $12-20 each,
-and are almost certainly what is in the reference photo. Buying them removes the
-hardest operation in the build and guarantees that part looks right.
+You can hand-plane four slender tapered square walnut legs in ~20 minutes with a
+Stanley No. 4 plane — no lathe needed, and it costs roughly half as much as
+buying true solid-walnut turned legs online.
 
-What to get: **10" tapered legs, ~1-1/2" dia at the top, with 8° angled top
-plates and hangar bolts.** Check the plates are the *angled* kind — plenty of
-sellers ship straight 0° plates by default.
-
-**Buy the legs first, then set `LEG_LENGTH` in the model** and read the
-resulting overall height off the console. The legs are the bought part, so they
-drive the height, not the other way round:
+- **Blanks:** 4 × `1-1/2" × 1-1/2" × 12"` kiln-dried walnut turning squares
+  (cleaned up square to `1-1/4"` and crosscut to `10-3/4"` with dead-square
+  **90° top ends**; never bevel the top — the plate carries the splay).
+- **Drill centered hanger-bolt pilot holes first** while the blanks are still
+  square, drive in the `5/16"` (or `M8`) hanger bolts leaving `~3/8"`–`1/2"` of
+  machine thread exposed, then plane all four faces (`9/32"` taper per face over
+  `10"`, from `1-1/4"` down to `11/16"`), and break the four long corners
+  lightly (`~1/16"`–`3/32"` chamfer).
+- **Plates:** compact **48–50 mm (`~2" sq`) matte-black angled steel plates
+  (`10°–12°`)** mounted straight to the `3/4"` walnut bottom rail with pre-drilled
+  `#8 × 3/4"` wood screws (verify kit screw length stops `~1/8"` shy of the
+  bottom cell floor). Rotate each plate (usually 45° in plan) so the hanger bolt
+  leans toward the nearest corner, keeping every screw past the `1/2"` stile
+  end-grain strip onto the bottom rail's face grain. No interior cleats are
+  needed in solid walnut — cleats shrink the bottom 4" cells and block wider
+  Burgundy/Champagne bottles. *(For a softer pine carcass, use flush `1/2"`
+  knife-thread inserts instead.)*
+- **Feet:** trim flat and parallel to the floor (`10°–12°`) at the end so all
+  four sit dead solid.
 
 | leg | overall height |
 |---|---|
@@ -127,22 +140,6 @@ drive the height, not the other way round:
 | **10"** | **39-1/2"** |
 | 12" | 41-1/2" |
 | 14" | 43-1/2" |
-
-An 8° or a 10° plate changes the height by less than 1/10", so take whichever
-you find. If the legs you get taper differently, set `LEG_TOP_D` and
-`LEG_BOT_D` to match.
-
-Trim the feet flat and parallel to the floor, not square to the leg — a splayed
-leg with a square-cut foot stands on an edge.
-
-The plates screw flat to the underside of the bottom rail with four #8 × 5/8"
-screws, set in 3/8" from the front, back and side edges. Orient each plate so
-its angle leans out toward the nearest corner, i.e. rotated 45° in plan.
-
-The bottom rail is 3/4" stock and 5/8" screws do not leave much thread, so glue
-a **3/4 × 1-1/2 walnut cleat** along the front and back edges of the bottom
-cell floor, on the inside. That doubles the screw purchase to 1-1/4" and is
-invisible from outside. A 3" bottle in a 4" cell still clears it.
 
 ---
 
@@ -152,18 +149,18 @@ invisible from outside. A 3" bottle in a 4" cell still clears it.
 case expands and contracts in the same direction at the same rate. There is no
 cross-grain conflict anywhere and you can glue every joint solid.
 
-**What is left to trench.** The egg crate removes most of the chisel work. All
-that is still a true housing is the 14 shelf/rail dadoes in the stiles (two of
-which are rabbets) and the two divider housings in the end rails. The 10 lap
-slots are open-ended: knife the shoulders, two saw cuts, knock the waste out,
-pare the bottom flat. For the dadoes that remain, knife the shoulders, saw both
-walls to depth against a clamped guide block, chisel the waste, flatten with a
-router plane. A trim router with a 3/4" straight bit and a shop-made T-square
-jig would still be the biggest time saver if you own one.
+**Router joinery.** One 1/2" straight bit (1/2" shank) with a 3/4" guide bushing
+in an adjustable two-fence jig cuts every joint in the piece: the 14 stile
+housings (including the two end rabbets), the 2 shallow 3/16" end-rail divider
+housings, and the 10 stepped-pass through lap slots (stopped at 4-3/4" so the
+1/2" bit radius clears the 4-1/2" midpoint cleanly).
 
-**Mitre saw.** Use it for the 9"-wide crosscuts, with a stop block — the seven
-B parts have to be identical. A 10" non-sliding saw will not cross 9"; you can
-cut from both faces, or use a handsaw and shooting board.
+**Track saw crosscuts and rips.** Break the 7 ft boards into rough blanks under
+~36" so every rip fits under the 55" track with full lead-in/out. Straight-line
+one edge, then rip every blank to 9" with two identical spacer sticks; crosscut
+the seven identical 9-1/4" horizontals against a fixed perpendicular fence and
+chamfered stop block, with caliper-matched pine 4/4 supports on both sides of
+the walnut. Use the 2 mm scoring pass first, good face up.
 
 **Bottle fit.** 4" square opening, 9" deep. A 3" bordeaux bottle has room to
 spare, a 3-1/2" burgundy still fits. An 11-3/4" bottle projects about 3" past
@@ -228,16 +225,30 @@ kind of joinery.
 
 ## Suggested order of work
 
-1. Mill all stock to 3/4", crosscut A, B and C to length.
-2. Cut the lap slots in the five shelves — gang all five, one setup.
-3. Cut the five lap slots in the divider C, and the divider housing in each end
-   rail.
-4. Cut the seven housings in each stile A, including the two end rabbets.
-5. Dry assemble the egg crate on the bench — divider plus five shelves — and
-   check it is square before it ever meets the stiles.
-6. Dry fit the whole carcass, then glue up: egg crate and rails into one stile,
-   second stile on top.
-7. Glue in the two screw cleats under the bottom cell.
-8. Screw on the plates D.
-9. Turn the legs E, fit the ferrules F, trim the feet flat to the floor.
-10. Finish. Oil or a wiping varnish suits walnut and this style.
+1. Rough-crosscut blanks under ~36", straight-line one edge, rip all blanks to
+   uniform 9" width on the track saw (save edge rip offcuts for dado test-fit),
+   and crosscut A, B, and C to length against a stop block.
+2. Dial in the adjustable bushing jig on pine/MDF scrap using a walnut edge rip
+   offcut, then confirm one dado and one 4-3/4" lap crossing on walnut end
+   offcuts.
+3. Gang-rout the seven 1/4"-deep housings in both stiles A (supporting both ends
+   with flush scrap for the end rabbets).
+4. Rout the 3/16"-deep centre divider housing in each end rail B (keep rail ends
+   plain and square — no rabbets).
+5. Transfer the five shelf slot positions directly from a routed stile onto
+   divider C, then rout all ten lap slots (5 shelves from back, 5 divider slots
+   from front) stopped at 4-3/4" in 3–4 depth passes.
+6. Dry assemble the egg crate, then dry fit the full carcass and check
+   diagonals. Disassemble and pre-sand all interior cell faces to 220 (and ease
+   inside front edges), leaving gluing surfaces bare.
+7. Glue up in two stages: egg crate first (registered front-down on a flat
+   surface, with dry taped stiles slipped on as an alignment fixture), then the
+   carcass (gluing all 14 stile housings plus both end-rail divider housings).
+8. Make the four tapered square walnut legs E (drill hanger-bolt holes first
+   while square, hand-plane `9/32"` per face from `1-1/4"` to `11/16"` with the
+   No. 4, and lightly chamfer the four long corners).
+9. Mount the compact matte-black angled plates D straight to the bottom rail
+   with pre-drilled `#8 × 3/4"` screws (keep screws past the `1/2"` stile strip),
+   spin on the legs, and trim the feet flat to the floor.
+10. Flush any proud stile ends with a smoothing plane, sand exterior faces, ease
+    remaining outer edges, and finish with hardwax oil or wiping varnish.
