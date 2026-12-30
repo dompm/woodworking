@@ -73,7 +73,7 @@ board foot, whether they rip to width and the up-charge, minimum order, turnarou
 
 ## 2. Leg blanks and angled mounting plates
 
-Shop-made solid walnut legs (hand-planed octagonal or chamfered square taper with
+Shop-made solid walnut legs (hand-planed slender chamfered square taper with
 a No. 4 plane) avoid paying ~CA$165+ shipping for true solid-walnut turned legs
 and avoid "walnut finish" stained beech fakes.
 
@@ -81,7 +81,7 @@ and avoid "walnut finish" stained beech fakes.
 
 | Option | Size | Qty | Notes |
 |---|---|---|---|
-| **Turning blanks (easiest — zero ripping)** | `1-1/2" × 1-1/2" × 12"` kiln-dried black walnut | 4 blanks | Cleans up at `1-5/16"` sq; e.g. Barrington Hardwoods 4-pack on Amazon.ca (`B07MLXQQ87`) or William Wood-Write (`penblanks.ca`) |
+| **Turning blanks (easiest — zero ripping)** | `1-1/2" × 1-1/2" × 12"` kiln-dried black walnut | 4 blanks | Cleans up at `1-1/4"` sq; e.g. Barrington Hardwoods 4-pack on Amazon.ca (`B07MLXQQ87`) or William Wood-Write (`penblanks.ca`) |
 | **Local hardwood yard shorts bin** | `6/4` S2S black walnut (`~1-1/4"`–`1-5/16"` actual) | ~1.5–2 bd ft | E.g. ~24"–28" × 5"–6" short board or 4 ft × 2" strip; match rip width to actual S2S thickness |
 
 ### Angled mounting plates & hanger bolts

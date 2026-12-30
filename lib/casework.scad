@@ -100,19 +100,21 @@ FERRULE_OS  = 0.02;   // brass proud of the wood
 LEG_MOUNT   = "plate";
 
 // ---------------- leg style ----------------
-//  "round"     turned, splayed, brass ferrules -- bought.
+//  "square"    shop-made slender chamfered square legs (1-1/4" -> 11/16"),
+//              mounted on compact ~2" (48-50 mm) angled matte-black steel plates.
 //  "octagonal" shop-made hand-planed 8-sided tapered legs (1-5/16" -> 3/4"),
-//              mounted on compact ~2" (48-50 mm) angled steel plates + hanger bolts.
-//  "square"    shop-made square legs tapering symmetrically on all four faces,
-//              mounted on the same angled steel plates + hanger bolts.
+//              mounted on the same compact angled steel plates.
+//  "round"     turned, splayed, brass ferrules -- bought.
 //  "metal"     bought black steel, splayed on flat 4-hole welded mounting plates
 //              with rounded black rubber foot caps.
-LEG_STYLE = "octagonal";
+LEG_STYLE = "square";
 
 OCT_TOP  = 1.3125;  // octagonal leg, across the flats at the top
 OCT_BOT  = 0.75;    // across the flats at the foot
-SQ_TOP   = 1.375;   // square leg, across the flats at the top
-SQ_BOT   = 0.75;    // at the foot
+SQ_TOP   = 1.25;    // slender chamfered square leg, across flats at top
+SQ_BOT   = 0.6875;  // 11/16" across flats at the foot (9/32" taper per face)
+SQ_CHAMF_TOP = 0.075;
+SQ_CHAMF_BOT = 0.05;
 SQ_INSET = 0.125;   // reveal when SQ_FRAME = false and LEG_MOUNT = "block"
 // Top section stays full square when using legacy glue blocks.
 SQ_STRAIGHT = 1.25;
@@ -156,13 +158,14 @@ METAL    = (LEG_STYLE == "metal");
 LEG_TOP_D_EFF = METAL ? 1.05 : LEG_TOP_D;
 LEG_BOT_D_EFF = METAL ? 0.55 : LEG_BOT_D;
 SQ_PLATED = SQUARE && !SQ_FRAME && (LEG_MOUNT == "plate");
+COMPACT_PLATE = OCTAG || SQ_PLATED;
 PLATED    = (LEG_MOUNT == "plate") && (!SQUARE || SQ_PLATED);
-MOUNT_XY  = METAL ? METAL_PLATE_XY : (OCTAG ? 2.00 : (PLATED ? PLATE_XY : BLOCK_XY));
-MOUNT_IN  = METAL ? 0.50 : (OCTAG ? 0.20 : MOUNT_INSET);
-PLATE_T_EFF = OCTAG ? 0.08 : PLATE_T;
-// Center distance from carcass edge to leg shoulder: for OCTAG, the 2" plate is
-// rotated 45 deg in plan so its diagonal is MOUNT_XY * sqrt(2).
-LEG_CENTER_IN = OCTAG ? (MOUNT_IN + MOUNT_XY * sqrt(2) / 2) : (MOUNT_IN + MOUNT_XY / 2);
+MOUNT_XY  = METAL ? METAL_PLATE_XY : (COMPACT_PLATE ? 2.00 : (PLATED ? PLATE_XY : BLOCK_XY));
+MOUNT_IN  = METAL ? 0.50 : (COMPACT_PLATE ? 0.20 : MOUNT_INSET);
+PLATE_T_EFF = COMPACT_PLATE ? 0.08 : PLATE_T;
+// Center distance from carcass edge to leg shoulder: compact 2" plates are
+// rotated 45 deg in plan so their diagonal is MOUNT_XY * sqrt(2).
+LEG_CENTER_IN = COMPACT_PLATE ? (MOUNT_IN + MOUNT_XY * sqrt(2) / 2) : (MOUNT_IN + MOUNT_XY / 2);
 // Framed/glue-block square legs butt directly under the case; plate-mounted
 // wood legs sit on the angled plate seat; welded steel legs meet a flat plate.
 MOUNT_H   = (SQUARE && !SQ_PLATED) ? 0
@@ -519,15 +522,24 @@ module leg_octagonal_plated(sx, sy) {
     }
 }
 
-// Plate-mounted square tapered leg: centered on the angled steel plate so the
-// plate carries the 8-degree splay and the top is a plain 90-degree crosscut.
+module chamf_sq_2d(w, c) {
+    polygon([
+        [-w/2 + c, -w/2], [ w/2 - c, -w/2],
+        [ w/2, -w/2 + c], [ w/2,  w/2 - c],
+        [ w/2 - c,  w/2], [-w/2 + c,  w/2],
+        [-w/2,  w/2 - c], [-w/2, -w/2 + c]
+    ]);
+}
+
+// Plate-mounted slender chamfered square tapered leg: centered on the angled
+// steel plate so the plate carries the 10-deg splay and the top is 90-deg square.
 module leg_square_plated(sx, sy) {
     color(WALNUT) difference() {
         at_leg(sx, sy) hull() {
-            translate([-SQ_TOP/2, -SQ_TOP/2, -0.02])
-                cube([SQ_TOP, SQ_TOP, 0.02]);
-            translate([-SQ_BOT/2, -SQ_BOT/2, -LEG_AXIS_L - SQ_OVER])
-                cube([SQ_BOT, SQ_BOT, 0.02]);
+            translate([0, 0, -0.02]) linear_extrude(height = 0.02)
+                chamf_sq_2d(SQ_TOP, SQ_CHAMF_TOP);
+            translate([0, 0, -LEG_AXIS_L - SQ_OVER]) linear_extrude(height = 0.02)
+                chamf_sq_2d(SQ_BOT, SQ_CHAMF_BOT);
         }
         below_floor();
     }
@@ -630,9 +642,9 @@ module base_round(explode = 0) {
             if (METAL) {
                 metal_plate(sx, sy);
             } else if (PLATED) {
-                color(OCTAG ? POWDER : STEEL) {
+                color(COMPACT_PLATE ? POWDER : STEEL) {
                     // flat base, screwed to the underside of the bottom rail
-                    if (OCTAG) {
+                    if (COMPACT_PLATE) {
                         cx = (sx < 0) ? LEG_CENTER_IN : W - LEG_CENTER_IN;
                         cy = (sy < 0) ? LEG_CENTER_IN : DEPTH - LEG_CENTER_IN;
                         translate([cx, cy, -PLATE_T_EFF/2]) rotate([0, 0, 45])
@@ -644,7 +656,7 @@ module base_round(explode = 0) {
                     // the angled seat: a wedge whose underside is square to
                     // the leg and whose top is flat against the plate
                     intersection() {
-                        at_leg(sx, sy) cylinder(h = 3, d = (SQUARE || OCTAG) ? 1.18 : LEG_TOP_D_EFF);
+                        at_leg(sx, sy) cylinder(h = 3, d = (SQUARE || OCTAG) ? 1.12 : LEG_TOP_D_EFF);
                         translate([-60, -60, -60 - PLATE_T_EFF]) cube([120, 120, 60]);
                     }
                 }

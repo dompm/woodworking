@@ -85,14 +85,14 @@ Use **Titebond Extend or liquid hide glue**.
 
 ---
 
-## 8. Make the four tapered walnut legs
+## 8. Make the four tapered square walnut legs
 
-Start with four **`1-1/2" × 1-1/2" × 12"` kiln-dried walnut turning blanks** (or `6/4` S2S walnut ripped square). Clean up the four faces square to **`1-5/16"`** with your Stanley No. 4 plane and crosscut to **`10-3/4"`** (extra `3/4"` at the foot for final floor trimming). Leave the top end dead square at **90°** — do not bevel the top; the angled plate supplies the splay.
+Start with four **`1-1/2" × 1-1/2" × 12"` kiln-dried walnut turning blanks** (or `6/4` S2S walnut ripped square). Clean up the four faces square to **`1-1/4"`** with your Stanley No. 4 plane and crosscut to **`10-3/4"`** (extra `3/4"` at the foot for final floor trimming). Leave the top end dead square at **90°** — do not bevel the top; the angled plate supplies the splay.
 
 1. **Drill the hanger-bolt holes FIRST while square:** mark the center of each 90° top end, drill a plumb pilot hole (`~1/4"` in walnut for a `5/16"` / `M8` bolt), and drive the wood-screw end of the hanger bolt in using two jammed nuts on the machine-thread end (leave `~3/8"`–`1/2"` of machine thread exposed). Set aside the spare insert nuts bundled in generic kits.
-2. **Mark all four legs identically:** lock your combination square at **`9/32"`**, mark the centered **`3/4"`** foot square on all four bottoms, and rule sharp pencil lines up to the top corners on all 16 faces.
+2. **Mark all four legs identically:** lock your combination square at **`9/32"`**, mark the centered **`11/16"`** foot square on all four bottoms, and rule sharp pencil lines up to the top corners on all 16 faces.
 3. **Hand-plane all four faces with your Stanley No. 4** *(never rip `10"` sticks lengthwise on a mitre saw)*. Use progressive strokes — bottom 3", then 6", then 8", then full 10" — stopping as the shaving splits your pencil line on both edges. Check flatness with your square blade and match all four feet with calipers.
-4. **Octagonal (recommended) or chamfered square:** for a light, nearly round mid-century profile, mark **`3/8"`** in from each edge at the top and **`7/32"`** at the foot on all four faces, then plane the four corners flat down to those lines *(optional: 5 minutes with shoe-shine strips of 120 → 220 sandpaper rounds the octagon completely)*. For crisp chamfered square legs instead, just break the four corners lightly (`~1/16"`–`3/32"`).
+4. **Ease the four corners:** take 2–3 light strokes along each long corner with your No. 4 plane (or a light 45° chamfer pass) for a crisp **`1/16"`–`3/32"`** chamfer so the arrises read refined and resist chipping.
 
 ---
 

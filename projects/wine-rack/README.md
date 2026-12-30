@@ -2,8 +2,8 @@
 
 12 bottles, 2 columns × 6 rows of 4" square openings.
 **10-1/4" W × 9" D × 39-1/2" H** on 10" legs. Shelves housed into the stiles,
-interior grid a half-lapped egg crate, four splayed shop-made octagonal walnut
-legs on compact angled steel plates.
+interior grid a half-lapped egg crate, four splayed shop-made tapered square
+walnut legs on compact angled steel plates.
 
 ![Walnut wine rack](renders/beauty_walnut.png)
 
@@ -35,11 +35,11 @@ openscad -D show_bottles=false lib/casework.scad
 
 ## Base options from one model
 
-| | Hand-planed octagonal (walnut / cherry) | Square wood (pine) | Bought steel (ash) |
+| | Tapered square (walnut / cherry) | Square wood (pine) | Bought steel (ash) |
 |---|---|---|---|
-| `LEG_STYLE` | `octagonal` (`round` for bought turned) | `square` | `metal` |
+| `LEG_STYLE` | `square` (`octagonal` / `round` also modeled) | `square` | `metal` |
 | `DEPTH` | 9 | **9.25** — 1×10 S4S actual width | 9 |
-| Legs | **made**: 1-5/16 oct tapering to 3/4, splayed 10&deg; | **made**: 1-3/8 sq tapering to 3/4 on all four faces, splayed 8&deg; | bought black steel, 1-1/16 to 9/16 taper, splayed 8&deg;, rubber caps |
+| Legs | **made**: 1-1/4 sq tapering to 11/16 (chamfered corners), splayed 10&deg; | **made**: 1-1/4 sq tapering to 11/16 on all four faces, splayed 10&deg; | bought black steel, 1-1/16 to 9/16 taper, splayed 8&deg;, rubber caps |
 | Leg fixing | compact 48&ndash;50 mm (~2&Prime;) angled matte-black plate + hanger bolt | angled steel plate + hanger bolt (open underside) | flat 4-hole welded mounting plate |
 | Overall height | 39-1/2 | 39-1/2 | 39-1/4 |
 | Lap slot depth | 4-1/2 (4-3/4 router stop) | 4-5/8 | 4-1/2 |

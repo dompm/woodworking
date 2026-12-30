@@ -26,7 +26,7 @@ and back edge sits flush.
 | # | Part | Qty | Size |
 |---|------|-----|------|
 | D | Angled leg top plate, 10–12° + hanger bolt | 4 | matte-black steel, 48–50 mm (~2" sq), 5/16"-18 or M8 |
-| E | Tapered walnut leg (shop-made) | 4 | 1-5/16" → 3/4" × 10" octagonal or chamfered sq (from 1-1/2" sq × 12" blanks) |
+| E | Tapered walnut leg (shop-made) | 4 | 1-1/4" → 11/16" × 10" chamfered sq (from 1-1/2" sq × 12" blanks) |
 
 ### Material to buy
 
@@ -108,22 +108,20 @@ The two end rails still get a plain housing for the ends of the divider:
 Bottom rail top face only, top rail bottom face only. The five shelves get no
 divider housings at all — the lap does that job.
 
-### Legs (E) and plates (D) — shop-made octagonal or chamfered walnut
+### Legs (E) and plates (D) — shop-made tapered square walnut
 
-You can hand-plane four slender tapered walnut legs in under 30 minutes with a
+You can hand-plane four slender tapered square walnut legs in ~20 minutes with a
 Stanley No. 4 plane — no lathe needed, and it costs roughly half as much as
 buying true solid-walnut turned legs online.
 
 - **Blanks:** 4 × `1-1/2" × 1-1/2" × 12"` kiln-dried walnut turning squares
-  (surfaced clean to `1-5/16"` sq and crosscut to `10-3/4"` with dead-square
+  (cleaned up square to `1-1/4"` and crosscut to `10-3/4"` with dead-square
   **90° top ends**; never bevel the top — the plate carries the splay).
 - **Drill centered hanger-bolt pilot holes first** while the blanks are still
   square, drive in the `5/16"` (or `M8`) hanger bolts leaving `~3/8"`–`1/2"` of
   machine thread exposed, then plane all four faces (`9/32"` taper per face over
-  `10"`, from `1-5/16"` down to `3/4"`).
-- **Octagonal finish:** mark `3/8"` in from each edge at the top and `7/32"` at
-  the foot, and plane the four corners flat into 8 equal faces (or keep sanding
-  with shoe-shine strips to round completely).
+  `10"`, from `1-1/4"` down to `11/16"`), and break the four long corners
+  lightly (`~1/16"`–`3/32"` chamfer).
 - **Plates:** compact **48–50 mm (`~2" sq`) matte-black angled steel plates
   (`10°–12°`)** mounted straight to the `3/4"` walnut bottom rail with pre-drilled
   `#8 × 3/4"` wood screws (verify kit screw length stops `~1/8"` shy of the
@@ -246,9 +244,9 @@ kind of joinery.
 7. Glue up in two stages: egg crate first (registered front-down on a flat
    surface, with dry taped stiles slipped on as an alignment fixture), then the
    carcass (gluing all 14 stile housings plus both end-rail divider housings).
-8. Make the four tapered walnut legs E (drill hanger-bolt holes first while
-   square, hand-plane `9/32"` per face from `1-5/16"` to `3/4"` with the No. 4,
-   and plane the 4 corners octagonal).
+8. Make the four tapered square walnut legs E (drill hanger-bolt holes first
+   while square, hand-plane `9/32"` per face from `1-1/4"` to `11/16"` with the
+   No. 4, and lightly chamfer the four long corners).
 9. Mount the compact matte-black angled plates D straight to the bottom rail
    with pre-drilled `#8 × 3/4"` screws (keep screws past the `1/2"` stile strip),
    spin on the legs, and trim the feet flat to the floor.
