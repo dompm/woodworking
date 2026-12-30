@@ -1,8 +1,8 @@
 # Build guide
 
 **Tools:** Makita SP6000 track saw (55" rail), plunge router (1/2" straight bit + 3/4" bronze guide bushing + adjustable two-fence jig), No. 4 smoothing plane, clamps + cauls.
-**Stock:** 2 × 7 ft (84") boards of 4/4 surfaced walnut (~9-1/2" wide ripped to **9"**; 151-3/8" net parts out of 168" — zero spare for a miscut shelf).
-**Hardware:** 4 × 10" tapered legs + 8° angled plates + hanger bolts, 16 × `#8 × 3/4"` wood screws, long-open-time glue (Titebond Extend or liquid hide), 120/180/220 grit, hardwax oil or wiping varnish.
+**Stock:** 2 × 7 ft (84") boards of 4/4 surfaced walnut (~9-1/2" wide ripped to **9"**; 151-3/8" net parts out of 168" — zero spare for a miscut shelf), plus **4 × `1-1/2" × 1-1/2" × 12"` kiln-dried walnut turning blanks** (or ~1.5–2 bd ft of `6/4` S2S walnut) for the shop-made legs.
+**Hardware:** 4 × compact **`48–50 mm` (`~2"`) matte-black angled leg plates (`10°–12°`)** + matching `5/16"-18` (or `M8`) hanger bolts, 16 × `#8 × 3/4"` wood screws (swap if kit screws are longer), long-open-time glue (Titebond Extend or liquid hide), 120/180/220 grit, hardwax oil or wiping varnish.
 
 See [guide.html](guide.html) for inline diagrams and [CUTLIST.md](CUTLIST.md) for full part notes. If your finished board width differs from `9"`, update `DEPTH` in `lib/casework.scad` (`LAP_STOP = DEPTH / 2 + 1/4"`).
 
@@ -85,9 +85,20 @@ Use **Titebond Extend or liquid hide glue**.
 
 ---
 
-## 8. Base & finish
+## 8. Make the four tapered walnut legs
 
-- **Mount the 8° plates straight to the `3/4"` bottom rail (no interior cleats):** inset **`1/2"` from left/right side edges** (`3/8"`–`1/2"` front/back) so the plate stays cleanly on the bottom rail's face grain, clear of the `1/2"` stile end grain. Orient so each leg leans toward the nearest corner (check whether your plates mount square or rotated 45°).
-- **Fasten with `#8 × 3/4"` wood screws:** verify protrusion through your actual plate first so tips stop ~`1/8"` shy of the cell floor, pre-drill, and drive snug without over-torquing.
-- Screw in the legs; if the rack rocks on a flat floor, trim or sand the long foot **flat and parallel to the floor**.
+Start with four **`1-1/2" × 1-1/2" × 12"` kiln-dried walnut turning blanks** (or `6/4` S2S walnut ripped square). Clean up the four faces square to **`1-5/16"`** with your Stanley No. 4 plane and crosscut to **`10-3/4"`** (extra `3/4"` at the foot for final floor trimming). Leave the top end dead square at **90°** — do not bevel the top; the angled plate supplies the splay.
+
+1. **Drill the hanger-bolt holes FIRST while square:** mark the center of each 90° top end, drill a plumb pilot hole (`~1/4"` in walnut for a `5/16"` / `M8` bolt), and drive the wood-screw end of the hanger bolt in using two jammed nuts on the machine-thread end (leave `~3/8"`–`1/2"` of machine thread exposed). Set aside the spare insert nuts bundled in generic kits.
+2. **Mark all four legs identically:** lock your combination square at **`9/32"`**, mark the centered **`3/4"`** foot square on all four bottoms, and rule sharp pencil lines up to the top corners on all 16 faces.
+3. **Hand-plane all four faces with your Stanley No. 4** *(never rip `10"` sticks lengthwise on a mitre saw)*. Use progressive strokes — bottom 3", then 6", then 8", then full 10" — stopping as the shaving splits your pencil line on both edges. Check flatness with your square blade and match all four feet with calipers.
+4. **Octagonal (recommended) or chamfered square:** for a light, nearly round mid-century profile, mark **`3/8"`** in from each edge at the top and **`7/32"`** at the foot on all four faces, then plane the four corners flat down to those lines *(optional: 5 minutes with shoe-shine strips of 120 → 220 sandpaper rounds the octagon completely)*. For crisp chamfered square legs instead, just break the four corners lightly (`~1/16"`–`3/32"`).
+
+---
+
+## 9. Mount base & finish
+
+- **Mount the `48–50 mm` (`~2"`) matte-black angled plates directly to the `3/4"` bottom rail (no interior cleats):** thread a hanger bolt halfway into a plate, hold it under a corner, and rotate it (usually **45°** in plan) until the bolt leans straight toward the nearest corner. Keep every mounting screw past the `1/2"` stile end-grain strip onto the bottom rail's face grain.
+- **Check screw length before driving:** measure the kit's included screws against the `3/4"` bottom rail and swap to **`#8 × 3/4"`** wood screws if the kit includes longer ones so tips stop `~1/8"` shy of the cell floor. Pre-drill and drive snug without over-torquing.
+- Spin on the legs, stand the rack on a flat floor, and trim the feet **flat and parallel to the floor** (`~10°–12°` on the mitre saw clamped to the fence, or with a hand plane) so all four sit rock-solid.
 - Flush any slightly proud stile ends with the No. 4 smoothing plane, sand exterior faces `120 → 180 → 220`, ease remaining outer edges, and apply 2–3 thin coats of hardwax oil or wiping varnish.

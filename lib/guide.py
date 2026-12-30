@@ -76,11 +76,11 @@ BIT_D      = 0.50
 LAP_DEPTH  = DEPTH / 2
 LAP_STOP   = LAP_DEPTH + BIT_D / 2   # clears the 1/2" bit's corner radius inside the hidden crossing core
 LEG_LENGTH = 10.0
-LEG_TILT   = 8.0
-# shop-made tapered square legs (mounted on 8-deg angled steel plates)
-SQ_TOP   = 1.375
-SQ_BOT   = 0.75
-SQ_SPLAY = 8.0
+LEG_TILT   = 10.0
+# shop-made hand-planed walnut legs (mounted on compact ~2" angled steel plates)
+SQ_TOP   = 1.3125   # 1-5/16" top across flats
+SQ_BOT   = 0.75     # 3/4" foot across flats
+SQ_SPLAY = 10.0
 
 W = COLS * OPENING_W + (COLS + 1) * T
 H = ROWS * OPENING_H + (ROWS + 1) * T
@@ -344,35 +344,46 @@ def svg_pattern_bit():
 
 
 def svg_scandi_leg():
-    """Plate-mounted tapered square leg: elevation showing the continuous
-    four-face taper and square top shoulder for a hanger bolt, plus plan."""
+    """Shop-made walnut leg: elevation showing the continuous four-face taper
+    (1-5/16" -> 3/4", 9/32" per face) with square 90-deg top for hanger bolt,
+    plus plan showing the optional 29% octagonal corner facets."""
     S = 34.0
     pad_l, pad_t = 92, 44
     LH = LEG_LENGTH * S
     top_w, bot_w = SQ_TOP * S, SQ_BOT * S
     inset = (top_w - bot_w) / 2
+    taper_face = (SQ_TOP - SQ_BOT) / 2
     x0, y0 = pad_l, pad_t
     plan_x, plan_y = pad_l + top_w + 185, pad_t + 30
-    ww, hh = plan_x + top_w + 145, y0 + LH + 62
+    ww, hh = plan_x + top_w + 165, y0 + LH + 62
 
     o = [f'<svg viewBox="0 0 {ww:.0f} {hh:.0f}" class="dwg" role="img" '
-         f'aria-label="Plate-mounted tapered square leg, elevation and plan">']
-    # elevation: symmetric four-face taper from 1-3/8" down to 3/4"
+         f'aria-label="Shop-made tapered walnut leg, elevation and octagonal plan">']
+    # elevation: symmetric four-face taper from 1-5/16" down to 3/4"
     o.append(f'<path class="wp" d="M {x0} {y0} H {x0+top_w:.1f} '
              f'L {x0+top_w-inset:.1f} {y0+LH:.1f} '
              f'H {x0+inset:.1f} Z"/>')
-    # hanger bolt stud centered at the square top shoulder
+    # subtle dashed facet lines showing octagonal corner planes
+    f_top = top_w * 0.293
+    f_bot = bot_w * 0.293
+    o.append(f'<line x1="{x0+f_top:.1f}" y1="{y0}" x2="{x0+inset+f_bot:.1f}" y2="{y0+LH:.1f}" '
+             f'style="stroke:var(--accent);stroke-width:1.1;stroke-dasharray:4 3"/>')
+    o.append(f'<line x1="{x0+top_w-f_top:.1f}" y1="{y0}" x2="{x0+top_w-inset-f_bot:.1f}" y2="{y0+LH:.1f}" '
+             f'style="stroke:var(--accent);stroke-width:1.1;stroke-dasharray:4 3"/>')
+    # hanger bolt stud centered at the square 90-deg top shoulder
     bx = x0 + top_w / 2
     o.append(f'<line x1="{bx:.1f}" y1="{y0}" x2="{bx:.1f}" y2="{y0-18}" '
              f'stroke="var(--accent)" stroke-width="3"/>')
     o.append(f'<text class="edge" x="{x0-8}" y="{y0+10:.1f}" text-anchor="end">'
-             f'SQUARE TOP</text>')
+             f'90&deg; SQUARE TOP</text>')
     o.append(f'<text class="note" x="{x0-8}" y="{y0+23:.1f}" text-anchor="end">'
-             f'plate sets {SQ_SPLAY:.0f}&deg; splay</text>')
-    o.append(f'<text class="edge front" x="{x0+top_w+10:.1f}" y="{y0+LH*0.56:.1f}">'
+             f'plate sets {SQ_SPLAY:.0f}&ndash;12&deg; splay</text>')
+    o.append(f'<text class="edge front" x="{x0+top_w+10:.1f}" y="{y0+LH*0.52:.1f}">'
              f'4-FACE TAPER</text>')
-    o.append(f'<text class="note" x="{x0+top_w+10:.1f}" y="{y0+LH*0.56+14:.1f}">'
-             f'5/16" per face</text>')
+    o.append(f'<text class="note" x="{x0+top_w+10:.1f}" y="{y0+LH*0.52+14:.1f}">'
+             f'{frac(taper_face)}" per face (No. 4 plane)</text>')
+    o.append(f'<text class="note" x="{x0+top_w+10:.1f}" y="{y0+LH*0.52+28:.1f}">'
+             f'then plane 4 corners octagonal</text>')
 
     # dimensions
     dy = y0 - 28
@@ -388,21 +399,33 @@ def svg_scandi_leg():
     o.append(f'<text class="num" x="{lx-6}" y="{y0+LH/2:.1f}" text-anchor="end">'
              f'{frac(LEG_LENGTH)}"</text>')
 
-    # plan at the top of the leg, showing symmetric taper and centered bolt
+    # plan at the top of the leg, showing square blank + 29% octagonal corner cuts + foot
     o.append(f'<rect class="wp" x="{plan_x}" y="{plan_y}" '
              f'width="{top_w:.1f}" height="{top_w:.1f}"/>')
+    # octagon polygon inscribed in top square
+    c = f_top
+    pts = [
+        (plan_x + c, plan_y), (plan_x + top_w - c, plan_y),
+        (plan_x + top_w, plan_y + c), (plan_x + top_w, plan_y + top_w - c),
+        (plan_x + top_w - c, plan_y + top_w), (plan_x + c, plan_y + top_w),
+        (plan_x, plan_y + top_w - c), (plan_x, plan_y + c),
+    ]
+    pts_str = " ".join(f"{px:.1f},{py:.1f}" for px, py in pts)
+    o.append(f'<polygon points="{pts_str}" fill="none" stroke="var(--accent)" stroke-width="1.6"/>')
     o.append(f'<rect x="{plan_x+inset:.1f}" y="{plan_y+inset:.1f}" '
              f'width="{bot_w:.1f}" height="{bot_w:.1f}" fill="none" '
-             f'stroke="var(--accent)" stroke-dasharray="3 2"/>')
+             f'stroke="var(--ink)" stroke-opacity=".4" stroke-dasharray="3 2"/>')
     o.append(f'<circle cx="{plan_x+top_w/2:.1f}" cy="{plan_y+top_w/2:.1f}" '
              f'r="3.5" fill="var(--accent)"/>')
     o.append(f'<text class="lbl" x="{plan_x}" y="{plan_y-32}">PLAN (TOP &amp; FOOT)</text>')
     o.append(f'<text class="note" x="{plan_x}" y="{plan_y-14}">'
-             f'outer: {frac(SQ_TOP)}" sq · dashed: {frac(SQ_BOT)}" foot</text>')
-    o.append(f'<text class="note" x="{plan_x}" y="{plan_y+top_w+26:.1f}">'
-             f'centred 5/16" hanger bolt;</text>')
-    o.append(f'<text class="note" x="{plan_x}" y="{plan_y+top_w+42:.1f}">'
-             f'all four legs are identical</text>')
+             f'top: {frac(SQ_TOP)}" · foot: {frac(SQ_BOT)}"</text>')
+    o.append(f'<text class="note" x="{plan_x}" y="{plan_y+top_w+24:.1f}">'
+             f'octagon: mark 3/8" in at top,</text>')
+    o.append(f'<text class="note" x="{plan_x}" y="{plan_y+top_w+38:.1f}">'
+             f'7/32" at foot, plane corners flat</text>')
+    o.append(f'<text class="note" x="{plan_x}" y="{plan_y+top_w+54:.1f}">'
+             f'centred 5/16" or M8 hanger bolt</text>')
     o.append("</svg>")
     return "\n".join(o)
 
@@ -1024,9 +1047,8 @@ def build():
         ("C", "Divider, one continuous piece", 1,
          f'3/4 &times; {frac(DEPTH)} &times; {frac(DIV_LEN)}'),
     ] + ([
-        ("D", "Angled leg plate, 8&deg;, + hangar bolt", 4, "steel, 2-3/8 sq"),
-        ("E", "Tapered leg", 4, f'{frac(LEG_LENGTH)}" long, bought'),
-        ("F", "Brass ferrule", 4, "7/8 ID"),
+        ("D", "Angled leg plate, 10&ndash;12&deg;, + hanger bolt", 4, "48&ndash;50 mm (~2 in) matte-black steel"),
+        ("E", "Tapered walnut leg, shop-made", 4, f'{frac(SQ_TOP)} &rarr; {frac(SQ_BOT)} &times; {frac(LEG_LENGTH)}" (from 1-1/2 sq &times; 12" blanks)'),
     ] if P["legs"] else [])
     rows = "".join(
         f'<tr><td class="n">{a}</td><td>{b}</td><td class="n">{c}</td><td class="n">{d}</td></tr>'
@@ -1387,22 +1409,55 @@ check diagonals, wipe squeeze-out immediately, and cure overnight.</p>
 {figure(expl, "Stage 2 assembly order.")}
 {figure(svg_clamping(), raster=False, cap="Cauls down both stiles; your 24 in &amp; 12 in F-clamps plus 24 in quick-release clamps cover every housing.")}"""))
 
-        steps.append(step(8, "Base &amp; finish", f"""
-{figure(base, "Angled steel plates screwed straight into the 3/4 in walnut bottom rail (no interior cleats).")}
+        steps.append(step(8, "Make the four tapered walnut legs", f"""
+<p>Start with four <b>1-1/2&Prime; &times; 1-1/2&Prime; &times; 12&Prime; kiln-dried walnut
+turning blanks</b> (or 6/4 S2S walnut ripped square). Clean up the four faces square to
+<b>{frac(SQ_TOP)}&Prime;</b> with your Stanley No. 4 plane and crosscut to
+<b>10-3/4&Prime;</b> (extra 3/4&Prime; at the foot for final floor trimming). Leave the
+top end dead square at <b>90&deg;</b> &mdash; never bevel the top; the angled plate
+supplies the splay.</p>
+{figure(svg_scandi_leg(), "Shop-made tapered walnut leg: 90-degree square top for the hanger bolt, 9/32 in taper per face, and optional 29% octagonal corner facets.", raster=False)}
+<ol class="tight">
+<li><b>Drill the hanger-bolt holes FIRST, while the blanks are still square.</b> Mark the
+center of each 90&deg; top end, drill a plumb pilot hole (~1/4&Prime; in walnut for a
+5/16&Prime; / M8 bolt), and drive the wood-screw end of the hanger bolt in using two
+jammed nuts on the machine-thread end (leave ~3/8&ndash;1/2&Prime; of machine thread
+exposed). Ignore the spare insert nuts included in generic Amazon kits.</li>
+<li><b>Mark all four legs identically:</b> lock your combination square at <b>9/32&Prime;</b>,
+mark the centered <b>{frac(SQ_BOT)}&Prime;</b> foot square on all four bottoms, and rule
+sharp pencil lines up to the top corners on all 16 faces.</li>
+<li><b>Hand-plane the four faces with your Stanley No. 4</b> (never rip 10&Prime; sticks
+lengthwise on a mitre saw). Use progressive strokes &mdash; bottom 3&Prime;, then 6&Prime;,
+then 8&Prime;, then full 10&Prime; &mdash; stopping as the shaving splits your pencil
+line on both edges. Check flatness with your square blade and match all four feet with
+calipers.</li>
+<li><b>Octagonal (recommended) or chamfered square:</b> for a light, nearly round
+mid-century profile, mark <b>3/8&Prime;</b> in from each edge at the top and
+<b>7/32&Prime;</b> at the foot on all four faces, then plane the four corners flat down
+to those lines (optional: 5 minutes with shoe-shine strips of 120&rarr;220 sandpaper
+rounds the octagon completely). For crisp chamfered square legs instead, just break the
+four corners lightly (~1/16&ndash;3/32&Prime;).</li>
+</ol>"""))
+
+        steps.append(step(9, "Mount base &amp; finish", f"""
+{figure(base, "Compact matte-black angled steel plates screwed straight into the 3/4 in walnut bottom rail (no interior cleats).")}
 <ul class="tight">
-<li><b>Mount the 8&deg; plates directly to the bottom rail (no cleats):</b> inset
-<b>1/2&Prime; from the left/right side edges</b> (3/8&ndash;1/2&Prime; front/back) to
-stay cleanly on the bottom rail's face grain, clear of the 1/2&Prime; stile end grain.
-Orient so each leg leans toward the nearest corner (check whether your plates mount
-square or rotated 45&deg;).</li>
-<li><b>Fasten with #8 &times; 3/4&Prime; wood screws:</b> check protrusion through your
-actual plate first so tips stop ~1/8&Prime; shy of the cell floor, pre-drill, and drive
-snug without over-torquing.</li>
-<li>Screw in the bought 10&Prime; legs; if the rack rocks on a flat floor, trim or sand
-the long foot <b>flat and parallel to the floor</b>.</li>
-<li>Flush any proud stile ends with your No. 4 smoothing plane, sand exterior faces
-120 &rarr; 180 &rarr; 220, ease remaining outer edges, and apply 2&ndash;3 thin coats of
-hardwax oil or wiping varnish.</li>
+<li><b>Mount the 48&ndash;50 mm (~2&Prime;) matte-black angled plates directly to the
+bottom rail (no cleats):</b> thread a hanger bolt halfway into a plate, hold it under a
+corner, and rotate it (usually <b>45&deg;</b> in plan) until the bolt leans straight
+toward the nearest corner. Keep all mounting screws past the 1/2&Prime; stile end-grain
+strip onto the bottom rail's face grain.</li>
+<li><b>Check screw length before driving:</b> measure the kit's included screws against
+the 3/4&Prime; bottom rail and swap to <b>#8 &times; 3/4&Prime;</b> wood screws if the
+kit includes longer ones so tips stop ~1/8&Prime; shy of the bottom cell floor. Pre-drill
+and drive snug without over-torquing. <i>(If building a softer pine carcass instead of
+walnut, use flush 1/2&Prime; knife-thread inserts.)</i></li>
+<li>Spin on the legs, stand the rack on a flat floor, and trim the feet <b>flat and
+parallel to the floor</b> (~10&ndash;12&deg; on the mitre saw, clamped to the fence, or
+with a hand plane) so all four sit dead solid.</li>
+<li>Flush any proud stile ends with your No. 4 plane, sand exterior faces 120 &rarr; 180
+&rarr; 220, ease remaining outer edges, and apply 2&ndash;3 thin coats of hardwax oil or
+wiping varnish.</li>
 </ul>"""))
 
     BLURB = (f"""<p>Ten cells sized so letter and A4 sit flat with the long edge
@@ -1412,19 +1467,9 @@ half-lapped egg crate, and the end rails land in a rabbet.</p>
 <p>It is the same joinery as the walnut wine rack at a different scale, which is exactly
 why it is the right thing to build first.</p>""" if DOCS else """<p>Five shelves housed
 into full-height stiles, a half-lapped egg-crate divider, and plain square end rails
-seated in 1/4&Prime; stile rabbets on bought 10&Prime; splayed legs.</p>""")
+seated in 1/4&Prime; stile rabbets on shop-made tapered walnut legs.</p>""")
 
-    LEGS_SECTION = "" if DOCS else f"""<section class="step" style="border-top-width:2px">
-<div class="num-badge" style="color:var(--accent);background:transparent;border:1px solid var(--accent)">ALT</div>
-<div class="step-body">
-<h2>Variant &mdash; shop-made pine square legs</h2>
-<p>Tapered four-face square pine legs ({frac(SQ_TOP)}&Prime; to {frac(SQ_BOT)}&Prime;,
-square 90&deg; top with centred 5/16&Prime; hanger bolt) mount on the same 8&deg; angled
-steel plates. In softer pine, fit flush <b>1/2&Prime; knife-thread inserts</b> (#10-24 or
-M5) into the bottom rail instead of wood screws.</p>
-{figure(spine, "Pine variant with shop-made tapered square legs on 8-degree plates.")}
-{figure(svg_scandi_leg(), "5/16 in taper per face from 1-3/8 in top to 3/4 in foot.", raster=False)}
-</div></section>"""
+    LEGS_SECTION = ""
 
     RISKS_SECTION = f"""<section class="step" style="border-top-width:2px">
 <div class="num-badge" style="color:var(--warning);background:transparent;border:1px solid var(--warning)">!</div>
@@ -1466,12 +1511,12 @@ M5) into the bottom rail instead of wood screws.</p>
   </ul>
 </header>
 
-{figure(hero, "Stiles running full height, egg-crate interior, bought 10 in legs on 8-degree plates.")}
+{figure(hero, "Stiles running full height, egg-crate interior, and splayed tapered legs on angled plates.")}
 
 <h3>What it is</h3>
 {BLURB}
 
-{figure(svg_elevation(), "Front elevation (29-1/4 in carcass; bought legs set overall height).", raster=False)}
+{figure(svg_elevation(), "Front elevation (29-1/4 in carcass; 10 in legs set overall height to ~39-1/2 in).", raster=False)}
 
 {"".join(steps)}
 

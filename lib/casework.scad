@@ -101,15 +101,17 @@ FERRULE_OS  = 0.02;   // brass proud of the wood
 LEG_MOUNT   = "plate";
 
 // ---------------- leg style ----------------
-//  "round"   turned, splayed, brass ferrules -- the mid-century look. Bought.
-//  "square"  shop-made square legs tapering symmetrically on all four faces,
-//            mounted on the same 8-degree angled steel plates + hanger bolts
-//            as the turned legs (no apron rails or exposed glue blocks).
-//  "metal"   bought black steel, splayed on flat 4-hole welded mounting plates
-//            with rounded black rubber foot caps.  Steel carries the load in a
-//            diameter wood cannot, so the base reads light and crisp.
+//  "round"     turned, splayed, brass ferrules -- bought.
+//  "octagonal" shop-made hand-planed 8-sided tapered legs (1-5/16" -> 3/4"),
+//              mounted on compact ~2" (48-50 mm) angled steel plates + hanger bolts.
+//  "square"    shop-made square legs tapering symmetrically on all four faces,
+//              mounted on the same angled steel plates + hanger bolts.
+//  "metal"     bought black steel, splayed on flat 4-hole welded mounting plates
+//              with rounded black rubber foot caps.
 LEG_STYLE = "round";
 
+OCT_TOP  = 1.3125;  // octagonal leg, across the flats at the top
+OCT_BOT  = 0.75;    // across the flats at the foot
 SQ_TOP   = 1.375;   // square leg, across the flats at the top
 SQ_BOT   = 0.75;    // at the foot
 SQ_INSET = 0.125;   // reveal when SQ_FRAME = false and LEG_MOUNT = "block"
@@ -148,6 +150,7 @@ W = COLS*OPENING_W + (COLS+1)*T;        // 10.25 as a wine rack
 H = ROWS*OPENING_H + (ROWS+1)*T;        // 29.25 as a wine rack
 
 SQUARE   = (LEG_STYLE == "square");
+OCTAG    = (LEG_STYLE == "octagonal");
 METAL    = (LEG_STYLE == "metal");
 // Steel is stiff enough to be slender.  A wooden leg this thin would snap at
 // the shoulder, which is why the turned version has to be 1-1/2" at the top.
@@ -155,8 +158,8 @@ LEG_TOP_D_EFF = METAL ? 1.05 : LEG_TOP_D;
 LEG_BOT_D_EFF = METAL ? 0.55 : LEG_BOT_D;
 SQ_PLATED = SQUARE && !SQ_FRAME && (LEG_MOUNT == "plate");
 PLATED    = (LEG_MOUNT == "plate") && (!SQUARE || SQ_PLATED);
-MOUNT_XY  = METAL ? METAL_PLATE_XY : (PLATED ? PLATE_XY : BLOCK_XY);
-MOUNT_IN  = METAL ? 0.50 : MOUNT_INSET;
+MOUNT_XY  = METAL ? METAL_PLATE_XY : (OCTAG ? 2.00 : (PLATED ? PLATE_XY : BLOCK_XY));
+MOUNT_IN  = (METAL || OCTAG) ? 0.50 : MOUNT_INSET;
 // Framed/glue-block square legs butt directly under the case; plate-mounted
 // wood legs sit on the angled plate seat; welded steel legs meet a flat plate.
 MOUNT_H   = (SQUARE && !SQ_PLATED) ? 0
@@ -497,6 +500,22 @@ module sq_leg_shape(sx, sy, grow = 0) {
     }
 }
 
+// Plate-mounted hand-planed octagonal tapered leg: square 90-deg top on the
+// angled plate, tapering evenly across all 8 flats from OCT_TOP to OCT_BOT.
+module leg_octagonal_plated(sx, sy) {
+    r_top = OCT_TOP / (2 * cos(22.5));
+    r_bot = OCT_BOT / (2 * cos(22.5));
+    color(WALNUT) difference() {
+        at_leg(sx, sy) hull() {
+            translate([0, 0, -0.02]) rotate([0, 0, 22.5])
+                cylinder(h = 0.02, r = r_top, $fn = 8);
+            translate([0, 0, -LEG_AXIS_L - SQ_OVER]) rotate([0, 0, 22.5])
+                cylinder(h = 0.02, r = r_bot, $fn = 8);
+        }
+        below_floor();
+    }
+}
+
 // Plate-mounted square tapered leg: centered on the angled steel plate so the
 // plate carries the 8-degree splay and the top is a plain 90-degree crosscut.
 module leg_square_plated(sx, sy) {
@@ -615,7 +634,7 @@ module base_round(explode = 0) {
                     // the angled seat: a wedge whose underside is square to
                     // the leg and whose top is flat against the plate
                     intersection() {
-                        at_leg(sx, sy) cylinder(h = 3, d = SQUARE ? 1.20 : LEG_TOP_D_EFF);
+                        at_leg(sx, sy) cylinder(h = 3, d = (SQUARE || OCTAG) ? 1.20 : LEG_TOP_D_EFF);
                         translate([-60, -60, -60 - PLATE_T]) cube([120, 120, 60]);
                     }
                 }
@@ -632,6 +651,7 @@ module base_round(explode = 0) {
 
         translate([0, 0, -explode * 2.2]) {
             if (METAL) leg_metal(sx, sy);
+            else if (OCTAG) leg_octagonal_plated(sx, sy);
             else if (SQUARE) leg_square(sx, sy);
             else { leg_wood(sx, sy); leg_ferrule(sx, sy); }
         }
@@ -764,17 +784,20 @@ echo(EGG
      : str("divider length      = ", OPENING_H + 2*DADO_DIV, " x", ROWS * (COLS - 1)));
 if (show_legs) {
     echo(str("leg style           = ", LEG_STYLE,
-             SQUARE ? str("  (made: square, ",
-                          SQ_PLATED ? str("plate mount, tapered four faces, ", LEG_TILT_EFF, " deg splay)")
-                                    : (SQ_SPLAY == 0 ? "tapered inner faces, plumb)"
-                                                     : str(SQ_FRAME ? "recessed frame, " : "",
-                                                           "tapered four faces, ", SQ_SPLAY, " deg splay)")))
-                    : str("  (bought: ", METAL ? "flat plate" : LEG_MOUNT, " mount, ",
-                          LEG_TILT_SPEC, " deg splay)")));
+             OCTAG ? str("  (made: octagonal, plate mount, ", LEG_TILT_EFF, " deg splay)")
+                   : SQUARE ? str("  (made: square, ",
+                                SQ_PLATED ? str("plate mount, tapered four faces, ", LEG_TILT_EFF, " deg splay)")
+                                          : (SQ_SPLAY == 0 ? "tapered inner faces, plumb)"
+                                                           : str(SQ_FRAME ? "recessed frame, " : "",
+                                                                 "tapered four faces, ", SQ_SPLAY, " deg splay)")))
+                            : str("  (bought: ", METAL ? "flat plate" : LEG_MOUNT, " mount, ",
+                                  LEG_TILT_SPEC, " deg splay)")));
     echo(str("leg length          = ", LEG_LENGTH));
-    echo(SQUARE ? str("  -> section        = ", SQ_TOP, " sq tapering to ", SQ_BOT,
-                      SQ_SPLAY == 0 ? "" : str(", per-axis splay ", LEG_SPLAY, " deg"))
-                : str("  -> per-axis splay = ", LEG_SPLAY, " deg"));
+    echo(OCTAG ? str("  -> section        = ", OCT_TOP, " oct tapering to ", OCT_BOT,
+                     ", per-axis splay ", LEG_SPLAY, " deg")
+               : SQUARE ? str("  -> section        = ", SQ_TOP, " sq tapering to ", SQ_BOT,
+                              SQ_SPLAY == 0 ? "" : str(", per-axis splay ", LEG_SPLAY, " deg"))
+                        : str("  -> per-axis splay = ", LEG_SPLAY, " deg"));
     echo(str("  -> rise to case   = ", LEG_RISE));
 } else {
     echo(str("overall height      = ", H, "  (no legs; sits on the floor)"));

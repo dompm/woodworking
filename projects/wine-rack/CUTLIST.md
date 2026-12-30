@@ -25,19 +25,17 @@ and back edge sits flush.
 
 | # | Part | Qty | Size |
 |---|------|-----|------|
-| D | Angled leg top plate, 8° | 4 | steel, 2-3/8" square, hangar-bolt type |
-| E | Leg | 4 | turned from 1-3/4 sq × 12" blank |
-| F | Brass ferrule / foot cap | 4 | 7/8" ID |
+| D | Angled leg top plate, 10–12° + hanger bolt | 4 | matte-black steel, 48–50 mm (~2" sq), 5/16"-18 or M8 |
+| E | Tapered walnut leg (shop-made) | 4 | 1-5/16" → 3/4" × 10" octagonal or chamfered sq (from 1-1/2" sq × 12" blanks) |
 
 ### Material to buy
 
 | | |
 |---|---|
 | 4/4 walnut, ~9-1/2" wide, planed to 3/4" | **2 × 7 ft boards (14 linear ft)** tight minimum (151-3/8" net parts out of 168" — zero spare for a miscut shelf; buy ~18 linear ft if starting fresh and wanting extra test stock) |
-| 8/4 walnut for legs | 4 blanks 1-3/4 sq × 12" (~3 bd ft), only if turning legs |
-| Brass foot caps | 4, 7/8" ID |
-| 8° angled leg plates + hangar bolts | 4 sets |
-| #8 × 3/4" wood screws | 16, to fix the plates straight into the 3/4" walnut bottom rail (confirm protrusion stops ~1/8" shy of cell floor) |
+| Walnut leg blanks | 4 × **1-1/2" × 1-1/2" × 12"** kiln-dried turning blanks (or ~1.5–2 bd ft of `6/4` S2S walnut) |
+| Compact angled leg plates + hanger bolts | 4 sets, **48–50 mm (~2" sq)**, matte black, 10–12° splay |
+| #8 × 3/4" wood screws | 16, to fix the plates straight into the 3/4" walnut bottom rail (swap if kit screws are longer than 3/4") |
 
 Part B is the same blank seven times, so cut all seven at one stop-block
 setting. They are the parts that set the case width — if they differ, the case
@@ -110,20 +108,33 @@ The two end rails still get a plain housing for the ends of the divider:
 Bottom rail top face only, top rail bottom face only. The five shelves get no
 divider housings at all — the lap does that job.
 
-### Legs (E) and plates (D) — buy these
+### Legs (E) and plates (D) — shop-made octagonal or chamfered walnut
 
-Turning round tapered legs needs a lathe. Don't. Mid-century tapered legs with
-brass ferrules and angled mounting plates are a stock item, roughly $12-20 each,
-and are almost certainly what is in the reference photo. Buying them removes the
-hardest operation in the build and guarantees that part looks right.
+You can hand-plane four slender tapered walnut legs in under 30 minutes with a
+Stanley No. 4 plane — no lathe needed, and it costs roughly half as much as
+buying true solid-walnut turned legs online.
 
-What to get: **10" tapered legs, ~1-1/2" dia at the top, with 8° angled top
-plates and hangar bolts.** Check the plates are the *angled* kind — plenty of
-sellers ship straight 0° plates by default.
-
-**Buy the legs first, then set `LEG_LENGTH` in the model** and read the
-resulting overall height off the console. The legs are the bought part, so they
-drive the height, not the other way round:
+- **Blanks:** 4 × `1-1/2" × 1-1/2" × 12"` kiln-dried walnut turning squares
+  (surfaced clean to `1-5/16"` sq and crosscut to `10-3/4"` with dead-square
+  **90° top ends**; never bevel the top — the plate carries the splay).
+- **Drill centered hanger-bolt pilot holes first** while the blanks are still
+  square, drive in the `5/16"` (or `M8`) hanger bolts leaving `~3/8"`–`1/2"` of
+  machine thread exposed, then plane all four faces (`9/32"` taper per face over
+  `10"`, from `1-5/16"` down to `3/4"`).
+- **Octagonal finish:** mark `3/8"` in from each edge at the top and `7/32"` at
+  the foot, and plane the four corners flat into 8 equal faces (or keep sanding
+  with shoe-shine strips to round completely).
+- **Plates:** compact **48–50 mm (`~2" sq`) matte-black angled steel plates
+  (`10°–12°`)** mounted straight to the `3/4"` walnut bottom rail with pre-drilled
+  `#8 × 3/4"` wood screws (verify kit screw length stops `~1/8"` shy of the
+  bottom cell floor). Rotate each plate (usually 45° in plan) so the hanger bolt
+  leans toward the nearest corner, keeping every screw past the `1/2"` stile
+  end-grain strip onto the bottom rail's face grain. No interior cleats are
+  needed in solid walnut — cleats shrink the bottom 4" cells and block wider
+  Burgundy/Champagne bottles. *(For a softer pine carcass, use flush `1/2"`
+  knife-thread inserts instead.)*
+- **Feet:** trim flat and parallel to the floor (`10°–12°`) at the end so all
+  four sit dead solid.
 
 | leg | overall height |
 |---|---|
@@ -131,23 +142,6 @@ drive the height, not the other way round:
 | **10"** | **39-1/2"** |
 | 12" | 41-1/2" |
 | 14" | 43-1/2" |
-
-An 8° or a 10° plate changes the height by less than 1/10", so take whichever
-you find. If the legs you get taper differently, set `LEG_TOP_D` and
-`LEG_BOT_D` to match.
-
-Trim the feet flat and parallel to the floor, not square to the leg — a splayed
-leg with a square-cut foot stands on an edge.
-
-The plates screw flat to the underside of the 3/4" walnut bottom rail with four
-#8 × 3/4" wood screws each (pre-drilled; verify actual protrusion through your
-plate and screw head stops ~1/8" shy of the bottom cell floor). Set each plate
-in **1/2"** from the left/right side edges (and 3/8"–1/2" from front/back) so it
-sits entirely on the bottom rail's face grain, clear of the 1/2" stile end-grain
-strip and rabbet seam. Orient each plate so the leg leans out toward the nearest
-corner. No interior cleats are needed in solid walnut — cleats shrink the bottom
-4" cells and block wider Burgundy/Champagne bottles. (For a softer pine carcass,
-use flush 1/2" knife-thread inserts in the bottom rail instead.)
 
 ---
 
@@ -252,8 +246,11 @@ kind of joinery.
 7. Glue up in two stages: egg crate first (registered front-down on a flat
    surface, with dry taped stiles slipped on as an alignment fixture), then the
    carcass (gluing all 14 stile housings plus both end-rail divider housings).
-8. Mount the angled plates D straight to the bottom rail (inset 1/2" from side
-   edges) with pre-drilled #8 × 3/4" screws, fit the bought legs E + ferrules F,
-   and trim the feet flat to the floor.
-9. Flush any proud stile ends with a smoothing plane, sand exterior faces, ease
-   remaining outer edges, and finish with hardwax oil or wiping varnish.
+8. Make the four tapered walnut legs E (drill hanger-bolt holes first while
+   square, hand-plane `9/32"` per face from `1-5/16"` to `3/4"` with the No. 4,
+   and plane the 4 corners octagonal).
+9. Mount the compact matte-black angled plates D straight to the bottom rail
+   with pre-drilled `#8 × 3/4"` screws (keep screws past the `1/2"` stile strip),
+   spin on the legs, and trim the feet flat to the floor.
+10. Flush any proud stile ends with a smoothing plane, sand exterior faces, ease
+    remaining outer edges, and finish with hardwax oil or wiping varnish.
